@@ -1,11 +1,7 @@
 ﻿/* ~/Models/ViewModels/RoleVM.cs: */
 
 using LibraryManagementSystem.Data.Entities;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LibraryManagementSystem.Models.ViewModels
 {
@@ -15,7 +11,7 @@ namespace LibraryManagementSystem.Models.ViewModels
 
         [Display(Name = "Rolun Adı")]
         [Required(ErrorMessage = "Rolun adı daxil edilməlidir!")]
-        [StringLength(50, ErrorMessage = "Rolun adı maksimum 50 simvoldan ibarət ola bilər!")]
+        [StringLength(50, ErrorMessage = "Rolun adı çox uzundur!")]
         public string RoleName { get; set; } = null!;
 
         [Display(Name = "Rol Aktivdir")]
@@ -28,7 +24,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         public DateTime? RoleUpdatedDate { get; set; }
 
         // Rola aid istifadəçilər:
-        public virtual ICollection<TblUser> TblUsers { get; set; } = new List<TblUser>(); // Bu collection (entity type) heç yerdə istifadə olunmur.
+        public virtual ICollection<TblUser> TblUsers { get; set; } = new List<TblUser>();
 
         // Index/Delete səhifələrində rola aid istifadəçi sayını göstərmək üçün:
         public int UserCount { get; set; }

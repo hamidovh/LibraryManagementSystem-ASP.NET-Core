@@ -1,0 +1,126 @@
+﻿/* ~/wwwroot/Index/CSS/Footer.css */
+/* Footer.css-in istifadə olunduğu səhifələr: _Layout.cshtml, _AdminLayout.cshtml. */
+
+/* FOOTER START */
+.footer {
+    width: 100%;
+    background-color: var(--hoverclr);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+    padding: 30px 50px;
+}
+
+/* FOOTER-CONTENT START */
+.footer-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-right: auto;
+}
+
+.copyrights {
+    color: var(--copyrightsclr);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: var(--plclr);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 500ms all;
+}
+
+.footer-links a:hover {
+    color: var(--txtclr);
+    text-decoration: underline;
+}
+/* FOOTER-CONTENT END */
+
+/* SHORTCUTS START */
+.shortcuts {
+    display: flex;
+    justify-content: space-evenly;
+    margin-left: auto;
+    padding: 10px;
+}
+
+.shortcut-icon {
+    width: 30px;
+    height: 30px;
+    background-color: var(--txtclr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 10px;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: 500ms all;
+    cursor: pointer;
+}
+
+.shortcut-icon img {
+    width: 85%;
+}
+
+.shortcut-icon:hover {
+    background-color: transparent;
+    transform: scale(1.5);
+}
+/* SHORTCUTS END */
+/* FOOTER END */
+
+@media (max-width: 730px) {
+    .footer {
+        gap: 0;
+    }
+}
+
+@media (max-width: 705px) {
+    .copyrights {
+        letter-spacing: 0;
+    }
+}
+
+@media (max-width: 685px) {
+    .footer {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 675px) {
+    .footer {
+        flex-direction: column;
+        gap: 25px;
+        padding: 15px 50px;
+    }
+
+    .footer-content {
+        width: auto;
+        margin-right: 0;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .shortcuts {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 610px) {
+    .footer {
+        min-width: 610px;
+    }
+}

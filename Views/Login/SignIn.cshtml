@@ -1,0 +1,45 @@
+﻿@* ~/Views/Login/SignIn.cshtml: *@
+
+@model LibraryManagementSystem.Models.ViewModels.SignInVM
+
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Daxil ol";
+}
+
+<form asp-action="SignIn" method="post" class="auth-form">
+    <h2>Daxil ol</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="auth-success">@TempData["Success"]</div>
+    }
+
+    @* Controller-dən gələn xəta mesajı ("Daxil edilən məlumatlar yanlışdır!"): *@
+    <div asp-validation-summary="ModelOnly" class="auth-error"></div>
+
+    <div class="auth-group">
+        <label asp-for="Username">İstifadəçi adı və ya e-poçt:</label>
+        <input asp-for="Username" autocomplete="username" placeholder="İstifadəçi adınızı və ya e-poçt ünvanınızı daxil edin..." />
+        <span asp-validation-for="Username" class="auth-error"></span>
+    </div>
+
+    <div class="auth-group">
+        <label asp-for="Password">Şifrə:</label>
+        <div class="password-field">
+            <input asp-for="Password" type="password" autocomplete="current-password" placeholder="Şifrənizi daxil edin..." />
+            <button type="button" class="password-toggle" title="Göstər">
+                <i class="fa-solid fa-eye"></i>
+            </button>
+        </div>
+        <span asp-validation-for="Password" class="auth-error"></span>
+    </div>
+
+    <button type="submit" class="btn"><span></span> DAXİL OL</button>
+
+    <p class="auth-link">Hesabın yoxdur? <a asp-action="SignUp">Qeydiyyatdan keç</a></p>
+</form>
+
+@section Scripts {
+    <script src="~/Index/JS/Eye.js"></script>
+}

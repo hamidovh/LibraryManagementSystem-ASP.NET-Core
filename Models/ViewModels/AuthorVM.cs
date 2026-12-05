@@ -1,12 +1,7 @@
 ﻿/* ~/Models/ViewModels/AuthorVM.cs: */
 
 using LibraryManagementSystem.Data.Entities;
-using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LibraryManagementSystem.Models.ViewModels
 {
@@ -16,12 +11,12 @@ namespace LibraryManagementSystem.Models.ViewModels
 
         [Display(Name = "Müəllifin Adı")]
         [Required(ErrorMessage = "Müəllifin adı daxil edilməlidir!")]
-        [StringLength(100, ErrorMessage = "Müəllifin adı maksimum 100 simvoldan ibarət ola bilər!")]
+        [StringLength(100, ErrorMessage = "Müəllifin adı çox uzundur!")]
         public string AuthorName { get; set; } = null!;
 
         [Display(Name = "Müəllifin Soyadı")]
         [Required(ErrorMessage = "Müəllifin soyadı daxil edilməlidir!")]
-        [StringLength(100, ErrorMessage = "Müəllifin soyadı maksimum 100 simvoldan ibarət ola bilər!")]
+        [StringLength(100, ErrorMessage = "Müəllifin soyadı çox uzundur!")]
         public string AuthorSurname { get; set; } = null!;
 
         [Display(Name = "Müəllif Haqqında")]
@@ -40,11 +35,13 @@ namespace LibraryManagementSystem.Models.ViewModels
         public virtual ICollection<TblAuthorImage> TblAuthorImages { get; set; } = new List<TblAuthorImage>();
 
         // Müəllifə aid kitablar:
-        public virtual ICollection<TblBook> Books { get; set; } = new List<TblBook>(); // Bu collection heç yerdə istifadə olunmur.
+        public virtual ICollection<TblBook> Books { get; set; } = new List<TblBook>();
 
         // Yeni şəkil yükləmək üçün:
         [Display(Name = "Müəllifin Şəkli")]
         public IFormFile? ImageFile { get; set; }
+
+        public string? CurrentImagePath { get; set; }
 
         // Şəkil silmə property-si:
         public bool DeleteImage { get; set; }

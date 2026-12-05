@@ -1,0 +1,114 @@
+﻿@* ~/Views/Login/SignUp.cshtml: *@
+
+@model LibraryManagementSystem.Models.ViewModels.UserVM
+
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Qeydiyyat";
+    string today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<form asp-action="SignUp" method="post" class="auth-form auth-form-wide">
+    <h2>Qeydiyyat</h2>
+
+    @* Controller-dən gələn xəta mesajı: *@
+    <div asp-validation-summary="ModelOnly" class="auth-error"></div>
+
+    <div class="auth-row">
+        <div class="auth-group">
+            <label asp-for="UserName">Ad:</label>
+            <input asp-for="UserName" placeholder="Adınızı daxil edin..." />
+            <span asp-validation-for="UserName" class="auth-error"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="UserSurname">Soyad:</label>
+            <input asp-for="UserSurname" placeholder="Soyadınızı daxil edin..." />
+            <span asp-validation-for="UserSurname" class="auth-error"></span>
+        </div>
+    </div>
+
+    <div class="auth-row">
+        <div class="auth-group">
+            <label asp-for="UserDateOfBirth">Doğum tarixi:</label>
+            <input asp-for="UserDateOfBirth" type="date" max="@today" value="@(Model.UserDateOfBirth == default ? "" : Model.UserDateOfBirth.ToString("yyyy-MM-dd"))" />
+            <span asp-validation-for="UserDateOfBirth" class="auth-error"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="UserSex">Cins:</label>
+            <select asp-for="UserSex">
+                <option value="">Seçilməyib</option>
+                <option value="Kişi">Kişi</option>
+                <option value="Qadın">Qadın</option>
+            </select>
+            <span asp-validation-for="UserSex" class="auth-error"></span>
+        </div>
+    </div>
+
+    <div class="auth-group">
+        <label asp-for="UserPersonalNo">FİN:</label>
+        <input asp-for="UserPersonalNo" maxlength="7" placeholder="FİN daxil edin..." />
+        <span class="auth-info">7 simvol</span>
+        <span asp-validation-for="UserPersonalNo" class="auth-error"></span>
+    </div>
+
+    <div class="auth-row">
+        <div class="auth-group">
+            <label asp-for="UserEmail">E-poçt:</label>
+            <input asp-for="UserEmail" type="email" placeholder="E-poçt ünvanınızı daxil edin..." />
+            <span asp-validation-for="UserEmail" class="auth-error"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="UserPhoneNo">Telefon nömrəsi:</label>
+            <input asp-for="UserPhoneNo" type="tel" placeholder="+994501234567" />
+            <span asp-validation-for="UserPhoneNo" class="auth-error"></span>
+        </div>
+    </div>
+
+    <div class="auth-group">
+        <label asp-for="UserAddress">Ünvan:</label>
+        <input asp-for="UserAddress" placeholder="Ünvanınızı daxil edin..." />
+        <span asp-validation-for="UserAddress" class="auth-error"></span>
+    </div>
+
+    <div class="auth-group">
+        <label asp-for="UserUsername">İstifadəçi adı:</label>
+        <input asp-for="UserUsername" autocomplete="off" placeholder="İstifadəçi adı seçin..." />
+        <span asp-validation-for="UserUsername" class="auth-error"></span>
+    </div>
+
+    <div class="auth-row">
+        <div class="auth-group">
+            <label asp-for="UserPassword">Şifrə:</label>
+            <div class="password-field">
+                <input asp-for="UserPassword" type="password" autocomplete="new-password" placeholder="Şifrə təyin edin..." />
+                <button type="button" class="password-toggle" title="Göstər">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <span class="auth-info">Minimum 8 simvol</span>
+            <span asp-validation-for="UserPassword" class="auth-error"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="ConfirmPassword">Şifrə təkrar:</label>
+            <div class="password-field">
+                <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" placeholder="Şifrəni təkrar daxil edin..." />
+                <button type="button" class="password-toggle" title="Göstər">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="ConfirmPassword" class="auth-error"></span>
+        </div>
+    </div>
+
+    <button type="submit" class="btn"><span></span> QEYDİYYAT</button>
+
+    <p class="auth-link">Artıq hesabın var? <a asp-action="SignIn">Daxil ol</a></p>
+</form>
+
+@section Scripts {
+    <script src="~/Index/JS/Eye.js"></script>
+}

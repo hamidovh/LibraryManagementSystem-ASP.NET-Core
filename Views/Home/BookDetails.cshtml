@@ -1,0 +1,86 @@
+﻿@* ~/Views/Home/BookDetails.cshtml: *@
+
+@model LibraryManagementSystem.Models.ViewModels.BookVM
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = Model.BookName;
+    bool inStock = ViewBag.InStock;
+    var images = Model.TblBookImages.ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Index/CSS/Details.css" asp-append-version="true" />
+}
+
+@* DETAILS-CONTAINER START *@
+<section class="details-container">
+    <h2 class="details-header breadcrumb">
+        <a asp-controller="Home" asp-action="HomeIndex" class="breadcrumb-item">KİTABLAR</a>
+        <span class="breadcrumb-item">@Model.BookName</span>
+    </h2>
+
+    @* DETAILS-MAIN START *@
+    <div class="details-main">
+        <div class="details-gallery">
+            <div class="details-image">
+                <img src="~/Uploads/@(images.FirstOrDefault()?.ImagePath)" alt="@Model.BookName" id="detailsImage" />
+            </div>
+        </div>
+
+        <div class="details-info">
+            <h1 class="details-title">@Model.BookName</h1>
+
+            <p class="details-authors">@string.Join(", ", Model.Authors.Select(a => $"{a.AuthorName} {a.AuthorSurname}"))</p>
+
+            @if (inStock)
+            {
+                <span class="details-status available">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Stokda var
+                </span>
+            }
+            else
+            {
+                <span class="details-status unavailable">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    Stokda yoxdur
+                </span>
+            }
+
+            <dl class="details-facts">
+                <div class="details-fact">
+                    <dt>ISBN</dt>
+                    <dd>@Model.BookIsbn</dd>
+                </div>
+
+                <div class="details-fact">
+                    <dt>Cərimə məbləği</dt>
+                    <dd>@Model.BookFineAmount.ToString("0.00") AZN</dd>
+                </div>
+
+                <div class="details-fact">
+                    <dt>Kateqoriyalar</dt>
+                    <dd class="details-tags">
+                        @foreach (var category in Model.Categories)
+                        {
+                            <a asp-controller="Home" asp-action="HomeIndex" asp-route-categoryId="@category.CategoryId" class="details-tag">@category.CategoryName</a>
+                        }
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="details-about">
+                <h2>Kitab haqqında</h2>
+                <p>@Model.BookAbout</p>
+            </div>
+
+            <a asp-controller="Home" asp-action="HomeIndex" class="details-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kitablara qayıt</span>
+            </a>
+        </div>
+    </div>
+    @* DETAILS-MAIN END *@
+</section>
+@* DETAILS-CONTAINER END *@

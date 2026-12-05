@@ -16,9 +16,9 @@
     <link rel="stylesheet" href="~/AdminControllerCSSs/Transactions.css" asp-append-version="true" />
 }
 
-<!-- CONTENT-CONTAINER START -->
+@* CONTENT-CONTAINER START *@
 <div class="content-container">
-    <!-- CONTENT-HEADER START -->
+    @* CONTENT-HEADER START *@
     <div class="content-header">
         <div class="content-title-area">
             <div class="content-icon">
@@ -31,21 +31,21 @@
             </div>
         </div>
 
-        <!-- BTN-BACK START -->
+        @* BTN-BACK START *@
         <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowIndex" class="btn-back">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Geri</span>
         </a>
-        <!-- BTN-BACK END -->
+        @* BTN-BACK END *@
     </div>
-    <!-- CONTENT-HEADER END -->
+    @* CONTENT-HEADER END *@
 
-    <!-- TRANSACTION-FORM START -->
+    @* TRANSACTION-FORM START *@
     <form asp-area="Admin" asp-controller="Borrows" asp-action="BorrowCreate" method="post" class="transaction-form">
-        <!-- Controller-dən gələn xəta mesajı: -->
+        @* Controller-dən gələn xəta mesajı: *@
         <div asp-validation-summary="ModelOnly" class="validation-message warning-message"></div>
 
-        <!-- FORM-SECTION START -->
+        @* FORM-SECTION START *@
         <div class="form-section">
             <div class="section-title">
                 <i class="fa-solid fa-book-open-reader"></i>
@@ -54,7 +54,7 @@
 
             <div class="form-group">
                 <label asp-for="UserId" class="form-label">İstifadəçi:</label>
-                <select asp-for="UserId" asp-items="users" class="form-select multiselect" data-single data-searchable data-placeholder="İstifadəçi seçin...">
+                <select asp-for="UserId" asp-items="users" class="form-select multiselect" data-placeholder="İstifadəçi seçin...">
                     <option value="0">İstifadəçi seçin...</option>
                 </select>
                 <span class="input-info">Yalnız aktiv istifadəçilər göstərilir.</span>
@@ -63,7 +63,7 @@
 
             <div class="form-group">
                 <label asp-for="BookId" class="form-label">Kitab:</label>
-                <select asp-for="BookId" asp-items="books" class="form-select multiselect" data-single data-searchable data-placeholder="Kitab seçin...">
+                <select asp-for="BookId" asp-items="books" class="form-select multiselect" data-placeholder="Kitab seçin...">
                     <option value="0">Kitab seçin...</option>
                 </select>
                 <span class="input-info">Yalnız aktiv və boş nüsxəsi olan kitablar göstərilir.</span>
@@ -77,9 +77,9 @@
                 <span asp-validation-for="BorrowDueDate" class="validation-message"></span>
             </div>
         </div>
-        <!-- FORM-SECTION END -->
+        @* FORM-SECTION END *@
 
-        <!-- FORM-ACTIONS START -->
+        @* FORM-ACTIONS START *@
         <div class="form-actions">
             <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowIndex" class="btn-cancel">
                 <i class="fa-solid fa-xmark"></i>
@@ -91,14 +91,14 @@
                 <span>Yadda saxla</span>
             </button>
         </div>
-        <!-- FORM-ACTIONS END -->
+        @* FORM-ACTIONS END *@
     </form>
-    <!-- TRANSACTION-FORM END -->
+    @* TRANSACTION-FORM END *@
 </div>
-<!-- CONTENT-CONTAINER END -->
+@* CONTENT-CONTAINER END *@
 
 @section Scripts
 {
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/AdminControllerJSs/MultiSelect.js"></script>
+    <script src="~/AdminControllerJSs/MultiSelect.js" asp-append-version="true"></script>
 }

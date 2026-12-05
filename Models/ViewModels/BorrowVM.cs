@@ -1,8 +1,6 @@
 ﻿/* ~/Models/ViewModels/BorrowVM.cs: */
 
-using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LibraryManagementSystem.Models.ViewModels
 {
@@ -21,16 +19,16 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Display(Name = "İcarə Tarixi")]
         public DateTime BorrowDate { get; set; }
 
-        // <input type="date"> yalnız tarixi göndərir, controller bunu həmin günün sonuna (23:59:59) çevirir:
-        [Display(Name = "Qaytarılma Müddəti")]
-        [Required(ErrorMessage = "Qaytarılma müddəti daxil edilməlidir!")]
+        // <input type="date"> tarixi göndərir, controller bunu həmin günün sonuna (23:59:59) çevirir:
+        [Display(Name = "Son Tarix")]
+        [Required(ErrorMessage = "Son tarix daxil edilməlidir!")]
         [DataType(DataType.Date)]
         public DateTime BorrowDueDate { get; set; }
 
         [Display(Name = "Qaytarılma Tarixi")]
         public DateTime? BorrowReturnDate { get; set; }
 
-        // Index/Edit/Delete/Return səhifələrində göstərmək üçün (DB-yə yazılmır, formdan gəlmir):
+        // Index/Edit/Delete/Return səhifələrində göstərmək üçün (DB-ə yazılmır, formdan gəlmir):
         public string? UserFullName { get; set; }
 
         public string? UserUsername { get; set; }

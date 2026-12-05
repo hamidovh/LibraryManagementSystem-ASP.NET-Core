@@ -1,85 +1,47 @@
 ﻿/* ~/wwwroot/AdminControllerJSs/MultiSelect.js: */
-/* Bu MultiSelect.js faylının istifadə olunduğu səhifələr: BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BorrowCreate.cshtml. */
+/* Bu MultiSelect.js faylının istifadə olunduğu səhifələr: BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BorrowCreate.cshtml, FineCreate.cshtml. */
 /* Bu MultiSelect.js faylındakı classlara Filter.css faylında CSS verilib. */
-/* Rejimlər: <select multiple> - çoxlu seçim; <select data-single> (multiple YOXDUR) - tək seçim (seçəndə dropdown bağlanır, value-su "" və ya "0" olan option placeholder sayılır və siyahıda göstərilmir). */
+/* Rejimlər: <select multiple> - çoxlu seçim; <select> (multiple YOXDUR) - tək seçim (seçəndə dropdown bağlanır, value-su "" və ya "0" olan option placeholder sayılır və siyahıda göstərilmir). */
 
 document.addEventListener(`DOMContentLoaded`, () => {
     const selects = document.querySelectorAll(`.multiselect`);
 
-    selects.forEach(function (select) {
+    selects.forEach((select) => {
+        const isSingle = !select.multiple;
+
+        // Select-in ətrafına düymə, axtarış sahəsi və siyahı olan wrapper qurulur:
         const wrapper = document.createElement(`div`);
         wrapper.className = `multiselect-wrapper`;
+        wrapper.innerHTML = `
+            <button type="button" class="multiselect-trigger">
+                <span class="multiselect-value"></span>
+                <i class="fa-solid fa-chevron-down multiselect-arrow"></i>
+            </button>
+            <div class="multiselect-dropdown">
+                <div class="multiselect-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" class="multiselect-search-input" placeholder="Axtar..." autocomplete="off" />
+                </div>
+                <div class="multiselect-options"></div>
+            </div>`;
 
         select.parentNode.insertBefore(wrapper, select);
-        wrapper.appendChild(select);
-
+        wrapper.prepend(select);
         select.classList.add(`multiselect-source`);
 
-        const button = document.createElement(`button`);
-        button.type = `button`;
-        button.className = `multiselect-trigger`;
+        const trigger = wrapper.querySelector(`.multiselect-trigger`);
+        const selectedText = wrapper.querySelector(`.multiselect-value`);
+        const searchInput = wrapper.querySelector(`.multiselect-search-input`);
+        const optionsList = wrapper.querySelector(`.multiselect-options`);
 
-        const selectedText = document.createElement(`span`);
-        selectedText.className = `multiselect-value`;
-
-        const arrow = document.createElement(`i`);
-        arrow.className = `fa-solid fa-chevron-down multiselect-arrow`;
-
-        button.append(selectedText, arrow);
-
-        const dropdown = document.createElement(`div`);
-        dropdown.className = `multiselect-dropdown`;
-
-        const optionsList = document.createElement(`div`);
-        optionsList.className = `multiselect-options`;
-
-        const isAutoSubmit = select.hasAttribute(`data-autosubmit`);
-        const isSearchable = select.hasAttribute(`data-searchable`); // Axtarış data-searchable atributu ilə işə düşür.
-        const isSingle = select.hasAttribute(`data-single`); // Tək seçim rejimi data-single atributu ilə işə düşür.
-        const storageKey = `multiselect-open`;
-
-        // Tək seçim rejimində value-su boş və ya 0 olan option placeholder sayılır (məsələn, <option value="0">İstifadəçi seçin...</option>):
-        const isEmptyOption = option => isSingle && (option.value === `` || option.value === `0`);
-
-        let searchTerm = ``;
-        let searchInput = null;
-
-        // Axtarış sahəsi (yalnız data-searchable olan selectlər üçün):
-        if (isSearchable) {
-            const searchBox = document.createElement(`div`);
-            searchBox.className = `multiselect-search`;
-
-            const searchIcon = document.createElement(`i`);
-            searchIcon.className = `fa-solid fa-magnifying-glass`;
-
-            searchInput = document.createElement(`input`);
-            searchInput.type = `text`;
-            searchInput.className = `multiselect-search-input`;
-            searchInput.placeholder = `Axtar...`;
-            searchInput.autocomplete = `off`;
-
-            // Yazdıqca axtarış mətni (kiçik hərflə, Azərbaycan əlifbası ilə) saxlanılır və siyahı yenilənir:
-            searchInput.addEventListener(`input`, function () {
-                searchTerm = searchInput.value.trim().toLocaleLowerCase(`az`);
-                renderOptions();
-            });
-
-            // Enter basanda form göndərilmir:
-            searchInput.addEventListener(`keydown`, function (event) {
-                if (event.key === `Enter`) {
-                    event.preventDefault();
-                }
-            }); // Enter: axtarış sahəsində Enter basanda form göndərilmir.
-
-            searchBox.append(searchIcon, searchInput);
-            dropdown.appendChild(searchBox);
+        // Tək seçimdə value-su boş və ya 0 olan option placeholder sayılır (məsələn, <option value="0">İstifadəçi seçin...</option>):
+        function isPlaceholder(option) {
+            return isSingle && (option.value === `` || option.value === `0`);
         }
 
-        dropdown.appendChild(optionsList);
-        wrapper.append(button, dropdown);
-
         function updateSelectedText() {
-            const selectedOptions = Array.from(select.selectedOptions).filter(option => !isEmptyOption(option));
+            const selectedOptions = Array.from(select.selectedOptions).filter(option => !isPlaceholder(option));
+
             if (selectedOptions.length === 0) {
                 selectedText.textContent = select.dataset.placeholder || `Seçim edin...`;
                 selectedText.classList.add(`multiselect-placeholder`);
@@ -93,22 +55,18 @@ document.addEventListener(`DOMContentLoaded`, () => {
         function renderOptions() {
             optionsList.replaceChildren();
 
-            let visibleCount = 0;
+            const searchText = searchInput.value.trim().toLocaleLowerCase(`az`);
+            let foundCount = 0;
 
-            Array.from(select.options).forEach(function (option) {
-                // Tək seçim rejimində placeholder option siyahıda göstərilmir:
-                if (isEmptyOption(option)) {
-                    return;
-                }
-
+            Array.from(select.options).forEach((option) => {
                 const optionText = option.textContent.trim();
 
-                // Axtarışa uyğun gəlməyən elementlər göstərilmir:
-                if (searchTerm !== `` && !optionText.toLocaleLowerCase(`az`).includes(searchTerm)) {
+                // Placeholder və axtarışa uyğun gəlməyən elementlər göstərilmir:
+                if (isPlaceholder(option) || !optionText.toLocaleLowerCase(`az`).includes(searchText)) {
                     return;
                 }
 
-                visibleCount++;
+                foundCount++;
 
                 const item = document.createElement(`button`);
                 item.type = `button`;
@@ -128,111 +86,72 @@ document.addEventListener(`DOMContentLoaded`, () => {
                 item.append(check, name);
                 optionsList.appendChild(item);
 
-                item.addEventListener(`click`, function () {
+                item.addEventListener(`click`, () => {
                     if (isSingle) {
-                        // Tək seçim: əvvəlki seçim silinir, kliklənən seçilir (artıq seçilmişə yenidən klik seçimi təmizləyir):
-                        const wasSelected = option.selected;
-
-                        Array.from(select.options).forEach(function (other) {
-                            other.selected = false;
-                        });
-
-                        if (wasSelected) {
-                            const emptyOption = Array.from(select.options).find(isEmptyOption);
-                            if (emptyOption) {
-                                emptyOption.selected = true;
-                            }
-                        }
-                        else {
-                            option.selected = true;
-                        }
-
-                        updateSelectedText();
+                        option.selected = true; // Tək seçimdə əvvəlki seçim özü silinir.
                         closeDropdown();
-                        renderOptions();
 
-                        // Seçimdən sonra xəta mesajı (varsa) yenidən yoxlanılaraq yox olur (gizli select-ə birbaşa klik olmadığı üçün jQuery Validation özü yoxlamır):
-                        try {
-                            if (window.jQuery && window.jQuery.fn.valid) {
-                                window.jQuery(select).valid();
-                            }
-                        } catch (e) { }
+                        // Seçimdən sonra xəta mesajı (varsa) yox olsun deyə jQuery Validation yenidən yoxlayır:
+                        if (window.jQuery && window.jQuery.fn.valid) {
+                            window.jQuery(select).valid();
+                        }
                     }
                     else {
                         option.selected = !option.selected;
-
-                        updateSelectedText();
-                        renderOptions();
+                        item.classList.toggle(`is-selected`);
+                        check.textContent = option.selected ? `✓` : ``;
                     }
 
-                    // Filtr multiselectlərində klik edən kimi form göndərilir:
-                    if (isAutoSubmit && select.form) {
-                        try {
-                            sessionStorage.setItem(storageKey, select.name);
-                        } catch (e) { }
+                    updateSelectedText();
 
+                    // Filtr selectlərində klik edən kimi form göndərilir, səhifə yenilənəndən sonra dropdown açıq qalır:
+                    if (select.hasAttribute(`data-autosubmit`)) {
+                        sessionStorage.setItem(`multiselect-open`, select.name);
                         select.form.submit();
                     }
                 });
             });
 
-            // Heç nə tapılmadıqda mesaj göstərilir:
-            if (visibleCount === 0) {
+            if (foundCount === 0) {
                 const empty = document.createElement(`div`);
                 empty.className = `multiselect-empty`;
                 empty.textContent = `Nəticə tapılmadı`;
                 optionsList.appendChild(empty);
-            } // Tapılmadı: heç nə uyğun gəlməsə "Nəticə tapılmadı" yazısı çıxır.
-        }
-
-        function openDropdown() {
-            // Digər açıq dropdownlar bağlanır:
-            document.querySelectorAll(`.multiselect-wrapper.is-open`).forEach(function (other) {
-                if (other !== wrapper) {
-                    other.dispatchEvent(new CustomEvent(`multiselect:close`));
-                }
-            });
-
-            wrapper.classList.add(`is-open`);
-            renderOptions();
-
-            // Dropdown açılan kimi yazmağa başlamaq üçün axtarış sahəsi fokuslanır:
-            if (searchInput) {
-                searchInput.focus();
-            } // Açılış: dropdown açılan kimi cursor axtarış sahəsində olur, əlavə klik lazım deyil.
+            }
         }
 
         function closeDropdown() {
             wrapper.classList.remove(`is-open`);
 
-            // Axtarış sıfırlanır ki, növbəti açılışda bütün siyahı görünsün:
-            if (searchInput && searchTerm !== ``) {
-                searchInput.value = ``;
-                searchTerm = ``;
-                renderOptions();
-            } // Bağlanma: dropdown bağlananda axtarış təmizlənir, növbəti açılışda bütün siyahı görünür.
+            // Axtarış təmizlənir ki, növbəti açılışda bütün siyahı görünsün:
+            searchInput.value = ``;
+            renderOptions();
         }
 
-        button.addEventListener(`click`, function () {
+        trigger.addEventListener(`click`, () => {
             if (wrapper.classList.contains(`is-open`)) {
                 closeDropdown();
             }
             else {
-                openDropdown();
+                wrapper.classList.add(`is-open`);
+                renderOptions();
+                searchInput.focus();
             }
         });
 
-        wrapper.addEventListener(`multiselect:close`, closeDropdown);
+        // Axtarış yazdıqca siyahı yenilənir:
+        searchInput.addEventListener(`input`, renderOptions);
 
-        // Kənara klikləyəndə bağlanır (composedPath istifadə olunur, çünki option-a klik edəndə renderOptions() həmin elementi DOM-dan silir və wrapper.contains() səhv nəticə verər).
-        document.addEventListener(`click`, function (event) {
-            if (!event.composedPath().includes(wrapper)) {
-                closeDropdown();
+        // Axtarış sahəsində Enter basanda form göndərilmir:
+        searchInput.addEventListener(`keydown`, (event) => {
+            if (event.key === `Enter`) {
+                event.preventDefault();
             }
         });
 
-        document.addEventListener(`keydown`, function (event) {
-            if (event.key === `Escape`) {
+        // Kənara klikləyəndə dropdown bağlanır (başqa dropdown-un düyməsinə klik də kənar kliksayılır, ona görə eyni anda yalnız biri açıq qalır):
+        document.addEventListener(`click`, (event) => {
+            if (!wrapper.contains(event.target)) {
                 closeDropdown();
             }
         });
@@ -240,14 +159,10 @@ document.addEventListener(`DOMContentLoaded`, () => {
         updateSelectedText();
         renderOptions();
 
-        // Səhifə filtrasiyadan sonra yenilənəndə dropdown açıq qalır:
-        if (isAutoSubmit) {
-            try {
-                if (sessionStorage.getItem(storageKey) === select.name) {
-                    wrapper.classList.add(`is-open`);
-                    sessionStorage.removeItem(storageKey);
-                }
-            } catch (e) { }
+        // Filtrasiyadan sonra səhifə yenilənəndə həmin dropdown açıq qalır:
+        if (sessionStorage.getItem(`multiselect-open`) === select.name) {
+            wrapper.classList.add(`is-open`);
+            sessionStorage.removeItem(`multiselect-open`);
         }
     });
 });

@@ -31,7 +31,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Roles/RoleIndex
         [HttpGet]
-        public async Task<IActionResult> RoleIndex(string sortOrder = "date_desc", int page = 1)
+        public async Task<IActionResult> RoleIndex(string sortOrder = "date_desc", int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum rol sayı:
             int pageSize = 20;
@@ -43,6 +43,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             var roles = _context.TblRoles.AsNoTracking().AsQueryable();
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                roles = roles.Where(r => r.RoleName.Contains(search));
+            }
 
             // Seçilmiş filtrə uyğun sıralama aparılır (default: yenidən köhnəyə):
             switch (sortOrder)
@@ -88,6 +94,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.TotalRoles = totalRoles;
+            ViewBag.Search = search;
 
             return View(roleList);
         }

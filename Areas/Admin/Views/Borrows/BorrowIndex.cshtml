@@ -17,17 +17,20 @@
     <link rel="stylesheet" href="~/AdminControllerCSSs/Filter.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AdminControllerCSSs/Transactions.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AdminControllerCSSs/Modal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/Pagination.css" asp-append-version="true" />
 }
 
-<!-- CONTENT-CONTAINER START -->
+@* CONTENT-CONTAINER START *@
 <div class="content-container">
-    <!-- CONTENT-HEADER START -->
+    @* CONTENT-HEADER START *@
     <div class="content-header">
         <h1 class="content-title">İcarələr</h1>
 
-        <!-- CONTENT-FILTER START -->
+        @* CONTENT-FILTER START *@
         <div class="content-filter">
             <form asp-area="Admin" asp-controller="Borrows" asp-action="BorrowIndex" method="get">
+                <input type="hidden" name="search" value="@ViewBag.Search" />
+
                 <select id="sortOrder" name="sortOrder" class="content-filter-select" onchange="this.form.submit()">
                     <option value="date_desc" selected="@(sortOrder == "date_desc")">Yenidən köhnəyə</option>
                     <option value="date_asc" selected="@(sortOrder == "date_asc")">Köhnədən yeniyə</option>
@@ -44,34 +47,34 @@
 
                 @if (status != "")
                 {
-                    <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowIndex" asp-route-sortOrder="@sortOrder" class="btn-clear-filter" title="Filtri təmizlə">
+                    <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowIndex" asp-route-sortOrder="@sortOrder" asp-route-search="@ViewBag.Search" class="btn-clear-filter" title="Filtrləri təmizlə">
                         <i class="fa-solid fa-xmark"></i>
                         <span>Təmizlə</span>
                     </a>
                 }
             </form>
         </div>
-        <!-- CONTENT-FILTER END -->
+        @* CONTENT-FILTER END *@
 
-        <!-- BTN-CREATE START -->
+        @* BTN-CREATE START *@
         <a class="btn-create" asp-area="Admin" asp-controller="Borrows" asp-action="BorrowCreate">
             <i class="fa-solid fa-plus"></i>
             <span>Yeni İcarə</span>
         </a>
-        <!-- BTN-CREATE END -->
+        @* BTN-CREATE END *@
     </div>
-    <!-- CONTENT-HEADER END -->
+    @* CONTENT-HEADER END *@
 
-    <!-- Ümumi icarə sayı -->
+    @* Ümumi icarə sayı *@
     <div class="content-total">
         <i class="fa-solid fa-book-open-reader"></i>
         Ümumi icarə sayı: @totalBorrows
     </div>
 
-    <!-- Uğur və xəta mesajları (Success, DeleteError, Error): -->
+    @* Uğur və xəta mesajları (Success, DeleteError, Error): *@
     <partial name="_Messages" />
 
-    <!-- CONTENT-LIST START -->
+    @* CONTENT-LIST START *@
     <div class="content-list">
         @if (Model != null && Model.Any())
         {
@@ -83,17 +86,17 @@
                     "Gecikir" => "overdue",
                     _ => "deactive"
                 };
-                <!-- CONTENT-CARD START -->
+                @* CONTENT-CARD START *@
                 <div class="content-card">
-                    <!-- CONTENT-INFO START -->
+                    @* CONTENT-INFO START *@
                     <div class="content-info">
-                        <!-- CONTENT-IMAGE START -->
+                        @* CONTENT-IMAGE START *@
                         <div class="content-image">
                             <i class="fa-solid fa-book-open-reader"></i>
                         </div>
-                        <!-- CONTENT-IMAGE END -->
+                        @* CONTENT-IMAGE END *@
 
-                        <!-- CONTENT-NAME-AREA START -->
+                        @* CONTENT-NAME-AREA START *@
                         <div class="content-name-area">
                             <span class="content-label">İcarə</span>
 
@@ -108,17 +111,17 @@
                                 Müddət: @borrow.BorrowDueDate.ToString("dd.MM.yyyy")
                             </span>
                         </div>
-                        <!-- CONTENT-NAME-AREA END -->
+                        @* CONTENT-NAME-AREA END *@
                     </div>
-                    <!-- CONTENT-INFO END -->
+                    @* CONTENT-INFO END *@
 
-                    <!-- CONTENT-ACTIONS START -->
+                    @* CONTENT-ACTIONS START *@
                     <div class="content-actions">
-                        <!-- STATUS START -->
+                        @* STATUS START *@
                         <span class="status-is-active @statusClass">@borrow.BorrowStatus</span>
-                        <!-- STATUS END -->
+                        @* STATUS END *@
 
-                        <!-- BTN-DETAILS (popup-ı açan button) START -->
+                        @* BTN-DETAILS (popup-ı açan button) START *@
                         <button type="button" class="btn-details" title="Ətraflı məlumat"
                                 data-borrow-id="@borrow.BorrowId"
                                 data-borrow-user-full-name="@borrow.UserFullName"
@@ -134,35 +137,38 @@
                             <i class="fa-solid fa-eye"></i>
 
                         </button>
-                        <!-- BTN-DETAILS (popup-ı açan button) END -->
+                        @* BTN-DETAILS (popup-ı açan button) END *@
 
                         @if (!borrow.BorrowReturnDate.HasValue)
                         {
-                            <!-- BTN-RETURN START -->
+                            @* BTN-RETURN START *@
                             <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowReturn" asp-route-id="@borrow.BorrowId" class="btn-edit" title="Kitabı qaytar">
                                 <i class="fa-solid fa-rotate-left"></i>
                                 <span>Qaytar</span>
                             </a>
-                            <!-- BTN-RETURN END -->
+                            @* BTN-RETURN END *@
 
-                            <!-- BTN-EDIT START -->
+                            @* BTN-EDIT START *@
                             <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowEdit" asp-route-id="@borrow.BorrowId" class="btn-edit" title="Müddəti dəyiş">
                                 <i class="fa-solid fa-pen"></i>
                                 <span>Redaktə Et</span>
                             </a>
-                            <!-- BTN-EDIT END -->
+                            @* BTN-EDIT END *@
                         }
 
-                        <!-- BTN-DELETE START -->
-                        <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowDelete" asp-route-id="@borrow.BorrowId" class="btn-delete" title="Sil">
-                            <i class="fa-solid fa-trash"></i>
-                            <span>Sil</span>
-                        </a>
-                        <!-- BTN-DELETE END -->
+                        else @* @if (borrow.BorrowReturnDate.HasValue) *@
+                        {
+                            @* BTN-DELETE START *@
+                            <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowDelete" asp-route-id="@borrow.BorrowId" class="btn-delete" title="Sil">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>Sil</span>
+                            </a>
+                            @* BTN-DELETE END *@
+                        }
                     </div>
-                    <!-- CONTENT-ACTIONS END -->
+                    @* CONTENT-ACTIONS END *@
                 </div>
-                <!-- CONTENT-CARD END -->
+                @* CONTENT-CARD END *@
             }
         }
         else
@@ -173,26 +179,26 @@
             </div>
         }
     </div>
-    <!-- CONTENT-LIST END -->
+    @* CONTENT-LIST END *@
 
-    <!-- PAGINATION START -->
+    @* PAGINATION START *@
     <partial name="_Pagination" model="@(new PaginationVM
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,
-        PageUrl = p => Url.Action("BorrowIndex", "Borrows", new { area = "Admin", page = p, sortOrder, status })!
+        PageUrl = p => Url.Action("BorrowIndex", "Borrows", new { area = "Admin", page = p, sortOrder, status, search = (string?)ViewBag.Search })!
     })" />
-    <!-- PAGINATION END -->
+    @* PAGINATION END *@
 </div>
-<!-- CONTENT-CONTAINER END -->
+@* CONTENT-CONTAINER END *@
 
-<!-- CONTENT-MODAL START -->
+@* CONTENT-MODAL START *@
 <div class="content-modal" id="borrowModal">
     <div class="modal-container" id="modalContainer"></div>
 
-    <!-- CONTENT-POPUP START -->
+    @* CONTENT-POPUP START *@
     <div class="content-popup">
-        <!-- POPUP-HEADER START -->
+        @* POPUP-HEADER START *@
         <div class="popup-header">
             <div class="popup-title-area">
                 <div class="popup-icon">
@@ -209,11 +215,11 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <!-- POPUP-HEADER END -->
+        @* POPUP-HEADER END *@
 
-        <!-- POPUP-BODY START (icarələrin şəkli olmadığı üçün tək sütun) -->
+        @* POPUP-BODY START (icarələrin şəkli olmadığı üçün tək sütun) *@
         <div class="popup-body" style="grid-template-columns: 1fr;">
-            <!-- POPUP-DETAILS START -->
+            @* POPUP-DETAILS START *@
             <div class="popup-details">
                 <div class="detail-item">
                     <span class="detail-label">
@@ -309,13 +315,13 @@
                     <span class="detail-value" id="popupBorrowFine">-</span>
                 </div>
             </div>
-            <!-- POPUP-DETAILS END -->
+            @* POPUP-DETAILS END *@
         </div>
-        <!-- POPUP-BODY END -->
+        @* POPUP-BODY END *@
     </div>
-    <!-- CONTENT-POPUP END -->
+    @* CONTENT-POPUP END *@
 </div>
-<!-- CONTENT-MODAL END -->
+@* CONTENT-MODAL END *@
 
 @section Scripts
 {

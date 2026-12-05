@@ -1,5 +1,5 @@
 ﻿/* ~/wwwroot/AdminControllerCSSs/Transactions.css: */
-/* Bu Transactions.css faylının istifadə olunduğu səhifələr: CategoryIndex.cshtml, CategoryCreate.cshtml, CategoryEdit.cshtml, CategoryDelete.cshtml, BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BookDelete.cshtml, AuthorIndex.cshtml, AuthorCreate.cshtml, AuthorEdit.cshtml, AuthorDelete.cshtml, RoleIndex.cshtml, RoleCreate.cshtml, RoleEdit.cshtml, RoleDelete.cshtml, UserIndex.cshtml, UserCreate.cshtml, UserCreate.cshtml, UserEdit.cshtml, UserDelete.cshtml, BorrowIndex.cshtml, BorrowCreate.cshtml, BorrowEdit.cshtml, BorrowReturn.cshtml, BorrowDelete.cshtml. */
+/* Bu Transactions.css faylının istifadə olunduğu səhifələr: CategoryIndex.cshtml, CategoryCreate.cshtml, CategoryEdit.cshtml, CategoryDelete.cshtml, BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BookDelete.cshtml, AuthorIndex.cshtml, AuthorCreate.cshtml, AuthorEdit.cshtml, AuthorDelete.cshtml, RoleIndex.cshtml, RoleCreate.cshtml, RoleEdit.cshtml, RoleDelete.cshtml, UserIndex.cshtml, UserCreate.cshtml, UserEdit.cshtml, UserDelete.cshtml, BorrowIndex.cshtml, BorrowCreate.cshtml, BorrowEdit.cshtml, BorrowReturn.cshtml, BorrowDelete.cshtml, FineIndex.cshtml, FineCreate.cshtml, FineEdit.cshtml, FinePay.cshtml, FineDelete.cshtml. */
 
 /* BTN-CREATE START, BTN-BACK START */
 .btn-create, .btn-back {
@@ -74,6 +74,7 @@
 }
 
 .form-group {
+    position: relative;
     display: flex;
     flex-direction: column;
     margin-bottom: 20px;
@@ -136,6 +137,38 @@
     background-color: var(--inputfocusclr);
     border-color: var(--borderhoverclr);
 }
+
+/* PASSWORD-FIELD START */
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field .form-input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    width: 45px;
+    height: 45px;
+    background-color: transparent;
+    color: var(--popiconclr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 14px;
+    transition: 300ms ease;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--txtclr);
+}
+/* PASSWORD-FIELD END */
 
 .form-select { /*  */
     min-height: 40px;

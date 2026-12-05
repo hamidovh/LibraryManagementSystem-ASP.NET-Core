@@ -1,0 +1,244 @@
+﻿/* ~/wwwroot/Index/CSS/LoginPage.css */
+/* Bu LoginPage.css faylının istifadə olunduğu səhifələr: _LoginLayout.cshtml (LoginIndex.cshtml, SignIn.cshtml, SignUp.cshtml). */
+
+.banner {
+    width: 100%;
+    min-height: 100vh;
+    background-image: linear-gradient(var(--sliderhoverclr), var(--sliderhoverclr)), url("../img/library-background.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    width: 85%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+.logo {
+    color: var(--txtclr);
+    cursor: pointer;
+}
+
+.navbar ul li {
+    list-style: none;
+    position: relative;
+    display: inline;
+    margin: 0 20px;
+}
+
+.navbar ul li a {
+    color: var(--txtclr);
+    text-decoration: none;
+}
+
+.navbar ul li::after {
+    content: "";
+    width: 0%;
+    height: 3px;
+    background-color: var(--loginhoverclr);
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    transition: 500ms all;
+}
+
+.navbar ul li:hover::after {
+    width: 100%;
+}
+
+.content {
+    width: 100%;
+    color: var(--txtclr);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px 60px;
+    text-align: center;
+}
+
+.content h2 {
+    font-size: 70px;
+}
+
+.content p {
+    margin: 20px auto;
+}
+
+/* BTN START (DAXİL OL və QEYDİYYAT düymələri) */
+.btn {
+    width: 200px;
+    background-color: transparent;
+    color: var(--txtclr);
+    display: inline-block;
+    margin: 20px 10px;
+    padding: 15px 0;
+    border: 2px solid var(--loginhoverclr);
+    border-radius: 25px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate; /*  */
+}
+
+.btn span {
+    width: 0;
+    height: 100%;
+    background-color: var(--loginhoverclr);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-radius: 25px;
+    z-index: -1;
+    transition: 500ms all;
+}
+
+.btn:hover span {
+    width: 100%;
+}
+
+.btn:hover {
+    border-color: transparent;
+}
+/* BTN END */
+
+/* AUTH-FORM START (SignIn və SignUp formları) */
+.auth-form {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--sliderhoverclr);
+    padding: 40px;
+    border: 1px solid var(--borderhoverclr);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.auth-form-wide {
+    max-width: 760px;
+}
+
+.auth-form h2 {
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 32px;
+}
+
+.auth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.auth-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.auth-group label {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.auth-group input,
+.auth-group select {
+    height: 45px;
+    background-color: var(--borderclr);
+    color: var(--txtclr);
+    padding: 0 12px;
+    border: 1px solid var(--borderhoverclr);
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    transition: 500ms ease;
+}
+
+.auth-group input:focus,
+.auth-group select:focus {
+    border-color: var(--loginhoverclr);
+}
+
+.auth-group input::placeholder {
+    color: var(--borderhoverclr); /* var(--copyrightsclr) */
+}
+
+.auth-group select option {
+    background-color: var(--bcgclr);
+    color: var(--txtclr);
+}
+
+.auth-info {
+    color: var(--borderhoverclr); /* var(--copyrightsclr) */
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.auth-error {
+    color: var(--btndeleteclr);
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.auth-success {
+    background-color: var(--bcgclr);
+    color: var(--loginhoverclr);
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border: 1px solid var(--borderclr);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.auth-form .btn {
+    display: block;
+    margin: 25px auto 10px;
+}
+
+.auth-link {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: var(--loginhoverclr);
+}
+
+/* PASSWORD-FIELD START */
+.password-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.password-field input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    width: 45px;
+    height: 45px;
+    background-color: transparent;
+    color: var(--borderclr); /* var(--plclr) */
+    border: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--txtclr);
+}
+/* PASSWORD-FIELD END */
+/* AUTH-FORM END */

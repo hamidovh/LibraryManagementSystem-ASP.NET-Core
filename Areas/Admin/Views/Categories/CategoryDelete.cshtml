@@ -21,9 +21,9 @@
     <link rel="stylesheet" href="~/AdminControllerCSSs/Delete.css" asp-append-version="true" />
 }
 
-<!-- CONTENT-CONTAINER START -->
+@* CONTENT-CONTAINER START *@
 <div class="content-container">
-    <!-- CONTENT-HEADER START -->
+    @* CONTENT-HEADER START *@
     <div class="content-header">
         <div class="content-title-area">
             <div class="content-icon">
@@ -36,20 +36,20 @@
             </div>
         </div>
 
-        <!-- BTN-BACK START -->
+        @* BTN-BACK START *@
         <a asp-area="Admin" asp-controller="Categories" asp-action="CategoryIndex" class="btn-back">
             <i class="fa-solid fa-arrow-left"></i>
             <span>Geri</span>
         </a>
-        <!-- BTN-BACK END -->
+        @* BTN-BACK END *@
     </div>
-    <!-- CONTENT-HEADER END -->
+    @* CONTENT-HEADER END *@
 
-    <!-- TRANSACTION-FORM START -->
+    @* TRANSACTION-FORM START *@
     <form asp-area="Admin" asp-controller="Categories" asp-action="CategoryDelete" asp-route-id="@Model.CategoryId" method="post" class="transaction-form">
-        <!-- FORM-SECTION START -->
+        @* FORM-SECTION START *@
         <div class="form-section">
-            <!-- DELETE-WARNING START -->
+            @* DELETE-WARNING START *@
             <div class="delete-warning">
                 <div class="warning-icon">
                     <i class="fa-solid fa-triangle-exclamation"></i>
@@ -60,12 +60,12 @@
                     <p>Bu əməliyyat geri qaytarıla bilməz! Kateqoriyanı silməzdən əvvəl məlumatları yoxlayın.</p>
                 </div>
             </div>
-            <!-- DELETE-WARNING END -->
+            @* DELETE-WARNING END *@
 
-            <!-- CONTENT-DATA START -->
+            @* CONTENT-DATA START *@
             <div class="content-data">
-                <!-- IMAGE-BOX START -->
-                <div class="image-box">                    
+                @* IMAGE-BOX START *@
+                <div class="image-box">
                     @if (!string.IsNullOrWhiteSpace(imagePath))
                     {
                         <div class="current-image">
@@ -80,9 +80,9 @@
                         </div>
                     }
                 </div>
-                <!-- IMAGE-BOX END -->
+                @* IMAGE-BOX END *@
 
-                <!-- CONTENT-DETAILS START -->
+                @* CONTENT-DETAILS START *@
                 <div class="content-details">
                     <div class="detail-item">
                         <span class="detail-label">
@@ -106,13 +106,13 @@
                         </span>
                     </div>
 
-                    <div class="detail-item">
+                    <div class="detail-item detail-item-block">
                         <span class="detail-label">
                             <i class="fa-solid fa-align-left"></i>
                             Kateqoriya haqqında
                         </span>
 
-                        <span class="detail-value">
+                        <span class="detail-value detail-value-long">
                             @(string.IsNullOrWhiteSpace(Model.CategoryDescription) ? "-" : Model.CategoryDescription)
                         </span>
                     </div>
@@ -159,18 +159,18 @@
                 </div>
                 <!-- CONTENT-DETAILS END -->
             </div>
-            <!-- CONTENT-DATA END -->
+            @* CONTENT-DATA END *@
 
-            <!-- DELETE-MESSAGE START -->
+            @* DELETE-MESSAGE START *@
             <div class="delete-message">
                 <i class="fa-solid fa-circle-info"></i>
                 <span>Kateqoriyaya bağlı kitablar mövcuddursa, kateqoriya silinməyəcək!</span>
             </div>
-            <!-- DELETE-MESSAGE END -->
+            @* DELETE-MESSAGE END *@
         </div>
-        <!-- FORM-SECTION END -->
+        @* FORM-SECTION END *@
 
-        <!-- FORM-ACTIONS START -->
+        @* FORM-ACTIONS START *@
         <div class="form-actions">
             <a asp-area="Admin" asp-controller="Categories" asp-action="CategoryIndex" class="btn-cancel">Ləğv et</a>
 
@@ -179,8 +179,8 @@
                 <span>Kateqoriyanı sil</span>
             </button>
         </div>
-        <!-- FORM-ACTIONS END -->
+        @* FORM-ACTIONS END *@
     </form>
-    <!-- TRANSACTION-FORM END -->
+    @* TRANSACTION-FORM END *@
 </div>
-<!-- CONTENT-CONTAINER END -->
+@* CONTENT-CONTAINER END *@

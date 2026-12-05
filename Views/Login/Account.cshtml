@@ -1,0 +1,225 @@
+﻿@* ~/Views/Login/Account.cshtml: *@
+
+@model LibraryManagementSystem.Models.ViewModels.AccountVM
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Hesabım";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Index/CSS/Details.css" asp-append-version="true" />
+}
+
+<section class="details-container">
+    <nav class="details-header breadcrumb">
+        <a asp-controller="Home" asp-action="HomeIndex" class="breadcrumb-item active">KİTABLAR</a>
+        <span class="breadcrumb-item active">Hesabım</span>
+    </nav>
+
+    <div class="details-info">
+        <h1 class="details-title">@Model.User.UserFullName</h1>
+        <p class="details-authors">@@@Model.User.UserUsername</p>
+
+        <dl class="details-facts">
+            <div class="details-fact"><dt>Doğum tarixi</dt><dd>@Model.User.UserDateOfBirth.ToString("dd.MM.yyyy")</dd></div>
+            <div class="details-fact"><dt>Cins</dt><dd>@(string.IsNullOrWhiteSpace(Model.User.UserSex) ? "-" : Model.User.UserSex)</dd></div>
+            <div class="details-fact"><dt>FİN</dt><dd>@Model.User.UserPersonalNo</dd></div>
+            <div class="details-fact"><dt>E-poçt</dt><dd>@Model.User.UserEmail</dd></div>
+            <div class="details-fact"><dt>Telefon nömrəsi</dt><dd>@Model.User.UserPhoneNo</dd></div>
+            <div class="details-fact"><dt>Ünvan</dt><dd>@Model.User.UserAddress</dd></div>
+            <div class="details-fact" style="display: none"><dt>Rol</dt><dd>@Model.User.RoleName</dd></div>
+            <div class="details-fact"><dt>Qeydiyyat tarixi</dt><dd>@Model.User.UserRegistrationDate.ToString("dd.MM.yyyy HH:mm")</dd></div>
+        </dl>
+
+        <h2 class="account-title">Ümumi məlumat</h2>
+        <dl class="details-facts">
+            <div class="details-fact"><dt>Götürülmüş icarələrin sayı</dt><dd>@Model.TotalBorrowCount</dd></div>
+            <div class="details-fact"><dt>Aktiv icarələr</dt><dd>@Model.ActiveBorrows.Count</dd></div>
+            <div class="details-fact"><dt>Keçmiş icarələr</dt><dd>@Model.PastBorrows.Count</dd></div>
+            <div class="details-fact"><dt>Götürülmüş fərqli kitablar</dt><dd>@Model.BookNames.Count</dd></div>
+            <div class="details-fact"><dt>Ödənilməli ümumi məbləğ</dt><dd>@Model.TotalPayable.ToString("0.##") AZN</dd></div>
+        </dl>
+
+        <h2 class="account-title">Aktiv icarələr</h2>
+        @if (Model.ActiveBorrows.Count == 0)
+        {
+            <p class="account-empty">Aktiv icarə yoxdur.</p>
+        }
+        else
+        {
+            <div class="account-table-wrap">
+                <table class="account-table">
+                    <thead>
+                        <tr>
+                            <th>Kitab</th>
+                            <th>Götürülmə tarixi</th>
+                            <th>Son tarix</th>
+                            <th>Gecikmə (gün)</th>
+                            <th>Günlük cərimə</th>
+                            <th>Yığılan cərimə</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var borrow in Model.ActiveBorrows)
+                        {
+                            <tr>
+                                <td>@borrow.BookName</td>
+                                <td>@borrow.BorrowDate.ToString("dd.MM.yyyy")</td>
+                                <td>@borrow.BorrowDueDate.ToString("dd.MM.yyyy")</td>
+                                <td>@borrow.LateDays</td>
+                                <td>@borrow.FinePerDay.ToString("0.##") AZN</td>
+                                <td>@borrow.LateAmount.ToString("0.##") AZN</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h2 class="account-title">Keçmiş icarələr</h2>
+        @if (Model.PastBorrows.Count == 0)
+        {
+            <p class="account-empty">Keçmiş icarə yoxdur.</p>
+        }
+        else
+        {
+            <div class="account-table-wrap">
+                <table class="account-table">
+                    <thead>
+                        <tr>
+                            <th>Kitab</th>
+                            <th>Götürülmə tarixi</th>
+                            <th>Son tarix</th>
+                            <th>Qaytarılma tarixi</th>
+                            <th>Gecikmə (gün)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var borrow in Model.PastBorrows)
+                        {
+                            <tr>
+                                <td>@borrow.BookName</td>
+                                <td>@borrow.BorrowDate.ToString("dd.MM.yyyy")</td>
+                                <td>@borrow.BorrowDueDate.ToString("dd.MM.yyyy")</td>
+                                <td>@borrow.BorrowReturnDate!.Value.ToString("dd.MM.yyyy")</td>
+                                <td>@borrow.LateDays</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h2 class="account-title">Aktiv cərimələr</h2>
+        @if (Model.UnpaidFines.Count == 0)
+        {
+            <p class="account-empty">Ödənilməmiş cərimə yoxdur.</p>
+        }
+        else
+        {
+            <div class="account-table-wrap">
+                <table class="account-table">
+                    <thead>
+                        <tr>
+                            <th>Kitab</th>
+                            <th>Səbəb</th>
+                            <th>Cərimə tarixi</th>
+                            <th>Gecikmə (gün)</th>
+                            <th>Günlük cərimə</th>
+                            <th>Məbləğ</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var fine in Model.UnpaidFines)
+                        {
+                            <tr>
+                                <td>@fine.BookName</td>
+                                <td>@fine.FineReason</td>
+                                <td>@fine.FineDate.ToString("dd.MM.yyyy")</td>
+                                <td>@fine.LateDays</td>
+                                <td>@fine.FinePerDay.ToString("0.##") AZN</td>
+                                <td>@fine.FineAmount.ToString("0.##") AZN</td>
+                                <td><button type="button">Ödə</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h2 class="account-title">Ödənilmiş cərimələr</h2>
+        @if (Model.PaidFines.Count == 0)
+        {
+            <p class="account-empty">Ödənilmiş cərimə yoxdur.</p>
+        }
+        else
+        {
+            <div class="account-table-wrap">
+                <table class="account-table">
+                    <thead>
+                        <tr>
+                            <th>Kitab</th>
+                            <th>Səbəb</th>
+                            <th>Cərimə tarixi</th>
+                            <th>Gecikmə (gün)</th>
+                            <th>Məbləğ</th>
+                            <th>Ödəniş tarixi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var fine in Model.PaidFines)
+                        {
+                            <tr>
+                                <td>@fine.BookName</td>
+                                <td>@fine.FineReason</td>
+                                <td>@fine.FineDate.ToString("dd.MM.yyyy")</td>
+                                <td>@fine.LateDays</td>
+                                <td>@fine.FineAmount.ToString("0.##") AZN</td>
+                                <td>@(fine.FinePaymentDate == null ? "-" : fine.FinePaymentDate.Value.ToString("dd.MM.yyyy"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h2 class="account-title">Götürdüyüm kitablar</h2>
+        @if (Model.BookNames.Count == 0)
+        {
+            <p class="account-empty">Hələ kitab götürməmisiniz.</p>
+        }
+        else
+        {
+            <div class="details-tags account-books">
+                @foreach (var bookName in Model.BookNames)
+                {
+                    <span class="details-tag">@bookName</span>
+                }
+            </div>
+        }
+
+        <div class="details-actions" style="justify-content: center;">
+            <a asp-controller="Home" asp-action="HomeIndex" class="details-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Əsas səhifə</span>
+            </a>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-area="Admin" asp-controller="Main" asp-action="MainAdminIndex" class="details-back">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span>Admin paneli</span>
+                </a>
+            }
+
+            <form asp-controller="Login" asp-action="Logout" method="post">
+                <button type="submit" class="details-back">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Çıx</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

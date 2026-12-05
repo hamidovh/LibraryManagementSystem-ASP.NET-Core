@@ -8,13 +8,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize]
     //[Authorize(Roles = "Admin")]
     public class FinesController : Controller
     {
@@ -31,7 +31,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Fines/FineIndex
         [HttpGet]
-        public async Task<IActionResult> FineIndex(string sortOrder = "date_desc", string status = "", string reason = "", int page = 1)
+        public async Task<IActionResult> FineIndex(string sortOrder = "date_desc", string status = "", string reason = "", int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum cərimə sayı:
             int pageSize = 20;
@@ -43,6 +43,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             var fines = _context.TblFines.AsNoTracking().AsQueryable();
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                fines = fines.Where(f => (f.Borrow.User.UserName + " " + f.Borrow.User.UserSurname).Contains(search) || f.Borrow.User.UserUsername.Contains(search) || f.Borrow.Book.BookName.Contains(search));
+            }
 
             // Ödəniş statusuna görə filtr (paid / unpaid, boşdursa hamısı):
             switch (status)
@@ -132,6 +138,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             ViewBag.TotalFines = totalFines;
             ViewBag.TotalAmount = totalAmount;
             ViewBag.TotalUnpaidAmount = totalUnpaidAmount;
+            ViewBag.Search = search;
 
             return View(fineList);
         }
@@ -226,6 +233,17 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 if (hasFine)
                 {
                     ModelState.AddModelError(nameof(model.BorrowId), "Bu icarəyə artıq cərimə yazılıb!");
+                }
+
+                // Gecikmə cəriməsi yalnız həqiqətən gecikmiş icarəyə yazıla bilər (qaytarılıbsa qaytarılma tarixinə, qaytarılmayıbsa indiki vaxta görə):
+                if (model.FineReason == ReasonLate)
+                {
+                    bool wasLate = borrow.BorrowReturnDate.HasValue ? borrow.BorrowReturnDate.Value > borrow.BorrowDueDate : DateTime.Now > borrow.BorrowDueDate;
+
+                    if (!wasLate)
+                    {
+                        ModelState.AddModelError(nameof(model.BorrowId), "Bu icarə hələ gecikməyib, gecikmə cəriməsi yazıla bilməz!");
+                    }
                 }
 
                 // İtirilmə cəriməsi yalnız hələ qaytarılmamış icarə üçün yaradıla bilər:
@@ -480,60 +498,6 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             TempData["Success"] = "Cərimə ödənilmiş kimi qeyd edildi!";
-            return RedirectToAction(nameof(FineIndex));
-        }
-
-        // GET: Admin/Fines/FineDelete/5
-        [HttpGet]
-        public async Task<IActionResult> FineDelete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var fine = await _context.TblFines.AsNoTracking().Include(f => f.Borrow).ThenInclude(b => b.User).Include(f => f.Borrow).ThenInclude(b => b.Book).FirstOrDefaultAsync(f => f.FineId == id);
-
-            if (fine == null)
-            {
-                return NotFound();
-            }
-
-            return View(MapToVM(fine));
-        }
-
-        // POST: Admin/Fines/FineDelete/5
-        [HttpPost, ActionName("FineDelete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> FineDeleteConfirmed(int id)
-        {
-            var fine = await _context.TblFines.FirstOrDefaultAsync(f => f.FineId == id);
-
-            if (fine == null)
-            {
-                return NotFound();
-            }
-
-            // Ödənilmiş cərimə maliyyə qeydidir, silinə bilməz:
-            if (fine.FineIsPaid)
-            {
-                TempData["DeleteError"] = "Ödənilmiş cəriməni silmək mümkün deyil!";
-                return RedirectToAction(nameof(FineIndex));
-            }
-
-            _context.TblFines.Remove(fine);
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException)
-            {
-                TempData["DeleteError"] = "Bu cəriməni silmək mümkün deyil! Cəriməyə bağlı məlumatlar mövcuddur.";
-                return RedirectToAction(nameof(FineIndex));
-            }
-
-            TempData["Success"] = "Cərimə uğurla silindi!";
             return RedirectToAction(nameof(FineIndex));
         }
     }

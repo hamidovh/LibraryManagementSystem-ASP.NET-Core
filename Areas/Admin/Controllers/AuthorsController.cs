@@ -34,7 +34,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Authors/AuthorIndex
         [HttpGet]
-        public async Task<IActionResult> AuthorIndex(string sortOrder = "date_desc", int page = 1)
+        public async Task<IActionResult> AuthorIndex(string sortOrder = "date_desc", int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum müəllif sayı:
             int pageSize = 20;
@@ -46,6 +46,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             var authors = _context.TblAuthors.AsNoTracking().Include(a => a.TblAuthorImages).AsQueryable();
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                authors = authors.Where(a => (a.AuthorName + " " + a.AuthorSurname).Contains(search));
+            }
 
             // Seçilmiş filtrə uyğun sıralama aparılır (default: yenidən köhnəyə):
             switch (sortOrder)
@@ -93,6 +99,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.TotalAuthors = totalAuthors;
+            ViewBag.Search = search;
 
             return View(authorList);
         }

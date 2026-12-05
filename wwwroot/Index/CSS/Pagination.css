@@ -1,0 +1,38 @@
+﻿/* ~/wwwroot/Index/CSS/Pagination.css */
+/* Bu Pagination.css faylının istifadə olunduğu səhifələr: HomeIndex.cshtml, AuthorIndex.cshtml, CategoryIndex.cshtml, BookIndex.cshtml, RoleIndex.cshtml, UserIndex.cshtml, BorrowIndex.cshtml, FineIndex.cshtml. */
+
+/* PAGINATION START */
+.pagination-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.pagination-btn {
+    min-width: 40px;
+    height: 40px;
+    background-color: var(--primaryclr);
+    color: var(--plclr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 15px;
+    border: 1px solid var(--borderclr);
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 500ms ease;
+}
+
+.pagination-btn:hover,
+.pagination-btn.active {
+    background-color: var(--hoverclr);
+    color: var(--txtclr);
+    border-color: var(--borderhoverclr);
+    font-weight: 600;
+}
+/* PAGINATION END */

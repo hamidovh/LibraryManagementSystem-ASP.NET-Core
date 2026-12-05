@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using LibraryManagementSystem.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,7 +40,9 @@ public partial class LMSdbContext : DbContext
     // #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
 
     /*protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=LibraryManagementSystemDb;Integrated Security=True;TrustServerCertificate=True");*/
+    /* yuxarıdakı hissəni mən commentə salmışam */
 
+    /* bu hissəni mən əlavə eləmişəm */
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
@@ -47,6 +50,7 @@ public partial class LMSdbContext : DbContext
             optionsBuilder.UseSqlServer("name=appconnection");
         }
     }
+    /* bu hissəni mən əlavə eləmişəm */
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -184,6 +188,23 @@ public partial class LMSdbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_tblUsers_tblRoles");
         });
+
+        /* bu hissəni mən əlavə eləmişəm */
+        // Triggeri olan cədvəllərdə INSERT/UPDATE/DELETE zamanı OUTPUT klauzunu istifadə etmə:
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes().ToList())
+        {
+            // Junction cədvəlləri (tblBookAuthors, tblBookCategories) shared-type entity-dir, onları keçirik:
+            if (entityType.HasSharedClrType)
+            {
+                continue;
+            }
+
+            modelBuilder.Entity(entityType.ClrType).ToTable(tb => tb.UseSqlOutputClause(false));
+        }
+
+        modelBuilder.SharedTypeEntity<Dictionary<string, object>>("TblBookAuthor").ToTable("tblBookAuthors", tb => tb.UseSqlOutputClause(false));
+        modelBuilder.SharedTypeEntity<Dictionary<string, object>>("TblBookCategory").ToTable("tblBookCategories", tb => tb.UseSqlOutputClause(false));
+        /* bu hissəni mən əlavə eləmişəm */
 
         OnModelCreatingPartial(modelBuilder);
     }

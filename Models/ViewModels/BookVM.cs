@@ -1,12 +1,7 @@
 ﻿/* ~/Models/ViewModels/BookVM.cs: */
 
 using LibraryManagementSystem.Data.Entities;
-using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LibraryManagementSystem.Models.ViewModels
 {
@@ -16,7 +11,7 @@ namespace LibraryManagementSystem.Models.ViewModels
 
         [Display(Name = "Kitabın Adı")]
         [Required(ErrorMessage = "Kitabın adı daxil edilməlidir!")]
-        [StringLength(255, ErrorMessage = "Kitabın adı maksimum 255 simvoldan ibarət ola bilər!")]
+        [StringLength(255, ErrorMessage = "Kitabın adı çox uzundur!")]
         public string BookName { get; set; } = null!;
 
         [Display(Name = "ISBN")]
@@ -24,20 +19,20 @@ namespace LibraryManagementSystem.Models.ViewModels
         [StringLength(17, ErrorMessage = "ISBN maksimum 17 simvoldan ibarət ola bilər!")]
         public string BookIsbn { get; set; } = null!;
 
-        [Display(Name = "Kitab haqqında")]
+        [Display(Name = "Kitab Haqqında")]
         public string? BookAbout { get; set; }
 
-        [Display(Name = "Stok miqdarı")]
+        [Display(Name = "Stok Miqdarı")]
         [Required(ErrorMessage = "Stok miqdarı daxil edilməlidir!")]
-        [Range(0, int.MaxValue, ErrorMessage = "Stok miqdarı 0 və ya daha böyük olmalıdır!")]        
+        [Range(0, int.MaxValue, ErrorMessage = "Stok miqdarı mənfi ola bilməz!")]
         public int BookStockQuantity { get; set; }
 
-        [Display(Name = "Cərimə məbləği")]
+        [Display(Name = "Cərimə Məbləği")]
         [Required(ErrorMessage = "Cərimə məbləği daxil edilməlidir!")]
-        [Range(typeof(decimal), "0", "999.99", ErrorMessage = "Cərimə məbləği 0 ilə 999.99 arasında olmalıdır!")]        
+        [Range(typeof(decimal), "0", "999.99", ErrorMessage = "Cərimə məbləği 0 ilə 999.99 arasında olmalıdır!")]
         public decimal BookFineAmount { get; set; }
 
-        [Display(Name = "Kitab aktivdir")]
+        [Display(Name = "Kitab Aktivdir")]
         public bool BookIsActive { get; set; }
 
         [Display(Name = "Kitabın Əlavə Edilmə Tarixi")]
@@ -49,15 +44,17 @@ namespace LibraryManagementSystem.Models.ViewModels
         // Mövcud kitab şəkilləri:
         public virtual ICollection<TblBookImage> TblBookImages { get; set; } = new List<TblBookImage>();
 
-        // Kitaba aid müəlliflər:
+        // Kitabın müəllifləri:
         public virtual ICollection<TblAuthor> Authors { get; set; } = new List<TblAuthor>();
 
-        // Kitaba aid kateqoriyalar:
+        // Kitabın aid olduğu kateqoriyalar:
         public virtual ICollection<TblCategory> Categories { get; set; } = new List<TblCategory>();
 
         // Yeni kitab şəkli yükləmək üçün:
         [Display(Name = "Kitabın Şəkli")]
         public IFormFile? ImageFile { get; set; }
+
+        public string? CurrentImagePath { get; set; }
 
         // Şəkil silmə property-si:
         public bool DeleteImage { get; set; }

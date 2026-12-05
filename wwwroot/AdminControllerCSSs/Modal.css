@@ -1,5 +1,5 @@
 ﻿/* ~/wwwroot/AdminControllerCSSs/Modal.css: */
-/* Bu Modal.css faylının istifadə olunduğu səhifələr: CategoryIndex.cshtml, CategoryDelete.cshtml, BookIndex.cshtml, BookDelete.cshtml, AuthorIndex.cshtml, AuthorDelete.cshtml, RoleIndex.cshtml, RoleDelete.cshtml, UserIndex.cshtml, UserDelete.cshtml, BorrowIndex.cshtml, BorrowReturn.cshtml, BorrowDelete.cshtml. */
+/* Bu Modal.css faylının istifadə olunduğu səhifələr: CategoryIndex.cshtml, CategoryDelete.cshtml, BookIndex.cshtml, BookDelete.cshtml, AuthorIndex.cshtml, AuthorDelete.cshtml, RoleIndex.cshtml, RoleDelete.cshtml, UserIndex.cshtml, UserDelete.cshtml, BorrowIndex.cshtml, BorrowReturn.cshtml, BorrowDelete.cshtml, FineIndex.cshtml, FinePay.cshtml, FineDelete.cshtml. */
 
 /* CONTENT-MODAL START */
 .content-modal {
@@ -28,7 +28,6 @@
     width: 100%;
     max-width: 700px;
     max-height: 600px;
-    /* max-height: min(600px, 90vh); */
     background-color: var(--hoverclr);
     color: var(--txtclr);
     display: flex;
@@ -112,8 +111,10 @@
     /* max-height: none; */
     padding: 25px;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borderclr) transparent;
     display: grid;
-    grid-template-columns: 190px 1fr; /*  */
+    grid-template-columns: 190px 1fr;
     flex: 1;
     gap: 25px;
 }
@@ -121,6 +122,7 @@
 .popup-image-area {
     width: 200px;
     height: auto;
+    min-height: 220px;
     background-color: var(--bcgclr);
     display: flex;
     flex-direction: column;
@@ -154,6 +156,7 @@
 
 /* POPUP-DETAILS START */
 .popup-details {
+    min-width: 0;
     display: flex;
     flex-direction: column;
 }
@@ -163,6 +166,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 30px;
     padding: 10px 0;
     border-bottom: 1px solid var(--borderclr);
 }
@@ -188,11 +192,47 @@
 }
 
 .detail-value {
+    min-width: 0;
     color: var(--popdetailvalue);
     margin-left: auto;
     text-align: right;
     font-size: 12px;
 }
+
+/* Index və Delete səhifələrində uzun mətn CSS */
+.detail-item.detail-item-block {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.detail-item-block .detail-value-long {
+    max-height: 150px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--borderclr);
+    border-radius: 6px;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borderclr) transparent;
+}
+
+.detail-item-block .detail-value-long::-webkit-scrollbar {
+    width: 6px;
+}
+
+.detail-item-block .detail-value-long::-webkit-scrollbar-thumb {
+    background-color: var(--borderclr);
+    border-radius: 10px;
+}
+
+.detail-item-block .detail-value-long::-webkit-scrollbar-track {
+    background: transparent;
+}
+/* Index və Delete səhifələrində uzun mətn CSS */
 
 .popup-is-active, .status-is-active {
     min-width: 70px;

@@ -19,15 +19,11 @@ using System.Threading.Tasks;
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize]
     //[Authorize(Roles = "Admin")]
     public class UsersController : Controller
     {
         private readonly LMSdbContext _context;
         private readonly IPasswordHasher<TblUser> _passwordHasher;
-
-        // Parolu hash edən sinif (əlavə paket tələb etmir, hər hash-ə özü unikal "salt" əlavə edir):
-        //private readonly PasswordHasher<TblUser> _passwordHasher = new PasswordHasher<TblUser>();
 
         public UsersController(LMSdbContext context, IPasswordHasher<TblUser> passwordHasher)
         {
@@ -37,7 +33,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Users/UserIndex
         [HttpGet]
-        public async Task<IActionResult> UserIndex(string sortOrder = "date_desc", int page = 1)
+        public async Task<IActionResult> UserIndex(string sortOrder = "date_desc", List<int>? roleIds = null, int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum istifadəçi sayı:
             int pageSize = 20;
@@ -48,7 +44,21 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 page = 1;
             }
 
+            roleIds ??= new List<int>(); // ??= - "null-dursa yeni boş siyahı ver" deməkdir.
+
             var users = _context.TblUsers.AsNoTracking().AsQueryable();
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                users = users.Where(u => (u.UserName + " " + u.UserSurname).Contains(search) || u.UserUsername.Contains(search));
+            }
+
+            // Rola görə filtr (seçilmiş rola aid istifadəçilər):
+            if (roleIds.Any())
+            {
+                users = users.Where(u => roleIds.Contains(u.RoleId));
+            }
 
             // Seçilmiş filtrə uyğun sıralama aparılır (default: yenidən köhnəyə):
             switch (sortOrder)
@@ -98,16 +108,21 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 RoleName = u.Role.RoleName
             }).ToListAsync();
 
+            // Filtr dropdownu üçün rollar:
+            ViewBag.FilterRoles = await _context.TblRoles.Where(r => r.RoleIsActive || roleIds.Contains(r.RoleId)).OrderBy(r => r.RoleName).ToListAsync();
+            ViewBag.SelectedRoleIds = roleIds;
+
             // Məlumatlar Viewa ötürülür:
             ViewBag.SortOrder = sortOrder;
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.TotalUsers = totalUsers;
+            ViewBag.Search = search;
 
             return View(userList);
         }
 
-        // Create/Edit səhifələrində rolların siyahısı doldurulur (yüklənir) (keepRoleId: deaktiv olsa belə siyahıda qalmalı olan (istifadəçinin hazırkı) rolun ID-si):
+        // Create/Edit səhifələrində rolların siyahısı doldurulur (keepRoleId: deaktiv olsa belə siyahıda qalmalı olan (istifadəçinin hazırkı) rolun ID-si):
         private async Task LoadRoles(int? keepRoleId = null)
         {
             ViewBag.Roles = await _context.TblRoles.Where(r => r.RoleIsActive || r.RoleId == keepRoleId).OrderBy(r => r.RoleName).ToListAsync();

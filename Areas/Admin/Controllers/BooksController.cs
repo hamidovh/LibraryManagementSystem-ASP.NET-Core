@@ -19,7 +19,6 @@ using System.Threading.Tasks;
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize]
     //[Authorize(Roles = "Admin")]
     public class BooksController : Controller
     {
@@ -34,10 +33,10 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Books/BookIndex
         [HttpGet]
-        public async Task<IActionResult> BookIndex(string sortOrder = "date_desc", List<int>? authorIds = null, List<int>? categoryIds = null, int page = 1)
+        public async Task<IActionResult> BookIndex(string sortOrder = "date_desc", List<int>? authorIds = null, List<int>? categoryIds = null, int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum kitab sayı:
-            int pageSize = 20;
+            int pageSize = 21;
 
             // Səhifə nömrəsinin 1-dən kiçik olmasının qarşısı alınır:
             if (page < 1)
@@ -49,6 +48,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             categoryIds ??= new List<int>(); // ??= - "null-dursa yeni boş siyahı ver" deməkdir.
 
             var books = _context.TblBooks.AsNoTracking().AsQueryable();
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                books = books.Where(b => b.BookName.Contains(search) || b.BookIsbn.Contains(search));
+            }
 
             // Müəllifə görə filtr (seçilmiş müəlliflərdən ən azı birinə aid olan kitablar):
             if (authorIds.Any())
@@ -119,6 +124,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.TotalBooks = totalBooks;
+            ViewBag.Search = search;
 
             return View(bookList);
         }
@@ -146,7 +152,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // Viewda göstərmək üçün müəllif və kateqoriyaların siyahısı gətirilir:
             await LoadAuthorsAndCategories();
             return View(model);
-        }        
+        }
 
         // POST: Admin/Books/BookCreate
         [HttpPost]
@@ -339,7 +345,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             if (isNotChanged)
-            {                
+            {
                 ModelState.AddModelError(string.Empty, "Heç bir dəyişiklik edilməyib!");
                 return await Redisplay();
             }
@@ -362,7 +368,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             book.BookIsActive = model.BookIsActive;
             book.BookUpdatedDate = DateTime.Now;
 
-            // Mövcud müəllif əlaqələri təmizlənir, daha sonra müəllif əlaqələri yenilənir:
+            /*// Mövcud müəllif əlaqələri təmizlənir, daha sonra müəllif əlaqələri yenilənir:
             book.Authors.Clear();
             // Yeni seçilmiş müəlliflər əlavə edilir:
             if (newAuthorIds.Any())
@@ -384,6 +390,34 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 {
                     book.Categories.Add(category);
                 }
+            }*/
+
+            // Seçilməyən müəlliflər silinir:
+            foreach (var author in book.Authors.Where(a => !newAuthorIds.Contains(a.AuthorId)).ToList())
+            {
+                book.Authors.Remove(author);
+            }
+
+            // Yeni seçilən müəlliflər əlavə edilir:
+            var addAuthorIds = newAuthorIds.Except(oldAuthorIds).ToList();
+            var addAuthors = await _context.TblAuthors.Where(a => addAuthorIds.Contains(a.AuthorId)).ToListAsync();
+            foreach (var author in addAuthors)
+            {
+                book.Authors.Add(author);
+            }
+
+            // Seçilməyən kateqoriyalar silinir:
+            foreach (var category in book.Categories.Where(c => !newCategoryIds.Contains(c.CategoryId)).ToList())
+            {
+                book.Categories.Remove(category);
+            }
+
+            // Yeni seçilən kateqoriyalar əlavə edilir:
+            var addCategoryIds = newCategoryIds.Except(oldCategoryIds).ToList();
+            var addCategories = await _context.TblCategories.Where(c => addCategoryIds.Contains(c.CategoryId)).ToListAsync();
+            foreach (var category in addCategories)
+            {
+                book.Categories.Add(category);
             }
 
             // Kitabın hazırkı ilk şəkli tapılır:
@@ -493,7 +527,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            // Kitaba bağlı aktiv icarə olub-olmadığı yoxlanılır:
+            // Kitab hazırda icarədədirsə, silinmir:
             bool hasActiveBorrow = await _context.TblBorrows.AnyAsync(b => b.BookId == id && b.BorrowReturnDate == null);
 
             if (hasActiveBorrow)
@@ -502,18 +536,22 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return RedirectToAction(nameof(BookIndex));
             }
 
-            // Qaytarılmış icarələr də FK ilə (NO ACTION) silməni bloklayır:
-            bool hasBorrowHistory = await _context.TblBorrows.AnyAsync(b => b.BookId == id);
+            // Kitaba aid ödənilməmiş cərimə varsa, silinmir:
+            bool hasUnpaidFine = await _context.TblFines.AnyAsync(f => f.Borrow.BookId == id && !f.FineIsPaid);
 
-            if (hasBorrowHistory)
+            if (hasUnpaidFine)
             {
-                TempData["DeleteError"] = "Bu kitabı silmək mümkün deyil! Kitaba aid icarə tarixçəsi mövcuddur.";
+                TempData["DeleteError"] = "Bu kitabı silmək mümkün deyil! Kitaba aid ödənilməmiş cərimə mövcuddur.";
                 return RedirectToAction(nameof(BookIndex));
             }
 
+            // Kitabın keçmiş icarələri və ödənilmiş cərimələri FK səbəbindən kitabdan əvvəl silinir (müəllif və kateqoriya əlaqələrini DB özü CASCADE ilə silir):
+            var fines = await _context.TblFines.Where(f => f.Borrow.BookId == id).ToListAsync();
+            var borrows = await _context.TblBorrows.Where(b => b.BookId == id).ToListAsync();
             var imagePaths = book.TblBookImages.Select(i => i.ImagePath).ToList();
 
-            // Kitabı DBdən silirik:
+            _context.TblFines.RemoveRange(fines);
+            _context.TblBorrows.RemoveRange(borrows);
             _context.TblBooks.Remove(book);
 
             try
@@ -526,7 +564,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return RedirectToAction(nameof(BookIndex));
             }
 
-            // DBdən silindikdən sonra fiziki şəkillər silinir:
+            // Kitab DB-dən silindikdən sonra fiziki şəkillər silinir:
             foreach (var imagePath in imagePaths)
             {
                 _images.Delete(imagePath);

@@ -14,7 +14,6 @@ using System.Threading.Tasks;
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize]
     //[Authorize(Roles = "Admin")]
     public class BorrowsController : Controller
     {
@@ -27,7 +26,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Borrows/BorrowIndex
         [HttpGet]
-        public async Task<IActionResult> BorrowIndex(string sortOrder = "date_desc", string status = "", int page = 1)
+        public async Task<IActionResult> BorrowIndex(string sortOrder = "date_desc", string status = "", int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum icarə sayı:
             int pageSize = 20;
@@ -41,6 +40,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             var now = DateTime.Now; // Bütün sorğuda eyni "indi" istifadə olunsun deyə bir dəfə götürülür.
 
             var borrows = _context.TblBorrows.AsNoTracking().AsQueryable();
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                borrows = borrows.Where(b => (b.User.UserName + " " + b.User.UserSurname).Contains(search) || b.User.UserUsername.Contains(search) || b.Book.BookName.Contains(search));
+            }
 
             // Statusa görə filtr (active / overdue / returned, boşdursa hamısı):
             switch (status)
@@ -110,6 +115,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.TotalBorrows = totalBorrows;
+            ViewBag.Search = search;
 
             return View(borrowList);
         }
@@ -439,6 +445,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             var returnDate = DateTime.Now;
+
+            if (returnDate < borrow.BorrowDate)
+            {
+                returnDate = borrow.BorrowDate;
+            }
+
             int lateDays = CalculateLateDays(borrow.BorrowDueDate, returnDate);
             decimal fineAmount = lateDays * borrow.Book.BookFineAmount;
 
@@ -488,6 +500,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            if (borrow.BorrowReturnDate == null)
+            {
+                TempData["DeleteError"] = "Bu icarəni silmək mümkün deyil! Kitab hələ qaytarılmayıb.";
+                return RedirectToAction(nameof(BorrowIndex));
+            }
+
             return View(MapToVM(borrow));
         }
 
@@ -496,20 +514,31 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> BorrowDeleteConfirmed(int id)
         {
-            var borrow = await _context.TblBorrows.FirstOrDefaultAsync(b => b.BorrowId == id);
+            var borrow = await _context.TblBorrows.Include(b => b.TblFine).FirstOrDefaultAsync(b => b.BorrowId == id);
 
             if (borrow == null)
             {
                 return NotFound();
             }
 
-            // İcarəyə bağlı cərimə olub-olmadığı yoxlanılır (tblFines - tblBorrows FK-sı ON DELETE NO ACTION-dur):
-            bool hasFine = await _context.TblFines.AnyAsync(f => f.BorrowId == id);
-
-            if (hasFine)
+            // Kitab hələ qaytarılmayıbsa (icarə aktivdir və ya gecikir), icarə silinmir (itirilmiş kitabın icarəsi cərimə yazılanda bağlanır):
+            if (borrow.BorrowReturnDate == null)
             {
-                TempData["DeleteError"] = "Bu icarəni silmək mümkün deyil! İcarəyə bağlı cərimə mövcuddur.";
+                TempData["DeleteError"] = "Bu icarəni silmək mümkün deyil! Kitab hələ qaytarılmayıb.";
                 return RedirectToAction(nameof(BorrowIndex));
+            }
+
+            // Ödənilməmiş cərimə varsa, icarə silinmir:
+            if (borrow.TblFine != null && !borrow.TblFine.FineIsPaid)
+            {
+                TempData["DeleteError"] = "Bu icarəni silmək mümkün deyil! İcarəyə bağlı ödənilməmiş cərimə mövcuddur.";
+                return RedirectToAction(nameof(BorrowIndex));
+            }
+
+            // Ödənilmiş cərimə FK (NO ACTION) səbəbindən icarədən əvvəl silinir:
+            if (borrow.TblFine != null)
+            {
+                _context.TblFines.Remove(borrow.TblFine);
             }
 
             _context.TblBorrows.Remove(borrow);

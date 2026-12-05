@@ -1,5 +1,5 @@
 ﻿/* ~/wwwroot/AdminControllerCSSs/Content.css: */
-/* Bu Content.css faylının istifadə olunduğu səhifələr: CategoryIndex.cshtml, CategoryCreate.cshtml, CategoryEdit.cshtml, CategoryDelete.cshtml, BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BookDelete.cshtml, AuthorIndex.cshtml, AuthorCreate.cshtml, AuthorEdit.cshtml, AuthorDelete.cshtml, RoleIndex.cshtml, RoleCreate.cshtml, RoleEdit.cshtml, RoleDelete.cshtml, UserIndex.cshtml, UserCreate.cshtml, UserCreate.cshtml, UserEdit.cshtml, UserDelete.cshtml, BorrowIndex.cshtml, BorrowCreate.cshtml, BorrowEdit.cshtml, BorrowReturn.cshtml, BorrowDelete.cshtml. */
+/* Bu Content.css faylının istifadə olunduğu səhifələr: AuthorIndex.cshtml, AuthorCreate.cshtml, AuthorEdit.cshtml, AuthorDelete.cshtml, CategoryIndex.cshtml, CategoryCreate.cshtml, CategoryEdit.cshtml, CategoryDelete.cshtml, BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BookDelete.cshtml, RoleIndex.cshtml, RoleCreate.cshtml, RoleEdit.cshtml, RoleDelete.cshtml, UserIndex.cshtml, UserCreate.cshtml, UserEdit.cshtml, UserDelete.cshtml, BorrowIndex.cshtml, BorrowCreate.cshtml, BorrowEdit.cshtml, BorrowReturn.cshtml, BorrowDelete.cshtml, FineIndex.cshtml, FineCreate.cshtml, FineEdit.cshtml, FinePay.cshtml, FineDelete.cshtml. */
 
 /* CONTENT-CONTAINER START */
 .content-container {
@@ -49,7 +49,7 @@
 /* CONTENT-HEADER END */
 
 /* CONTENT-TOTAL START */
-.content-total { /* BorrowIndex.cshtml səhifəsindədir */
+.content-total { /* UserIndex.cshtml, BorrowIndex.cshtml, FineIndex.cshtml səhifəslərindədir. */
     color: var(--copyrightsclr);
     margin-bottom: 15px;
     font-size: 12px;
@@ -75,7 +75,7 @@
     padding: 12px 15px;
     border: 1px solid var(--borderclr);
     border-radius: 8px;
-    transition: 300ms ease;
+    transition: 500ms ease;
 }
 
 .content-card:hover {
@@ -147,7 +147,7 @@
 }
 
 /* CONTENT-USER-COUNT START */
-.content-user-count { /* RoleIndex.cshtml */
+.content-user-count { /* RoleIndex.cshtml, UserIndex.cshtml, BorrowIndex.cshtml, FineIndex.cshtml */
     color: var(--plclr);
     display: flex;
     align-items: center;
@@ -185,7 +185,7 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: 300ms ease;
+    transition: 500ms ease;
     cursor: pointer;
 }
 
@@ -250,53 +250,4 @@
 }
 /* EMPTY-MESSAGE END */
 /* CONTENT-LIST END */
-
-/* PAGINATION START */
-.pagination-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 25px;
-}
-
-.pagination-btn {
-    min-width: 40px;
-    height: 40px;
-    background-color: var(--primaryclr);
-    color: var(--plclr);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0 12px;
-    border: 1px solid var(--borderclr);
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 300ms ease;
-}
-
-.pagination-btn:hover {
-    background-color: var(--hoverclr);
-    color: var(--txtclr);
-    border-color: var(--borderhoverclr);
-}
-
-.pagination-btn.active {
-    background-color: var(--hoverclr);
-    color: var(--txtclr);
-    border-color: var(--borderhoverclr);
-    font-weight: 600;
-}
-
-.pagination-dots {
-    color: var(--copyrightsclr);
-    display: flex;
-    align-items: center;
-    padding: 0 4px;
-    font-size: 14px;
-}
-/* PAGINATION END */
 /* CONTENT-CONTAINER END */

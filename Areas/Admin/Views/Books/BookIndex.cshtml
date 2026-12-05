@@ -20,17 +20,20 @@
     <link rel="stylesheet" href="~/AdminControllerCSSs/Filter.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AdminControllerCSSs/Transactions.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AdminControllerCSSs/Modal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/Pagination.css" asp-append-version="true" />
 }
 
-<!-- CONTENT-CONTAINER START -->
+@* CONTENT-CONTAINER START *@
 <div class="content-container">
-    <!-- CONTENT-HEADER START -->
+    @* CONTENT-HEADER START *@
     <div class="content-header">
         <h1 class="content-title">Kitablar</h1>
 
-        <!-- CONTENT-FILTER START -->
+        @* CONTENT-FILTER START *@
         <div class="content-filter">
             <form asp-area="Admin" asp-controller="Books" asp-action="BookIndex" method="get">
+                <input type="hidden" name="search" value="@ViewBag.Search" />
+
                 <select id="sortOrder" name="sortOrder" class="content-filter-select" onchange="this.form.submit()">
                     <option value="date_desc" selected="@(sortOrder == "date_desc")">Yenidən köhnəyə</option>
                     <option value="date_asc" selected="@(sortOrder == "date_asc")">Köhnədən yeniyə</option>
@@ -38,7 +41,7 @@
                     <option value="name_desc" selected="@(sortOrder == "name_desc")">Z-dən A-ya</option>
                 </select>
 
-                <select name="authorIds" class="multiselect" multiple data-autosubmit data-searchable data-placeholder="Müəllif seçin...">
+                <select name="authorIds" class="multiselect" multiple data-autosubmit data-placeholder="Müəllif seçin...">
                     @if (filterAuthors != null)
                     {
                         foreach (var author in filterAuthors)
@@ -48,7 +51,7 @@
                     }
                 </select>
 
-                <select name="categoryIds" class="multiselect" multiple data-autosubmit data-searchable data-placeholder="Kateqoriya seçin...">
+                <select name="categoryIds" class="multiselect" multiple data-autosubmit data-placeholder="Kateqoriya seçin...">
                     @if (filterCategories != null)
                     {
                         foreach (var category in filterCategories)
@@ -60,28 +63,28 @@
 
                 @if (hasFilter)
                 {
-                    <a asp-area="Admin" asp-controller="Books" asp-action="BookIndex" asp-route-sortOrder="@sortOrder" class="btn-clear-filter" title="Filtrləri təmizlə">
+                    <a asp-area="Admin" asp-controller="Books" asp-action="BookIndex" asp-route-sortOrder="@sortOrder" asp-route-search="@ViewBag.Search" class="btn-clear-filter" title="Filtrləri təmizlə">
                         <i class="fa-solid fa-xmark"></i>
                         <span>Təmizlə</span>
                     </a>
                 }
             </form>
         </div>
-        <!-- CONTENT-FILTER END -->
+        @* CONTENT-FILTER END *@
 
-        <!-- BTN-CREATE START -->
+        @* BTN-CREATE START *@
         <a class="btn-create" asp-area="Admin" asp-controller="Books" asp-action="BookCreate">
             <i class="fa-solid fa-plus"></i>
             <span>Yeni Kitab</span>
         </a>
-        <!-- BTN-CREATE END -->
+        @* BTN-CREATE END *@
     </div>
-    <!-- CONTENT-HEADER END -->
+    @* CONTENT-HEADER END *@
 
-    <!-- Uğur və xəta mesajları (Success, DeleteError, Error): -->
+    @* Uğur və xəta mesajları (Success, DeleteError, Error): *@
     <partial name="_Messages" />
 
-    <!-- CONTENT-LIST START -->
+    @* CONTENT-LIST START *@
     <div class="content-list">
         @if (Model != null && Model.Any())
         {
@@ -93,11 +96,11 @@
                 {
                     imagePath = Url.Content("~/Uploads/" + image.ImagePath);
                 }
-                <!-- CONTENT-CARD START -->
+                @* CONTENT-CARD START *@
                 <div class="content-card">
-                    <!-- CONTENT-INFO START -->
+                    @* CONTENT-INFO START *@
                     <div class="content-info">
-                        <!-- CONTENT-IMAGE START -->
+                        @* CONTENT-IMAGE START *@
                         <div class="content-image" style="width: 65px; min-width: 65px; height: 85px;">
                             @if (!string.IsNullOrWhiteSpace(imagePath))
                             {
@@ -108,9 +111,9 @@
                                 <i class="fa-solid fa-book"></i>
                             }
                         </div>
-                        <!-- CONTENT-IMAGE END -->
+                        @* CONTENT-IMAGE END *@
 
-                        <!-- CONTENT-NAME-AREA START -->
+                        @* CONTENT-NAME-AREA START *@
                         <div class="content-name-area">
                             <span class="content-label">Kİtab</span>
 
@@ -118,13 +121,13 @@
 
                             <span class="content-isbn">ISBN: @book.BookIsbn</span>
                         </div>
-                        <!-- CONTENT-NAME-AREA END -->
+                        @* CONTENT-NAME-AREA END *@
                     </div>
-                    <!-- CONTENT-INFO END -->
+                    @* CONTENT-INFO END *@
 
-                    <!-- CONTENT-ACTIONS START -->
+                    @* CONTENT-ACTIONS START *@
                     <div class="content-actions">
-                        <!-- BTN-DETAILS (popup-ı açan button) START -->
+                        @* BTN-DETAILS (popup-ı açan button) START *@
                         <button type="button" class="btn-details" title="Ətraflı məlumat"
                                 data-book-id="@book.BookId"
                                 data-book-name="@book.BookName"
@@ -142,25 +145,25 @@
                             <i class="fa-solid fa-eye"></i>
 
                         </button>
-                        <!-- BTN-DETAILS (popup-ı açan button) END -->
+                        @* BTN-DETAILS (popup-ı açan button) END *@
 
-                        <!-- BTN-EDIT START -->
+                        @* BTN-EDIT START *@
                         <a asp-area="Admin" asp-controller="Books" asp-action="BookEdit" asp-route-id="@book.BookId" class="btn-edit" title="Redaktə et">
                             <i class="fa-solid fa-pen"></i>
                             <span>Redaktə Et</span>
                         </a>
-                        <!-- BTN-EDIT END -->
+                        @* BTN-EDIT END *@
 
-                        <!-- BTN-DELETE START -->
+                        @* BTN-DELETE START *@
                         <a asp-area="Admin" asp-controller="Books" asp-action="BookDelete" asp-route-id="@book.BookId" class="btn-delete" title="Sil">
                             <i class="fa-solid fa-trash"></i>
                             <span>Sil</span>
                         </a>
-                        <!-- BTN-DELETE END -->
+                        @* BTN-DELETE END *@
                     </div>
-                    <!-- CONTENT-ACTIONS END -->
+                    @* CONTENT-ACTIONS END *@
                 </div>
-                <!-- CONTENT-CARD END -->
+                @* CONTENT-CARD END *@
             }
         }
         else
@@ -171,26 +174,26 @@
             </div>
         }
     </div>
-    <!-- CONTENT-LIST END -->
+    @* CONTENT-LIST END *@
 
-    <!-- PAGINATION START -->
+    @* PAGINATION START *@
     <partial name="_Pagination" model="@(new PaginationVM
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,
-        PageUrl = p => Url.Action("BookIndex", "Books", new { area = "Admin", page = p, sortOrder })!
+        PageUrl = p => Url.Action("BookIndex", "Books", new { area = "Admin", page = p, sortOrder, authorIds = selectedAuthorIds, categoryIds = selectedCategoryIds, search = (string?)ViewBag.Search })!
     })" />
-    <!-- PAGINATION END -->
+    @* PAGINATION END *@
 </div>
-<!-- CONTENT-CONTAINER END -->
+@* CONTENT-CONTAINER END *@
 
-<!-- CONTENT-MODAL START -->
+@* CONTENT-MODAL START *@
 <div class="content-modal" id="bookModal">
     <div class="modal-container" id="modalContainer"></div>
 
-    <!-- CONTENT-POPUP START -->
+    @* CONTENT-POPUP START *@
     <div class="content-popup">
-        <!-- POPUP-HEADER START -->
+        @* POPUP-HEADER START *@
         <div class="popup-header">
             <div class="popup-title-area">
                 <div class="popup-icon">
@@ -207,11 +210,11 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <!-- POPUP-HEADER END -->
+        @* POPUP-HEADER END *@
 
-        <!-- POPUP-BODY START -->
+        @* POPUP-BODY START *@
         <div class="popup-body">
-            <!-- POPUP-IMAGE-AREA START -->
+            @* POPUP-IMAGE-AREA START *@
             <div class="popup-image-area">
                 <div class="popup-image-icon" id="popupImageIcon">
                     <i class="fa-solid fa-book"></i>
@@ -219,9 +222,9 @@
 
                 <img id="popupBookImage" class="popup-content-image" src="" alt="Kitab şəkli" />
             </div>
-            <!-- POPUP-IMAGE-AREA END -->
+            @* POPUP-IMAGE-AREA END *@
 
-            <!-- POPUP-DETAILS START -->
+            @* POPUP-DETAILS START *@
             <div class="popup-details">
                 <div class="detail-item">
                     <span class="detail-label">
@@ -279,15 +282,15 @@
                     </span>
                 </div>
 
-                <div class="detail-item">
+                <div class="detail-item detail-item-block">
                     <span class="detail-label">
                         <i class="fa-solid fa-align-left"></i>
                         Kitab haqqında
                     </span>
 
-                    <span class="detail-value" id="popupBookAbout">
+                    <div class="detail-value detail-value-long" id="popupBookAbout">
                         -
-                    </span>
+                    </div>
                 </div>
 
                 <div class="detail-item">
@@ -347,16 +350,16 @@
                     </span>
                 </div>
             </div>
-            <!-- POPUP-DETAILS END -->
+            @* POPUP-DETAILS END *@
         </div>
-        <!-- POPUP-BODY END -->
+        @* POPUP-BODY END *@
     </div>
-    <!-- CONTENT-POPUP END -->
+    @* CONTENT-POPUP END *@
 </div>
-<!-- CONTENT-MODAL END -->
+@* CONTENT-MODAL END *@
 
 @section Scripts
-{    
-    <script src="~/AdminControllerJSs/BookIndex.js"></script>
-    <script src="~/AdminControllerJSs/MultiSelect.js"></script>
+{
+    <script src="~/AdminControllerJSs/BookIndex.js" asp-append-version="true"></script>
+    <script src="~/AdminControllerJSs/MultiSelect.js" asp-append-version="true"></script>
 }

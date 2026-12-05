@@ -1,39 +1,45 @@
 ﻿@* ~Areas/Admin/Views/Shared/_AdminLayout.cshtml: *@
 
+@{
+    bool isLoggedIn = User.Identity?.IsAuthenticated == true;
+}
+
 <!DOCTYPE html>
-<html lang="en"> @* <html lang="az"> *@
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="shortcut icon" href="~/Index/img/lmsfavicon.png" type="image/png" />    
+    <link rel="shortcut icon" href="~/Index/img/lmsfavicon.png" type="image/png" />
+    <link rel="stylesheet" href="~/Index/CSS/Reset.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/Header.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AdminControllerCSSs/_AdminLayout.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Index/Footer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/Footer.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     @await RenderSectionAsync("Styles", required: false)
 
-    <title>@ViewData["Title"] - Kitabxana İdarəetmə Sistemi</title>
+    <title>@ViewData["Title"] - Kitabxana İdarəetmə Sistemi | Həmidov Həmid</title>
 </head>
 <body>
     <header class="header">
         <a asp-area="Admin" asp-controller="Main" asp-action="MainAdminIndex" title="Kitabxana" class="logo">Kitabxana İdarəetmə Sistemi</a>
 
         <section class="box">
-            <div class="search-area">
+            <form method="get" class="search-area">
                 <div class="input-group">
                     <img src="~/Index/img/book-icon.png" alt="Book Icon" />
-                    <input type="text" placeholder="Axtar..." class="searchInput" />
+                    <input type="text" name="search" value="@Context.Request.Query["search"]" placeholder="Axtar..." class="searchInput" />
                 </div>
 
                 <div class="input-controls">
-                    <div class="search search-btn">
+                    <button type="submit" class="search search-btn">
                         <img src="~/Index/img/search_icon.png" alt="Search Icon" />
-                    </div>
+                    </button>
                 </div>
-            </div>
+            </form>
 
-            <a href="#" class="login-link">
-                <span>Hesab</span>
+            <a asp-area="" asp-controller="Login" asp-action="@(isLoggedIn ? "Account" : "LoginIndex")" class="login-link">
+                <span>@(isLoggedIn? User.Identity!.Name : "Hesab")</span>
                 <img src="~/Index/img/person-circle-icon.webp" alt="Person Circle Icon" />
             </a>
         </section>
@@ -110,6 +116,7 @@
     <partial name="_Footer" />
 
     <script src="~/AdminControllerJSs/_AdminLayoutJS.js" asp-append-version="true"></script>
+    <script src="~/Index/JS/Search.js" asp-append-version="true"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false) @* Bu kod sətiri bu Layout-dan istifadə edən View-larda yazılmış @section Scripts { } daxilindəki script kodlarını burada render edir (göstərir). required: false @section Scripts { } sahəsinin View-da olmasının məcburi olmadığını bildirir. *@
 </body>

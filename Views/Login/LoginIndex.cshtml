@@ -1,0 +1,14 @@
+﻿@* ~/Views/Login/LoginIndex.cshtml: *@
+
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Hesab";
+}
+
+<h2>Kitabxana İdarəetmə Sistemi</h2>
+<p>Hesabına daxil ol. Əgər hesabın yoxdursa qeydiyyatdan keç.</p>
+
+<div>
+    <a asp-action="SignIn" class="btn"><span></span> DAXİL OL</a>
+    <a asp-action="SignUp" class="btn"><span></span> QEYDİYYAT</a>
+</div>

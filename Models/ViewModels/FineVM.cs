@@ -1,6 +1,5 @@
 ﻿/* ~/Models/ViewModels/FineVM.cs: */
 
-using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace LibraryManagementSystem.Models.ViewModels
@@ -15,15 +14,17 @@ namespace LibraryManagementSystem.Models.ViewModels
 
         // DB-də yalnız "Gecikir" və ya "İtirilib" ola bilər (CK_tblFines_FineReason):
         [Display(Name = "Cərimənin Səbəbi")]
-        [Required(ErrorMessage = "Cərimənin səbəbi seçilməlidir!")]
+        [Required(ErrorMessage = "Cərimənin səbəbi daxil edilməlidir!")]
+        [RegularExpression("^[Gecikir|İtirilib]$")]
         public string FineReason { get; set; } = null!;
 
         [Display(Name = "Cərimənin Yaranma Tarixi")]
         public DateTime FineDate { get; set; }
 
-        // Range(double, double) istifadə olunur ki, limitlər string kimi culture ilə parse olunmasın:
+        // Range(double, double) istifadə olunur:
         [Display(Name = "Cərimə Məbləği")]
-        [Range(0.01, 99999.99, ErrorMessage = "Cərimə məbləği 0.01 ilə 99999.99 arasında olmalıdır!")]
+        [Required(ErrorMessage = "Cərimə məbləği daxil edilməlidir!")]
+        [Range(0.01, 999.99, ErrorMessage = "Cərimə məbləği 0.01 ilə 999.99 arasında olmalıdır!")]
         public decimal FineAmount { get; set; }
 
         [Display(Name = "Cərimə Ödənilib")]
@@ -32,7 +33,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Display(Name = "Ödəniş Tarixi")]
         public DateTime? FinePaymentDate { get; set; }
 
-        // Index/Edit/Pay/Delete səhifələrində göstərmək üçün (DB-yə yazılmır, formdan gəlmir):
+        // Index/Edit/Pay/Delete səhifələrində göstərmək üçün (DB-ə yazılmır, formdan gəlmir):
         public string? UserFullName { get; set; }
 
         public string? UserUsername { get; set; }
@@ -50,7 +51,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         // View-larda status göstərmək üçün:
         public string FineStatus => FineIsPaid ? "Ödənilib" : "Ödənilməyib";
 
-        // Cərimənin səbəbi itirilmə olub-olmadığını göstərir:
+        // Cərimənin səbəbinin itirilmə olub-olmadığını göstərir:
         public bool IsLost => FineReason == "İtirilib";
     }
 }

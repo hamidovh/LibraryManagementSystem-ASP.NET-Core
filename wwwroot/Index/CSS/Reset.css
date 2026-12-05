@@ -1,0 +1,68 @@
+﻿/* ~/wwwroot/Index/CSS/Reset.css */
+/* Reset.css-in istifadə olunduğu səhifələr: _Layout.cshtml, _LoginLayout.cshtml, _AdminLayout.cshtml. */
+
+/* RESET CSS START */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+    --bcgclr: #30303a;
+    --txtclr: #fff;
+    --primaryclr: #45454e;
+    --hoverclr: #252536;
+    --cardhoverclr: #29293a;
+    --plclr: #bdbdc5;
+    --borderclr: rgba(255, 255, 255, 0.08);
+    --borderhoverclr: rgba(255, 255, 255, 0.16);
+    --sliderclr: rgba(0, 0, 0, 0.4);
+    --sliderhoverclr: rgba(0, 0, 0, 0.8);
+    --copyrightsclr: #888894;
+    --labelclr: #7f7f8b;
+    --popuplabelclr: #858591;
+    --popupcloseclr: #8f8f9a;
+    --popiconclr: #777783;
+    --popdetailvalue: #e0e0e5;
+    --popisactive: #8fc49d;
+    --popisdeactive: #aaaab4;
+    --btneditclr: #c6c6d0;
+    --btndeleteclr: #d99797;
+    --btndeletehoverclr: #efb0b0;
+    --inputfocusclr: #343440;
+    --loginhoverclr: #009688;
+}
+
+* {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background-color: var(--bcgclr);
+    display: flex;
+    flex-direction: column;
+}
+
+li {
+    list-style-type: none;
+}
+
+a {
+    color: var(--txtclr);
+    text-decoration: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--txtclr);
+    caret-color: var(--txtclr);
+    transition: background-color 9999s ease-in-out 0s !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--bcgclr) inset;
+    box-shadow: 0 0 0 1000px var(--bcgclr) inset;
+}
+/* RESET CSS END */

@@ -26,7 +26,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         private readonly LMSdbContext _context; // _context LMSdbContext classına aid objectdir. Yəni EF Core vasitəsilə DBə giriş əldə etdiyimiz əsas object _contextdir.
         private readonly IImageStore _images;
 
-        public CategoriesController(LMSdbContext context, IImageStore images) // Constructor metod
+        public CategoriesController(LMSdbContext context, IImageStore images) // Constructor metod: ASP.NET Core özü LMSdbContext və IImageStore object-lərini bura ötürür (Dependency Injection), yəni bu object-ləri new ilə yaratmağa ehtiyac yoxdur.
         {
             _context = context;
             _images = images;
@@ -34,7 +34,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // GET: Admin/Categories/CategoryIndex
         [HttpGet]
-        public async Task<IActionResult> CategoryIndex(string sortOrder = "date_desc", int page = 1)
+        public async Task<IActionResult> CategoryIndex(string sortOrder = "date_desc", int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum kateqoriya sayı:
             int pageSize = 20;
@@ -49,6 +49,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             var categories = _context.TblCategories.AsNoTracking().Include(c => c.TblCategoryImages).AsQueryable();
             // _context.TblCategories - LMSdbContext classının _context adlı instanceı vasitəsilə DBdəki tblCategories tableına giriş edilir. TblCategories EF Core-da DBin tblCategories tableını təmsil edən DbSet-dir.
             // Include() kateqoriyanı gətirərkən onun əlaqəli şəkillərini də gətirir.
+
+            search = search?.Trim();
+            if (!string.IsNullOrEmpty(search))
+            {
+                categories = categories.Where(c => c.CategoryName.Contains(search));
+            }
 
             // Seçilmiş filtrə uyğun sıralama aparılır (default: yenidən köhnəyə) (ThenBy ilə tarixlər eyni olanda belə səhifələmə sabit qalır):
             switch (sortOrder)
@@ -69,8 +75,8 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
             // Burada sortOrder parametrinin standart qiyməti date_desc olduğu üçün səhifə ilk açıldıqda kateqoriyalar yenidən köhnəyə sıralanacaq. OrderByDescending() əks istiqamətdə sıralama aparır.
 
-            // Bütün kateqoriyaların ümumi sayı əldə edilir:
-            int totalCategories = await categories.CountAsync(); // CountAsync() — verilənlər bazasındakı kateqoriyaların ümumi sayını hesablayır.
+            // Axtarışa uyğun kateqoriyaların ümumi sayı əldə edilir:
+            int totalCategories = await categories.CountAsync(); // CountAsync() — sorğuya uyğun kateqoriyaların sayını DB-də hesablayır.
 
             // Ümumi səhifə sayı hesablanır:
             int totalPages = (int)Math.Ceiling(totalCategories / (double)pageSize); // Math.Ceiling() — ümumi saydan asılı olaraq səhifə sayını müəyyən edir. Məsələn, 45 kateqoriya varsa, 3 səhifə yaranır.
@@ -81,7 +87,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 page = totalPages;
             }
 
-            // Yalnız cari səhifəyə aid kateqoriyalar sıralanır. Sıralanmış kateqoriyalar ViewModelə çevrilir:
+            // Yalnız cari səhifəyə aid kateqoriyalar götürülür və ViewModelə çevrilir:
             var categoryList = await categories.Skip((page - 1) * pageSize).Take(pageSize).Select(c => new CategoryVM
             {
                 CategoryId = c.CategoryId,
@@ -94,23 +100,24 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }).ToListAsync();
             // Skip((page - 1) * pageSize) — əvvəlki səhifələrdəki kateqoriyaları ötürür.
             // Take(pageSize) — növbəti maksimum 20 kateqoriyanı əldə edir.
-            // Select() TblCategory objektlərinin olduğu kimi gəlməsinə imkan varmir, onun əvəzinə hər bir TblCategory objectini götürüb CategoryVM objektinə çevirir (manual mapping). Məsələn, TblCategory-dəki CategoryId propertysinin valuesunu CategoryVM-in CategoryId propertysinə verir (eyni şey bütün propertylərin valueları üçün keçərlidir). Birbaşa TblCategory qaytarmamağın səbəbi CategoryIndex View-sunda Model olaraq CategoryVM çağırılmasıdır. c — TblCategory objektinin hər bir valuesunu müvəqqəti olaraq təmsil edir. Select() projection-da Include ignor olunur.
-            // ToListAsync() LINQ sorğusunu DB-də icra edir. DB-dən gələn cavabı List<CategoryVM>-ə çevirir və categories variableına verir.
+            // Select() TblCategory objektlərinin olduğu kimi gəlməsinə imkan vermir, onun əvəzinə hər bir TblCategory objectini götürüb CategoryVM objektinə çevirir (manual mapping). Məsələn, TblCategory-dəki CategoryId propertysinin valuesunu CategoryVM-in CategoryId propertysinə verir (eyni şey bütün propertylərin valueları üçün keçərlidir). Birbaşa TblCategory qaytarmamağın səbəbi CategoryIndex View-sunda Model olaraq CategoryVM çağırılmasıdır. c — TblCategory objektinin hər bir valuesunu müvəqqəti olaraq təmsil edir. Select() projection-da Include ignor olunur.
+            // ToListAsync() LINQ sorğusunu DB-də icra edir. DB-dən gələn cavabı List<CategoryVM>-ə çevirir və categoryList variableına verir.
 
             // Məlumatlar Viewa ötürülür:
             ViewBag.SortOrder = sortOrder;
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.TotalCategories = totalCategories;
+            ViewBag.Search = search;
 
             return View(categoryList);
-        }        
+        }
 
         // GET: Admin/Categories/CategoryCreate
-        [HttpGet] // GET CategoryCreate.cshtml səhifəsini göstərir, yəni bu action yalnız HTTP GET request üçün istifadə olunur (CategoryCreate.cshtml açılanda GET metodu olan actiona request göndərilir).        
-        public IActionResult CategoryCreate() // IActionResult sözü bu actionın istənilən fərqli tipdə nəticə qaytara biləcəyini və nəticənin HTTP response action result olduğunu bildirir bildirir. Yəni, action məsələn return View() və ya return RedirectToAction() və ya NotFound() və ya bir başqa View Result Type qaytara bilər.
+        [HttpGet] // GET CategoryCreate.cshtml səhifəsini göstərir, yəni bu action yalnız HTTP GET request üçün istifadə olunur (CategoryCreate.cshtml açılanda GET metodu olan actiona request göndərilir).
+        public IActionResult CategoryCreate() // IActionResult sözü bu actionın müxtəlif tipdə nəticə qaytara biləcəyini bildirir. Yəni action return View(), return RedirectToAction() və ya return NotFound() kimi fərqli nəticələr qaytara bilər.
         {
-            var model = new CategoryVM // CategoryVM classına aid yeni object yaradılır. Objectin adı: "model". 
+            var model = new CategoryVM // CategoryVM classına aid yeni object yaradılır. Objectin adı: "model".
             {
                 CategoryIsActive = true // CategoryCreate.cshtml səhifəsi açıldıqda kateqoriya aktiv vəziyyətdə olur, bunu göstərən checkbox varsa default olaraq işarələnmiş görünür.
             };
@@ -121,8 +128,8 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         // POST: Admin/Categories/CategoryCreate
         [HttpPost] // Post - formdan gələn məlumatları yoxlayır, kateqoriyanı DB-ə əlavə edir, şəkil varsa onu wwwroot/Uploads folderinə və DB-in tblCategoryImages tableına save edir. Üstünə [HttpPost] yazılmış action HTTP POST request qəbul edir, yəni bu actiona http tərəfindən form göndərilir, form action tərəfindən validate olunur, validationlardan keçərsə DB-ə yeni valuelar save edilir.
         // [HttpPost] sözü Actionın yalnız HTTP POST request üçün nəzərdə tutulduğunu bildirir. (GET formu açır, POST formdan gələn dataları qəbul edir və DB-i modify edir.) POST metodu form submit edildikdən (Save buttonuna basıldıqdan) sonra işləyir. Save buttonuna basıldıqda Browser HTTP POST request göndərir və bu action işə düşür.
-        [ValidateAntiForgeryToken] // ASP.NET Core avtomatik olaraq POST metodları üçün xüsusi token yaradır və POST request zamanı həmin tokeni yoxlayır. Bu token bu actiona başqa yerdən POST request gəlməsinin qarşısını alır (Anti-forgery token, serverin formla birlikdə göndərdiyi təsadüfi sətirdir. Server onu POST zamanı müqayisə edir, başqa saytdan göndərilən saxta formda bu token olmur və request rədd edilir (CSRF qorunması)).
-        // [ValidateAntiForgeryToken] təhlükəsizlik üçündür. Server form üçün (POST metodları üçün) xüsusi, random bir təhlükəsizlik kodu yaradır. Form submit ediləndə həmin kod da göndərilir. Server gələn kodu yoxlayır, gələn kod serverin yaratdığı kod deyilsə server formun başqa yerdən submit olunduğunu "düşünərək" dataları qəbul etmir. Yəni məsələn, başqa bir sayt istifadəçisi öz Browserindən bu proqrama icazəsiz POST göndərməyə çalışanda token yoxlanışı bu requesti bloklayır.
+        [ValidateAntiForgeryToken] // Form <form asp-action="..."> tag helper-i ilə yaradılanda ASP.NET Core formun içinə gizli təhlükəsizlik tokeni (təsadüfi sətir) əlavə edir. Bu atribut POST request zamanı həmin tokeni yoxlayır. Token yoxdursa və ya uyğun deyilsə request rədd edilir (CSRF qorunması).
+        // [ValidateAntiForgeryToken] təhlükəsizlik üçündür. Server form üçün gizli, təsadüfi təhlükəsizlik kodu yaradır. Form submit ediləndə həmin kod da göndərilir və atribut gələn kodu yoxlayır. Kod yoxdursa və ya uyğun deyilsə server formun başqa yerdən göndərildiyini hesab edib request-i qəbul etmir. Yəni başqa bir saytın istifadəçinin brauzerindən onun xəbəri olmadan bu proqrama POST göndərməsi (CSRF hücumu) bloklanır. Program.cs-də AutoValidateAntiforgeryTokenAttribute qlobal əlavə edildiyi üçün bütün POST sorğuları onsuz da yoxlanılır, bu atribut əlavə təminat kimi qalır.
         public async Task<IActionResult> CategoryCreate(CategoryVM model) // Formdan gələn datalar CategoryVM classının model adlı objectinə yerləşdirilir (model binding - form datalarının class propertylərinə doldurulmasıdır (Model binding formdan gələn datanın avtomatik olaraq objectə doldurulmasıdır)). async sözü metodun daxilində DB-dən asinxron şəkildə data alınacağını və ya DB-ə data veriləcəyini bildirir (async sayəsində metodun içərisində await istifadə olunur). Task sözü metodun (actionın) gələcəkdə (əməliyyatlar bitdikdən sonra) nəticə qaytaracağını bildirir.
         {
             // Şəkil validasiyası (şəkil seçilməyibsə null qayıdır):
@@ -164,7 +171,8 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 category.TblCategoryImages.Add(new TblCategoryImage { ImagePath = newFileName, ImageSortOrder = 0 });
             }
 
-            _context.TblCategories.Add(category); // Entity TblCategory tableına əlavə olunur, EF Core category objectini DB-ə əlavə olunacaq Entity kimi saxlayır.
+            _context.TblCategories.Add(category); // EF Core category objectini izləməyə başlayır (Added vəziyyətində). DB-yə yazı yalnız SaveChangesAsync() çağırılanda baş verir.
+
             try
             {
                 // Kateqoriya və şəkil qeydi tək əməliyyatda yazılır:
@@ -190,7 +198,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            var category = await _context.TblCategories.AsNoTracking().Include(c => c.TblCategoryImages).FirstOrDefaultAsync(c => c.CategoryId == id); // Bu sətir CategorID valuesu URL-dən gələn id-yə bərabər olan Kateqoriyanı LINQ kodu vasitəsilə DB-dən tapıb gətirir və category adlı variable-a bərabər edir. LINQ kodu Edit səhifəsinə kateqoriyanın mövcud şəklini də gətirir. (TblCategories DB-dəki tblCategories tableının EF Core-dakı qarşılığıdır (PMC-da həyata keçirilmiş Scaffolding nəticəsində yaranıb). Include() kateqoriyanın şəkillərini də gətirir, Include() yazılmasaydı təkcə TblCategory Entity-si gələcəkdi, Include Kateqoriyanı gətirərkən ona bağlı TblCategoryImages məlumatlarını da gətirir. c - TblCategory objectinin təmsilçisidir. FirstOrDefaultAsync() URL ilə göndərilən id-yə bərabər olan Kateqoriyanı DB-də axtarıb uyğun gələn nəticələrdən yalnız birincini gətirir, əgər heç nə tapmasa null qaytarır və category variableının valuesu null olur.)
+            var category = await _context.TblCategories.AsNoTracking().Include(c => c.TblCategoryImages).FirstOrDefaultAsync(c => c.CategoryId == id); // Bu sətir CategoryID valuesu URL-dən gələn id-yə bərabər olan Kateqoriyanı LINQ kodu vasitəsilə DB-dən tapıb gətirir və category adlı variable-a bərabər edir. LINQ kodu Edit səhifəsinə kateqoriyanın mövcud şəklini də gətirir. (TblCategories DB-dəki tblCategories tableının EF Core-dakı qarşılığıdır (PMC-da həyata keçirilmiş Scaffolding nəticəsində yaranıb). Include() kateqoriyanın şəkillərini də gətirir, Include() yazılmasaydı təkcə TblCategory Entity-si gələcəkdi, Include Kateqoriyanı gətirərkən ona bağlı TblCategoryImages məlumatlarını da gətirir. c - TblCategory objectinin təmsilçisidir. FirstOrDefaultAsync() URL ilə göndərilən id-yə bərabər olan Kateqoriyanı DB-də axtarıb uyğun gələn nəticələrdən yalnız birincini gətirir, əgər heç nə tapmasa null qaytarır və category variableının valuesu null olur.)
 
             if (category == null) // category variableının valuesu null olarsa, yəni FirstOrDefaultAsync() əmri DB-dən heç nə tapmazsa action bu if-ə düşür və 404 qaytarır.
             {
@@ -199,7 +207,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             var model = new CategoryVM // Entity-dən (TblCategory classına aid category adlı objectdən) ViewModel yaradılır və model adlı variablea value olaraq verilir. category adlı variable DB-dən gələn TblCategory Entity-sidir. View-da isə CategoryVM çağırılır. Ona görə də, DB Entity-si CategoryVM-in objectinə çevrilir (verilir).
             {
-                // Model binding (manual mapping): DB-dən gələn məlumatlar CategorVM ViewModelinin propertylərinə bərabər edilir ki, Action və View onları istifadə edə bilsin.
+                // Manual mapping: DB-dən gələn məlumatlar CategoryVM ViewModelinin propertylərinə bərabər edilir ki, Action və View onları istifadə edə bilsin.
                 CategoryId = category.CategoryId, // Edit üçün ID vacibdir, çünki POST zamanı sistem hansı category-nin edit edildiyini dəqiq bilməlidir.
                 CategoryName = category.CategoryName, // DB-dəki category adı ViewModel-ə köçürülür.
                 CategoryDescription = category.CategoryDescription,
@@ -220,8 +228,8 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // POST: Admin/Categories/CategoryEdit/5
         [HttpPost] // Actionın yalnız HTTP POST request üçün nəzərdə tutulduğunu bildirir. (GET formu açır, POST formdan gələn dataları qəbul edir və DB-i modify edir.) POST metodu form submit edildikdən (Save buttonuna basıldıqdan) sonra işləyir. Save buttonuna basıldıqda Browser HTTP POST request göndərir və bu action işə düşür.
-        [ValidateAntiForgeryToken] // Bu təhlükəsizlik üçündür. Server form üçün xüsusi, random bir təhlükəsizlik kodu yaradır. Form submit ediləndə həmin kod da göndərilir. Server gələn kodu yoxlayır, gələn kod serverin yaratdığı kod deyilsə server formun başqa yerdən submit olunduğunu "düşünərək" dataları qəbul etmir. Yəni məsələn, başqa bir sayt istifadəçisi öz Browserindən bu proqrama icazəsiz POST göndərməyə çalışanda token yoxlanışı bu requesti bloklayır.
-        public async Task<IActionResult> CategoryEdit(int id, CategoryVM model) // Bu action iki dənə parameter qəbul edir, biri URL-dən gələn id, digəri CategoryVM-in model adlı objectinə doldurulmuş (model binding - manual mapping edilmiş) formdan gələn məlumatlar.
+        [ValidateAntiForgeryToken] // [ValidateAntiForgeryToken] təhlükəsizlik üçündür. Server form üçün gizli, təsadüfi təhlükəsizlik kodu yaradır. Form submit ediləndə həmin kod da göndərilir və atribut gələn kodu yoxlayır. Kod yoxdursa və ya uyğun deyilsə server formun başqa yerdən göndərildiyini hesab edib request-i qəbul etmir. Yəni başqa bir saytın istifadəçinin brauzerindən onun xəbəri olmadan bu proqrama POST göndərməsi (CSRF hücumu) bloklanır. Program.cs-də AutoValidateAntiforgeryTokenAttribute qlobal əlavə edildiyi üçün bütün POST sorğuları onsuz da yoxlanılır, bu atribut əlavə təminat kimi qalır.
+        public async Task<IActionResult> CategoryEdit(int id, CategoryVM model) // Bu action iki parameter qəbul edir: biri URL-dən gələn id, digəri formdan gələn məlumatların model binding ilə doldurulduğu CategoryVM-in model adlı objecti.
         {
             if (id != model.CategoryId) // URL-dən gələn id-nin formdan gələn id-yə (CategoryId-yə) bərabər olub-olmadığı yoxlanılır, bərabər deyilsə action 404 qaytarır.
             {
@@ -229,7 +237,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             } // URL-in göstərdiyi category ilə formun göstərdiyi category eyni olmalıdır. URL-də 5-ci category-ni edit etməyə gəlinibsə, amma form 10-cu category-ni göstərirsə bu düzgün deyil. Ona görə də, bu yoxlama aparılır.
 
             var category = await _context.TblCategories.Include(c => c.TblCategoryImages).FirstOrDefaultAsync(c => c.CategoryId == id); // Edit olunacaq real DB Entity-sini tapmaq üçün DB-dən category yenidən axtarılır. Çünki, model CategoryVM ViewModel-inin objectidir və DB-i birbaşa ViewModel ilə update etmək olmaz. Əvvəl DB Entity-si tapılmalıdır, sonra onun məlumatları yenilənməlidir.
-            // Burada Kateqoriya yenidən tapılır və gətirilir, çünki GET-də tapılıb category objectinə verilmiş Entity artıq istifadə edilmir (o Entity ViewModelə çevrildi). POST yeni HTTP requestdir, ona görə də DB-dən kateqoriyanı POST üçün yenidən götürürük.
+            // Burada AsNoTracking() yoxdur, çünki EF Core kateqoriyanı izləməlidir ki, sonrakı dəyişiklikləri SaveChangesAsync() ilə DB-ə yaza bilsin. Kateqoriya yenidən gətirilir, çünki GET və POST ayrı HTTP requestlərdir, GET-də gətirilən object POST-da yaddaşda qalmır.
             // POST-da yenidən yükləməyin əsl səbəbi DbContext-in hər HTTP request üçün ayrıca yaranmasıdır (scoped lifetime).
 
             if (category == null) // category tapılmasa, yəni ID DB-də yoxdursa: 404.
@@ -293,7 +301,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             category.CategoryIsActive = model.CategoryIsActive;
             category.CategoryUpdatedDate = DateTime.Now; // Kateqoriyanın son dəyişdirildiyi vaxt olaraq indiki tarix və saat qeyd olunur.
 
-            // Mövcud kateqoriya şəkilləri (köhnə, əvvəldən var olan şəkillər) tapılır və birincidən sonuncuya doğru sıralanırlar, oldImage variableına bərabər edilirlər (əgər şəkil yoxdursa oldImage = null olur):
+            // Mövcud (köhnə) kateqoriya şəkilləri ImageSortOrder-ə görə sıralanır və birinci şəkil oldImage variableına verilir (şəkil yoxdursa oldImage = null olur):
             var oldImage = category.TblCategoryImages.OrderBy(i => i.ImageSortOrder).FirstOrDefault();
             var filesToDelete = new List<string>(); // DB uğurlu olandan SONRA silinəcək fayllar
             string? newFileName = null;
@@ -326,7 +334,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             {
                 await _context.SaveChangesAsync(); // Bütün dəyişikliklər DB-ə göndərilir və save olunur.
             }
-            catch (DbUpdateConcurrencyException) // Update zamanı gözlənilməz uyğunsuzluq baş verərsə action catch-ə düşür.
+            catch (DbUpdateConcurrencyException) // Başqa istifadəçi bu kateqoriyanı eyni vaxtda dəyişibsə və ya silibsə (concurrency - eyni qeydə eyni anda müdaxilə) action catch-ə düşür.
             {
                 _images.Delete(newFileName); // Yalnız yeni fayl silinir, köhnələrə toxunulmur.
 
@@ -335,7 +343,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                     TempData["Error"] = "Bu kateqoriya artıq mövcud deyil (silinib)!";
                     return RedirectToAction(nameof(CategoryIndex)); // CategoryExists metodu false olarsa tək səfərlik error mesaj görsənir və CategoryIndex səhifəsi açılır.
                 }
-                throw; // CategoryExists metodu true olarsa exception yenidən yuxarı ötürülür (throw; exception-ı yuxarı ötürür və istifadəçi 500 xətası görür).              
+                throw; // CategoryExists metodu true olarsa exception yenidən yuxarı ötürülür (throw; exception-ı yuxarı ötürür və istifadəçi 500 xətası görür).
             }
             catch (DbUpdateException)
             {
@@ -386,19 +394,19 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         }
 
         // POST: Admin/Categories/CategoryDelete/5
-        [HttpPost, ActionName("CategoryDelete")] // GET metodu silmə səhifəsini açır, POST metodu silmə əməliyyatını təsdiqləyir və icra edir. C# metod adı CategoryDeleteConfirmed(), MVC action adı CategoryDelete olacaq, çünki C#-da eyni parametrləri gözləyən metod adları eyni ola bilməz (overloading xaric).
+        [HttpPost, ActionName("CategoryDelete")] // GET metodu silmə səhifəsini açır, POST metodu silmə əməliyyatını təsdiqləyir və icra edir. C# metod adı CategoryDeleteConfirmed()-dir, amma ActionName ilə MVC action adı CategoryDelete qalır, yəni forma asp-action="CategoryDelete" yazıb həmin URL-ə POST göndərə bilir. Bu, scaffold-un standart yazılışıdır və GET/POST metodlarını bir-birindən ayırmağı asanlaşdırır.
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CategoryDeleteConfirmed(int id) // POST CategoryDeleteConfirmed - istifadəçi təsdiqlədikdən (delete düyməsinə basdıqdan) sonra bu action işləyir və kateqoriyanı DB-dən və ona aid şəkilləri wwwroot/Uploads qovluğundan fiziki olaraq silir.
         {
-            var category = await _context.TblCategories.Include(c => c.TblCategoryImages).FirstOrDefaultAsync(c => c.CategoryId == id); // Kateqoriya yenidən tapılır və gətirilir, çünki GET-də tapılıb category objectinə verilmiş DbSet artıq istifadə edilmir (o DbSet ViewModelə çevrildi). POST yeni HTTP requestdir, ona görə də DB-dən kateqoriyanı POST üçün yenidən götürürük.
+            var category = await _context.TblCategories.Include(c => c.TblCategoryImages).FirstOrDefaultAsync(c => c.CategoryId == id); // Kateqoriya yenidən tapılır və gətirilir, çünki GET-də tapılıb category objectinə verilmiş Entity POST-da yaddaşda qalmır (GET və POST ayrı HTTP requestlərdir), ona görə də DB-dən kateqoriyanı POST üçün yenidən götürürük.
 
             if (category == null)
             {
                 return NotFound(); // Əgər istifadəçi olmayan ID ilə request göndəribsə: 404.
             }
 
-            // Kateqoriyaya bağlı kitab olub-olmadığını yoxlanılır (tblBookCategories-də ON DELETE CASCADE olduğu üçün bu yoxlama olmasa, kateqoriya silinəndə kitab-kateqoriya əlaqələri səssizcə silinərdi).:
-            bool hasBooks = await _context.TblBooks.AnyAsync(b => b.Categories.Any(c => c.CategoryId == id)); // DB-də Kateqoriyaya bağlı kitab(lar) varsa hasBooks variableının valuesu true olur. _context.TblBooks - DB-dəki tblBooks cədvəlinə giriş əldə edir, AnyAsync() əlaqəli tabledə (tblCategoriesdə) ən az bir uyğun qeydin olub-olmadığına baxır, varsa true qaytarır. b - bir kitabdır, b.Categories - həmin kitabın aid olduğu kateqoriyalardır. Any(c => c.CategoryId == id) - kitabın aid olduğu kateqoriyaların arasında silinmək istənilən id-yə bərabər CategoryId-yə sahib kateqoriyanın olub-olmadığını yoxlayır, varsa true qaytarır.
+            // Kateqoriyaya bağlı kitab olub-olmadığını yoxlanılır (tblBookCategories-də ON DELETE CASCADE olduğu üçün bu yoxlama olmasa, kateqoriya silinəndə kitab-kateqoriya əlaqələri səssizcə silinərdi).
+            bool hasBooks = await _context.TblBooks.AnyAsync(b => b.Categories.Any(c => c.CategoryId == id)); // DB-də Kateqoriyaya bağlı kitab(lar) varsa hasBooks variableının valuesu true olur. _context.TblBooks - DB-dəki tblBooks cədvəlinə giriş əldə edir, AnyAsync() tblBooks-dakı kitablar arasında şərtə uyğun ən azı bir kitabın olub-olmadığına baxır, varsa true qaytarır. b - bir kitabdır, b.Categories - həmin kitabın aid olduğu kateqoriyalardır. Any(c => c.CategoryId == id) - kitabın aid olduğu kateqoriyaların arasında silinmək istənilən id-yə bərabər CategoryId-yə sahib kateqoriyanın olub-olmadığını yoxlayır, varsa true qaytarır.
 
             if (hasBooks) // Bu kateqoriyanın heç olmasa 1 kitabı var? Əgər varsa silmə.
             {
@@ -407,9 +415,9 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             // Silinəcək şəkillərin fayl adları silinmədən əvvəl yadda saxlanılır:
-            var imagePaths = category.TblCategoryImages.Select(i => i.ImagePath).ToList();            
+            var imagePaths = category.TblCategoryImages.Select(i => i.ImagePath).ToList();
 
-            _context.TblCategories.Remove(category); // Burada EF Core category adlı DbSet tutan Entity-ni silir.
+            _context.TblCategories.Remove(category); // Burada EF Core category adlı Entity-ni silinməyə hazırlayır, DB-dən silmə SaveChangesAsync() ilə baş verir.
 
             try
             {
@@ -417,7 +425,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
             catch (DbUpdateException) // DB update zamanı problem yaranarsa action catch-ə düşür.
             {
-                // Kateqoriyaya bağlı kitab varsa FK constraint səbəbindən silinməyə bilər.
+                // Başqa bir FK əlaqəsi (constraint) səbəbindən silmə mümkün olmaya bilər.
                 TempData["DeleteError"] = "Bu kateqoriyanı silmək mümkün deyil! Kateqoriyaya bağlı məlumatlar mövcuddur.";
                 return RedirectToAction(nameof(CategoryIndex)); // İstifadəçi error mesajı görür və heç bir dəyişiklik baş verməyən CategoryIndex səhifəsinə qaytarılır.
             }

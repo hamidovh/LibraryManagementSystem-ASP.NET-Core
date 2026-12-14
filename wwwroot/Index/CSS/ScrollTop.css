@@ -19,16 +19,14 @@
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px);
     transition: 500ms all;
     cursor: pointer;
 }
 
-/* JS səhifə 30px-dən çox aşağı düşəndə bu class-ı əlavə edir: */
+/* JS səhifə 50px-dən çox aşağı düşəndə bu class-ı əlavə edir: */
 .scroll-top.visible {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
 }
 
 .scroll-top:hover {
@@ -37,9 +35,5 @@
 
 .scroll-top i {
     transition: 500ms all;
-}
-
-.scroll-top:hover i {
-    transform: translateY(-3px);
 }
 /* SCROLL-TOP END */

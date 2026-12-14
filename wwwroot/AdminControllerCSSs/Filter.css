@@ -34,7 +34,7 @@
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .content-filter-select:hover {
@@ -90,7 +90,7 @@
     border-radius: 5px;
     font-size: 14px;
     font-weight: 500;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .btn-clear-filter:hover {
@@ -141,7 +141,7 @@
     font-size: 14px;
     text-align: left;
     cursor: pointer;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .multiselect-trigger:hover,
@@ -265,7 +265,7 @@
     border-radius: 5px;
     color: var(--popiconclr);
     font-size: 12px;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .multiselect-search:focus-within {

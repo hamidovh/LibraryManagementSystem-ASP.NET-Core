@@ -19,7 +19,7 @@
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .btn-back {
@@ -111,7 +111,7 @@
     border-radius: 5px;
     outline: none;
     font-size: 14px;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .form-input {
@@ -161,7 +161,7 @@
     top: 0;
     right: 0;
     font-size: 14px;
-    transition: 300ms ease;
+    transition: 500ms all;
     cursor: pointer;
 }
 
@@ -225,7 +225,7 @@
     border: 1px solid var(--borderclr);
     border-radius: 5px;
     font-size: 12px;
-    transition: 300ms ease;
+    transition: 500ms all;
     cursor: pointer;
 }
 
@@ -252,12 +252,12 @@
 
 /* WARNING-MESSAGE START */
 .warning-message {
-    background-color: rgba(214, 170, 80, 0.12);
-    color: #e0c07a;
+    background-color: #6b4a01;
+    color: #edc15c;
     display: block;
     margin: 0 0 16px 0;
     padding: 10px 12px;
-    border: 1px solid rgba(214, 170, 80, 0.25);
+    border: 1px solid #6b4a01;
     border-radius: 5px;
     font-size: 12px;
     line-height: 1.5;
@@ -312,7 +312,7 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: 300ms ease;
+    transition: 500ms all;
     cursor: pointer;
 }
 

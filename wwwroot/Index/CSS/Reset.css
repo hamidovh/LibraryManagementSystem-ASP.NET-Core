@@ -5,10 +5,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 :root {
-    --bcgclr: #30303a; /* #f4f5f8; */
-    --txtclr: #fff; /* #1c1c24; */
+    --bcgclr: #30303a; /* #fff; */
+    --txtclr: #fff; /* #000; */
     --primaryclr: #45454e; /* #e4e6ec; */
-    --hoverclr: #252536; /* #ffffff; */
+    --hoverclr: #252536; /* #f4f5f8; */
     --cardhoverclr: #29293a; /* #eef0f5; */
     --plclr: #bdbdc5; /* #5c5c68; */
     --borderclr: rgba(255, 255, 255, 0.08); /* rgba(0, 0, 0, 0.08); */

@@ -23,7 +23,7 @@
     display: flex;
     flex-direction: column;
     border-radius: 8px 0 0 8px;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 /* SIDEBAR-OPENED START */
@@ -73,7 +73,7 @@
 .sidebar-toggle i {
     color: var(--txtclr);
     font-size: 18px;
-    transition: 300ms ease;
+    transition: 500ms all;
 }
 
 .sidebar-toggle:hover i {
@@ -101,7 +101,7 @@
     padding: 10px 0;
     text-decoration: none;
     font-size: 14px;
-    transition: 500ms;
+    transition: 500ms all;
 }
 
 .sidebar-menu-item-link:hover {
@@ -135,7 +135,7 @@
     justify-content: center;
     align-items: center;
     flex: 1;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 /* MAIN END */
 /* INNER-WRAPPER END */

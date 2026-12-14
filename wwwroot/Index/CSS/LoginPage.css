@@ -212,6 +212,7 @@
 
 .auth-link a {
     color: var(--loginhoverclr);
+    text-decoration: underline;
 }
 
 .password-field {

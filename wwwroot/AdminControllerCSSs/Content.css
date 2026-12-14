@@ -75,7 +75,7 @@
     padding: 12px 15px;
     border: 1px solid var(--borderclr);
     border-radius: 8px;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 .content-card:hover {
@@ -185,7 +185,7 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: 500ms ease;
+    transition: 500ms all;
     cursor: pointer;
 }
 

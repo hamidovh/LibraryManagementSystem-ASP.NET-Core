@@ -7,15 +7,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     public class FinesController : Controller
     {
         // DB-dəki CK_tblFines_FineReason constraint-i ilə eyni dəyərlər (BorrowsController da gecikmə cəriməsini "Gecikir" ilə yaradır):

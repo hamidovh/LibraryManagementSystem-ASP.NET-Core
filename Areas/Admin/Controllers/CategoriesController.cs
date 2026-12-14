@@ -2,25 +2,18 @@
 
 using LibraryManagementSystem.Data;
 using LibraryManagementSystem.Data.Entities;
-using LibraryManagementSystem.Models;
 using LibraryManagementSystem.Models.ViewModels;
 using LibraryManagementSystem.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System;
 using System.Data;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
     //[Authorize] // [Authorize] attributeunun vəzifəsi yazıldığı Controller və ya Actiona yalnız authenticationdan keçmiş istifadəçilərin daxil ola bilməsinə icazə verməkdir.
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     public class CategoriesController : Controller
     {
         private readonly LMSdbContext _context; // _context LMSdbContext classına aid objectdir. Yəni EF Core vasitəsilə DBə giriş əldə etdiyimiz əsas object _contextdir.

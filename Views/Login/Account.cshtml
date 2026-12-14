@@ -22,23 +22,62 @@
         <p class="details-authors">@@@Model.User.UserUsername</p>
 
         <dl class="details-facts">
-            <div class="details-fact"><dt>Doğum tarixi</dt><dd>@Model.User.UserDateOfBirth.ToString("dd.MM.yyyy")</dd></div>
-            <div class="details-fact"><dt>Cins</dt><dd>@(string.IsNullOrWhiteSpace(Model.User.UserSex) ? "-" : Model.User.UserSex)</dd></div>
-            <div class="details-fact"><dt>FİN</dt><dd>@Model.User.UserPersonalNo</dd></div>
-            <div class="details-fact"><dt>E-poçt</dt><dd>@Model.User.UserEmail</dd></div>
-            <div class="details-fact"><dt>Telefon nömrəsi</dt><dd>@Model.User.UserPhoneNo</dd></div>
-            <div class="details-fact"><dt>Ünvan</dt><dd>@Model.User.UserAddress</dd></div>
-            <div class="details-fact" style="display: none"><dt>Rol</dt><dd>@Model.User.RoleName</dd></div>
-            <div class="details-fact"><dt>Qeydiyyat tarixi</dt><dd>@Model.User.UserRegistrationDate.ToString("dd.MM.yyyy HH:mm")</dd></div>
+            <div class="details-fact">
+                <dt>Doğum tarixi</dt>
+                <dd>@Model.User.UserDateOfBirth.ToString("dd.MM.yyyy")</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Cins</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.User.UserSex) ? "-" : Model.User.UserSex)</dd>
+            </div>
+            <div class="details-fact">
+                <dt>FİN</dt>
+                <dd>@Model.User.UserPersonalNo</dd>
+            </div>
+            <div class="details-fact">
+                <dt>E-poçt</dt>
+                <dd>@Model.User.UserEmail</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Telefon nömrəsi</dt>
+                <dd>@Model.User.UserPhoneNo</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Ünvan</dt>
+                <dd>@Model.User.UserAddress</dd>
+            </div>
+            <div class="details-fact" style="display: none">
+                <dt>Rol</dt>
+                <dd>@Model.User.RoleName</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Qeydiyyat tarixi</dt
+                ><dd>@Model.User.UserRegistrationDate.ToString("dd.MM.yyyy HH:mm")</dd>
+            </div>
         </dl>
 
         <h2 class="account-title">Ümumi məlumat</h2>
         <dl class="details-facts">
-            <div class="details-fact"><dt>Götürülmüş icarələrin sayı</dt><dd>@Model.TotalBorrowCount</dd></div>
-            <div class="details-fact"><dt>Aktiv icarələr</dt><dd>@Model.ActiveBorrows.Count</dd></div>
-            <div class="details-fact"><dt>Keçmiş icarələr</dt><dd>@Model.PastBorrows.Count</dd></div>
-            <div class="details-fact"><dt>Götürülmüş fərqli kitablar</dt><dd>@Model.BookNames.Count</dd></div>
-            <div class="details-fact"><dt>Ödənilməli ümumi məbləğ</dt><dd>@Model.TotalPayable.ToString("0.##") AZN</dd></div>
+            <div class="details-fact">
+                <dt>Götürülmüş icarələrin sayı</dt>
+                <dd>@Model.TotalBorrowCount</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Aktiv icarələr</dt>
+                <dd>@Model.ActiveBorrows.Count</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Keçmiş icarələr</dt>
+                <dd>@Model.PastBorrows.Count</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Götürülmüş fərqli kitablar</dt>
+                <dd>@Model.BookNames.Count</dd>
+            </div>
+            <div class="details-fact">
+                <dt>Ödənilməli ümumi məbləğ</dt>
+                <dd>@Model.TotalPayable.ToString("0.00") AZN</dd>
+            </div>
         </dl>
 
         <h2 class="account-title">Aktiv icarələr</h2>
@@ -48,7 +87,7 @@
         }
         else
         {
-            <div class="account-table-wrap">
+            <div class="account-table-box">
                 <table class="account-table">
                     <thead>
                         <tr>
@@ -84,7 +123,7 @@
         }
         else
         {
-            <div class="account-table-wrap">
+            <div class="account-table-box">
                 <table class="account-table">
                     <thead>
                         <tr>
@@ -118,7 +157,7 @@
         }
         else
         {
-            <div class="account-table-wrap">
+            <div class="account-table-box">
                 <table class="account-table">
                     <thead>
                         <tr>
@@ -156,7 +195,7 @@
         }
         else
         {
-            <div class="account-table-wrap">
+            <div class="account-table-box">
                 <table class="account-table">
                     <thead>
                         <tr>

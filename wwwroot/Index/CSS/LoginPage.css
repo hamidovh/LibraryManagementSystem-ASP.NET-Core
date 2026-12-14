@@ -160,7 +160,7 @@
     border-radius: 6px;
     outline: none;
     font-size: 14px;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 .auth-group input:focus,

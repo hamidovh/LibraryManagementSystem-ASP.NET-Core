@@ -1,7 +1,7 @@
 ﻿@* ~/Views/Shared/_Layout.cshtml: *@
 
 @{
-    bool isLoggedIn = User.Identity?.IsAuthenticated == true;
+    bool isLoggedIn = User.Identity?.IsAuthenticated == true; @* User – cari HTTP sorğusunu göndərən istifadəçidir (LoginController-də istifadə olunan ClaimsPrincipal tipindədir). User.Identity – istifadəçinin kimlik məlumatıdır (IIdentity). Giriş edilməyibsə IsAuthenticated false olur. C# bu propertyni nullable tip kimi tanıdığı üçün ? istifadə olunur, ? istifadə olunmasa bool tipindəki variableın dəyəri null olduqda xəta gələr, ? xəta atmaq əvəzinə null qaytarır. Nəticədə User.Identity?.IsAuthenticated ifadəsi bool? (true/false/null) qaytarır, sonda == true yazılıb ki, null gəldiyi halda isLoggedIn variableının dəyəri false olsun. *@
 }
 
 <!DOCTYPE html>
@@ -13,11 +13,11 @@
     <link rel="shortcut icon" href="~/Index/img/lmsfavicon.png" type="image/png" />
     <link rel="stylesheet" href="~/Index/CSS/Reset.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Index/CSS/Header.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Index/CSS/Footer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/Footer.css" asp-append-version="true" /> @* Brauzerlər wwwroot daxilindəki lokal statik faylları keşləyir. Bu keş ucbatından CSS və JS faylları dəyişdirildikdə belə istifadəçi onların köhnə versiyanı görə bilər. Bunun qarşısını almaq üçün, fayl dəyişmədikdə brauzerin keşi istifadə etməsi, dəyişdikdə isə yeni faylı dərhal yükləməsi üçün asp-append-version Tag Helperindən istifadə olunur. Bu Tag Helper fayl adının sonuna faylın məzmunundan hesablanan versiya kodu əlavə edir (məsələn, Header.css?v=abc123). Fayl dəyişəndə bu kod da dəyişir və brauzer faylı yenidən yükləyir. *@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    @await RenderSectionAsync("Styles", required: false)
+    @await RenderSectionAsync("Styles", required: false) @* Bu kod sətiri bu Layout-dan istifadə edən View-larda yazılmış @section Styles { } daxilindəki CSS kodlarını burada render edir. required: false View-da @section Styles { } sahəsinin olmasının məcburi olmadığını bildirir. *@
 
-    <title>@ViewData["Title"] - Kitabxana İdarəetmə Sistemi | Həmidov Həmid</title>
+    <title>@ViewData["Title"] - Kitabxana İdarəetmə Sistemi | Həmidov Həmid</title> @* ViewData Controller-dən View-ya və ya View-dan Layout-a məlumat ötürən key-value vasitəsidir. Buradakı @ViewData["Title"]-ın yerində View-dakı ViewData["Title"]-ın dəyəri görünəcək. *@
 </head>
 <body>
     <header class="header">
@@ -27,7 +27,7 @@
             <form asp-controller="Home" asp-action="HomeIndex" method="get" class="search-area">
                 <div class="input-group">
                     <img src="~/Index/img/book-icon.png" alt="Book Icon" />
-                    <input type="text" name="search" value="@Context.Request.Query["search"]" placeholder="Kitab axtar..." class="searchInput" />
+                    <input type="text" name="search" value="@Context.Request.Query["search"]" placeholder="Kitab axtar..." class="searchInput" /> @* Context – cari HttpContext-dir. HttpContext bir HTTP sorğusu ilə bağlı bütün məlumatları (Request, Response, User, Session və s.) saxlayan object-dir. Request.Query – URL-dəki query stringi saxlayır. Məsələn /Home/HomeIndex?search=kitab ünvanında Query["search"] = "kitab"-dır. Axtarış inputunun value atributuna bu dəyərin yazılmasında məqsəd odur ki, səhifə yenilənəndən sonra istifadəçinin axtardığı söz input-da qalsın, silinməsin. *@
                 </div>
 
                 <div class="input-controls">
@@ -38,7 +38,7 @@
             </form>
 
             <a asp-controller="Login" asp-action="@(isLoggedIn ? "Account" : "LoginIndex")" class="login-link">
-                <span>@(isLoggedIn? User.Identity!.Name : "Hesab")</span>
+                <span>@(isLoggedIn? User.Identity!.Name : "Hesab")</span> @* Yuxarıdakı <a> tag-ının asp-action atributunda isLoggedIn true-dursa Login/Account, false-dursa Login/LoginIndex səhifəsi açılsın yazılıb. <span>-da isə giriş edibsə istifadəçi adı (login zamanı ClaimTypes.Name claim-inə yazılmış UserUsername) göstərilir, etməyibsə "Hesab" yazılır. ! işarəsi compilerə isLoggedIn true olduqda Identity-nin null olmayacağını bildirir. *@
                 <img src="~/Index/img/person-circle-icon.webp" alt="Person Circle Icon" />
             </a>
         </section>
@@ -48,7 +48,6 @@
 
     <partial name="_Footer" />
 
-    <script src="~/Index/JS/Search.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false) @* Bu Layout-dan istifadə edən View-larda yazılmış @section Scripts { } daxilindəki script kodları burada render olunur. *@
 </body>
 </html>

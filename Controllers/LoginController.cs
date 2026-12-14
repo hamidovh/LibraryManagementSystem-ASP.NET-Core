@@ -105,7 +105,7 @@ namespace LibraryManagementSystem.Controllers
 
             var today = DateOnly.FromDateTime(DateTime.Today);
 
-            if (model.UserDateOfBirth > today || model.UserDateOfBirth < today.AddYears(-120))
+            if (model.UserDateOfBirth > today || model.UserDateOfBirth < today.AddYears(-150))
             {
                 ModelState.AddModelError(nameof(model.UserDateOfBirth), "Doğum tarixini düzgün daxil edin!");
             }
@@ -115,7 +115,7 @@ namespace LibraryManagementSystem.Controllers
                 return View(model);
             }
 
-            model.UserName = model.UserName.Trim(); // Boşluqları yığışdırır.
+            model.UserName = model.UserName.Trim(); // Boşluqlar yığışdırılır.
             model.UserSurname = model.UserSurname.Trim();
             model.UserPersonalNo = model.UserPersonalNo.Trim().ToUpperInvariant(); // FİN böyük hərflərlə saxlanılır.
             model.UserEmail = model.UserEmail.Trim();
@@ -127,7 +127,7 @@ namespace LibraryManagementSystem.Controllers
             // 4 UNIQUE sahə:
             if (await _context.TblUsers.AnyAsync(u => u.UserPersonalNo == model.UserPersonalNo))
             {
-                ModelState.AddModelError(nameof(model.UserPersonalNo), "Bu FİN kodla istifadəçi artıq mövcuddur!");
+                ModelState.AddModelError(nameof(model.UserPersonalNo), "Bu FİN ilə istifadəçi artıq mövcuddur!");
             }
 
             if (await _context.TblUsers.AnyAsync(u => u.UserEmail == model.UserEmail))
@@ -146,7 +146,7 @@ namespace LibraryManagementSystem.Controllers
             }
 
             // Qeydiyyatdan keçən istifadəçiyə həmişə adi istifadəçi rolu verilir:
-            var userRole = await _context.TblRoles.FirstOrDefaultAsync(r => r.RoleName == UserRoleName && r.RoleIsActive);
+            var userRole = await _context.TblRoles.FirstOrDefaultAsync(r => r.RoleName == UserRoleName);
 
             if (userRole == null)
             {
@@ -185,11 +185,12 @@ namespace LibraryManagementSystem.Controllers
             }
             catch (DbUpdateException)
             {
-                ModelState.AddModelError(string.Empty, "Qeydiyyat mümkün olmadı! FİN kod, e-poçt, telefon nömrəsi və ya istifadəçi adı artıq istifadə edilmiş ola bilər.");
+                ModelState.AddModelError(string.Empty, "Qeydiyyat mümkün olmadı!");
                 return View(model);
             }
 
             TempData["Success"] = "Qeydiyyat uğurla tamamlandı! İndi hesabınıza daxil ola bilərsiniz.";
+
             return RedirectToAction(nameof(SignIn));
         }
 

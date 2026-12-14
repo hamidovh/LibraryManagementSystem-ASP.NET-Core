@@ -27,7 +27,7 @@
 .breadcrumb-item {
     color: var(--txtclr);
     text-decoration: none;
-    transition: 500ms ease;
+    transition: 500ms all;
     cursor: pointer;
 }
 
@@ -55,7 +55,7 @@
 .details-gallery {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 20px;
 }
 
 .details-image {
@@ -120,8 +120,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 25px;
-    padding: 15px 20px;
+    gap: 30px;
+    padding: 20px;
     border-bottom: 1px solid var(--borderclr);
     font-size: 14px;
 }
@@ -132,6 +132,7 @@
 
 .details-fact dt {
     color: var(--copyrightsclr);
+    margin-right: auto;
     font-weight: 500;
 }
 
@@ -143,9 +144,9 @@
 
 .details-tags {
     display: flex;
-    justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 6px;
+    justify-content: flex-end;
+    gap: 8px;
 }
 
 .details-tag {
@@ -155,7 +156,7 @@
     border: 1px solid var(--borderclr);
     border-radius: 5px;
     font-size: 12px;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 .details-tag:hover {
@@ -193,12 +194,12 @@
     border-radius: 5px;
     font-size: 14px;
     font-weight: 500;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 .details-back i {
     font-size: 12px;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 .details-back:hover {
@@ -211,17 +212,6 @@
 
 button.details-back {
     cursor: pointer;
-}
-
-.details-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.details-actions .details-back {
-    margin-top: 0;
 }
 /* DETAILS-MAIN END */
 /* DETAILS-CONTAINER END */
@@ -239,7 +229,7 @@ button.details-back {
     font-size: 14px;
 }
 
-.account-table-wrap {
+.account-table-box {
     overflow-x: auto;
     background-color: var(--hoverclr);
     border: 1px solid var(--borderclr);

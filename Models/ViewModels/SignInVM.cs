@@ -6,7 +6,7 @@ namespace LibraryManagementSystem.Models.ViewModels
 {
     public class SignInVM
     {
-        [Display(Name = "İstifadəçi adı")]
+        [Display(Name = "İstifadəçi Adı")]
         [Required(ErrorMessage = "İstifadəçi adı daxil edilməlidir!")]
         public string Username { get; set; } = null!;
 

@@ -9,7 +9,7 @@
     display: none;
     justify-content: center;
     align-items: center;
-    padding: 25px;
+    padding: 30px;
 }
 
 .content-modal.active {
@@ -94,7 +94,7 @@
     border: none;
     border-radius: 5px;
     font-size: 18px;
-    transition: 300ms ease;
+    transition: 500ms all;
     cursor: pointer;
 }
 

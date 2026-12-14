@@ -1,0 +1,45 @@
+﻿/* ~/wwwroot/Index/CSS/ScrollTop.css */
+/* Bu ScrollTop.css faylının istifadə olunduğu səhifələr: _Layout.cshtml. */
+
+/* SCROLL-TOP START */
+.scroll-top {
+    width: 45px;
+    height: 45px;
+    background-color: var(--primaryclr);
+    color: var(--txtclr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--borderhoverclr);
+    border-radius: 5px;
+    font-size: 16px;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 500ms all;
+    cursor: pointer;
+}
+
+/* JS səhifə 30px-dən çox aşağı düşəndə bu class-ı əlavə edir: */
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top:hover {
+    background-color: var(--hoverclr);
+}
+
+.scroll-top i {
+    transition: 500ms all;
+}
+
+.scroll-top:hover i {
+    transform: translateY(-3px);
+}
+/* SCROLL-TOP END */

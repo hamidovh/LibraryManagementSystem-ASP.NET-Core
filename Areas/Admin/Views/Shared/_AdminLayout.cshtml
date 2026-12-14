@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="~/Index/CSS/Header.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AdminControllerCSSs/_AdminLayout.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Index/CSS/Footer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/ScrollTop.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     @await RenderSectionAsync("Styles", required: false)
 
@@ -115,7 +116,13 @@
 
     <partial name="_Footer" />
 
+    @* Səhifənin başına qaytaran düymə (sağ-aşağıda fixed, yalnız səhifə aşağı sürüşdürüləndə görünür): *@
+    <button type="button" class="scroll-top" id="scrollTopBtn" title="Yuxarı">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="~/AdminControllerJSs/_AdminLayoutJS.js" asp-append-version="true"></script>
+    <script src="~/Index/JS/ScrollTop.js" asp-append-version="true"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false) @* Bu kod sətiri bu Layout-dan istifadə edən View-larda yazılmış @section Scripts { } daxilindəki script kodlarını burada render edir (göstərir). required: false @section Scripts { } sahəsinin View-da olmasının məcburi olmadığını bildirir. *@
 </body>

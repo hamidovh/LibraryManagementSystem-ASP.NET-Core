@@ -214,7 +214,6 @@
     color: var(--loginhoverclr);
 }
 
-/* PASSWORD-FIELD START */
 .password-field {
     position: relative;
     display: flex;
@@ -240,5 +239,4 @@
 .password-toggle:hover {
     color: var(--txtclr);
 }
-/* PASSWORD-FIELD END */
 /* AUTH-FORM END */

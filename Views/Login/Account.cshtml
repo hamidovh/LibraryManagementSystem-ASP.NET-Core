@@ -9,6 +9,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/Index/CSS/Details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/ConfirmModal.css" asp-append-version="true" />
 }
 
 <section class="details-container">
@@ -59,7 +60,7 @@
         <h2 class="account-title">Ümumi məlumat</h2>
         <dl class="details-facts">
             <div class="details-fact">
-                <dt>Götürülmüş icarələrin sayı</dt>
+                <dt>İcarələrin sayı</dt>
                 <dd>@Model.TotalBorrowCount</dd>
             </div>
             <div class="details-fact">
@@ -71,11 +72,11 @@
                 <dd>@Model.PastBorrows.Count</dd>
             </div>
             <div class="details-fact">
-                <dt>Götürülmüş fərqli kitablar</dt>
+                <dt>Götürülmüş kitablar</dt>
                 <dd>@Model.BookNames.Count</dd>
             </div>
             <div class="details-fact">
-                <dt>Ödənilməli ümumi məbləğ</dt>
+                <dt>Ödənilməli ümumi cərimə məbləği</dt>
                 <dd>@Model.TotalPayable.ToString("0.00") AZN</dd>
             </div>
         </dl>
@@ -95,8 +96,8 @@
                             <th>Götürülmə tarixi</th>
                             <th>Son tarix</th>
                             <th>Gecikmə (gün)</th>
-                            <th>Günlük cərimə</th>
-                            <th>Yığılan cərimə</th>
+                            <th>Günlük cərimə məbləği</th>
+                            <th>Yığılan ümumi cərimə</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -107,8 +108,8 @@
                                 <td>@borrow.BorrowDate.ToString("dd.MM.yyyy")</td>
                                 <td>@borrow.BorrowDueDate.ToString("dd.MM.yyyy")</td>
                                 <td>@borrow.LateDays</td>
-                                <td>@borrow.FinePerDay.ToString("0.##") AZN</td>
-                                <td>@borrow.LateAmount.ToString("0.##") AZN</td>
+                                <td>@borrow.FinePerDay.ToString("0.00") AZN</td>
+                                <td>@borrow.LateAmount.ToString("0.00") AZN</td>
                             </tr>
                         }
                     </tbody>
@@ -165,8 +166,8 @@
                             <th>Səbəb</th>
                             <th>Cərimə tarixi</th>
                             <th>Gecikmə (gün)</th>
-                            <th>Günlük cərimə</th>
-                            <th>Məbləğ</th>
+                            <th>Günlük cərimə məbləği</th>
+                            <th>Yığılan məbləğ</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -178,8 +179,8 @@
                                 <td>@fine.FineReason</td>
                                 <td>@fine.FineDate.ToString("dd.MM.yyyy")</td>
                                 <td>@fine.LateDays</td>
-                                <td>@fine.FinePerDay.ToString("0.##") AZN</td>
-                                <td>@fine.FineAmount.ToString("0.##") AZN</td>
+                                <td>@fine.FinePerDay.ToString("0.00") AZN</td>
+                                <td>@fine.FineAmount.ToString("0.00") AZN</td>
                                 <td><button type="button">Ödə</button></td>
                             </tr>
                         }
@@ -188,10 +189,10 @@
             </div>
         }
 
-        <h2 class="account-title">Ödənilmiş cərimələr</h2>
+        <h2 class="account-title">Keçmiş cərimələr</h2>
         @if (Model.PaidFines.Count == 0)
         {
-            <p class="account-empty">Ödənilmiş cərimə yoxdur.</p>
+            <p class="account-empty">Keçmiş cərimə yoxdur.</p>
         }
         else
         {
@@ -215,7 +216,7 @@
                                 <td>@fine.FineReason</td>
                                 <td>@fine.FineDate.ToString("dd.MM.yyyy")</td>
                                 <td>@fine.LateDays</td>
-                                <td>@fine.FineAmount.ToString("0.##") AZN</td>
+                                <td>@fine.FineAmount.ToString("0.00") AZN</td>
                                 <td>@(fine.FinePaymentDate == null ? "-" : fine.FinePaymentDate.Value.ToString("dd.MM.yyyy"))</td>
                             </tr>
                         }
@@ -253,8 +254,8 @@
                 </a>
             }
 
-            <form asp-controller="Login" asp-action="Logout" method="post">
-                <button type="submit" class="details-back">
+            <form asp-controller="Login" asp-action="Logout" method="post" id="logoutForm">
+                <button type="button" class="details-back" id="logoutOpen">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     <span>Çıx</span>
                 </button>
@@ -262,3 +263,34 @@
         </div>
     </div>
 </section>
+
+@* CONFIRM-MODAL START *@
+<div class="confirm-modal" id="logoutModal">
+    <div class="confirm-container" id="logoutContainer"></div>
+
+    <div class="confirm-popup">
+        <div class="confirm-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+
+        <h2 class="confirm-title" id="logoutTitle">Çıxmaq istədiyinizdən əminsiniz?</h2>
+
+        <div class="confirm-actions">
+            <button type="button" class="confirm-cancel" id="logoutCancel">
+                <i class="fa-solid fa-xmark"></i>
+                <span>Ləğv Et</span>
+            </button>
+
+            @* form="logoutForm" – button popupun içində olsa da, yuxarıdakı formu submit edir: *@
+            <button type="submit" form="logoutForm" class="confirm-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Çıx</span>
+            </button>
+        </div>
+    </div>
+</div>
+@* CONFIRM-MODAL END *@
+
+@section Scripts {
+    <script src="~/Index/JS/LogoutModal.js" asp-append-version="true"></script>
+}

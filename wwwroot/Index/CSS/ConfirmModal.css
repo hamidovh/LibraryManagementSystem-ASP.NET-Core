@@ -1,0 +1,106 @@
+﻿/* ~/wwwroot/Index/CSS/ConfirmModal.css */
+/* Bu ConfirmModal.css faylının istifadə olunduğu səhifə: Account.cshtml. */
+
+/* CONFIRM-MODAL START */
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.confirm-modal.active {
+    display: flex;
+}
+
+.confirm-container {
+    position: absolute;
+    inset: 0;
+    background-color: var(--sliderhoverclr);
+    backdrop-filter: blur(3px);
+}
+
+.confirm-popup {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--hoverclr);
+    color: var(--txtclr);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid var(--borderclr);
+    border-radius: 10px;
+    text-align: center;
+    z-index: 1;
+}
+
+.confirm-icon {
+    width: 55px;
+    height: 55px;
+    background-color: var(--bcgclr);
+    color: var(--plclr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--borderclr);
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.confirm-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.confirm-cancel,
+.confirm-logout {
+    min-height: 42px;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--borderclr);
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 500ms all;
+    cursor: pointer;
+}
+
+.confirm-cancel {
+    background-color: var(--bcgclr);
+    color: var(--plclr);
+}
+
+.confirm-cancel:hover {
+    background-color: var(--primaryclr);
+    color: var(--txtclr);
+    transform: translateY(-1px);
+}
+
+.confirm-logout {
+    background-color: #91323225;
+    color: var(--btndeleteclr);
+}
+
+.confirm-logout:hover {
+    background-color: #a537373f;
+    color: var(--btndeletehoverclr);
+    transform: translateY(-1px);
+}
+/* CONFIRM-MODAL END */

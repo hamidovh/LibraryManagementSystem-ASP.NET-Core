@@ -55,7 +55,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         [StringLength(100, ErrorMessage = "İstifadəçi adı çox uzundur!")]
         public string UserUsername { get; set; } = null!;
 
-        // Şifrə VM-də hash şəklində saxlanılmır. Yalnız formdan gələn açıq şifrə üçündür və DB-ə yazılmır, controllerdə hash-lənir.
+        // Şifrə VM-də hash şəklində saxlanılmır. Bu property yalnız formdan gələn açıq şifrə üçündür və DB-ə yazılmır, controllerdə hash-lənir.
         // [Required] yoxdur: Create-də controller məcburi yoxlayır, Edit-də boş buraxılsa mövcud şifrə dəyişmir.
         [Display(Name = "Şifrə")]
         [StringLength(100, MinimumLength = 8, ErrorMessage = "Şifrə minimum 8 simvoldan ibarət olmalıdır!")]
@@ -76,7 +76,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Display(Name = "İstifadəçinin Yenilənmə Tarixi")]
         public DateTime? UserUpdatedDate { get; set; }
 
-        // Rol (FK) - Dropdown üçün rolların siyahısı controller-dən ViewBag.Roles ilə ötürülür:
+        // Rol (FK) - Dropdown üçün rolların siyahısı  View-lara Controller-dən ViewBag.Roles ilə ötürülür:
         [Display(Name = "Rol")]
         [Range(1, int.MaxValue, ErrorMessage = "Rol seçilməlidir!")]
         public int RoleId { get; set; }

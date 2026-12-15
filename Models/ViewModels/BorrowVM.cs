@@ -19,7 +19,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Display(Name = "İcarə Tarixi")]
         public DateTime BorrowDate { get; set; }
 
-        // <input type="date"> tarixi göndərir, controller bunu həmin günün sonuna (23:59:59) çevirir:
+        // <input type="date"> tarixi göndərir, Controller bunu həmin günün sonuna (23:59:59) çevirir:
         [Display(Name = "Son Tarix")]
         [Required(ErrorMessage = "Son tarix daxil edilməlidir!")]
         [DataType(DataType.Date)]
@@ -38,16 +38,16 @@ namespace LibraryManagementSystem.Models.ViewModels
         public string? BookIsbn { get; set; }
 
         // Borrow-a bağlı cərimə (varsa):
-        public bool HasFine { get; set; }
+        public bool HasFine { get; set; } // Cərimə varsa true, yoxsa false
 
-        public decimal? FineAmount { get; set; }
+        public decimal? FineAmount { get; set; } // Gündəlik cərimə məbləği
 
         // Return səhifəsində göstərmək üçün - gecikmə günü və hesablanmış cərimə:
-        public int LateDays { get; set; }
+        public int LateDays { get; set; } // Gecikən günlərin sayı
 
-        public decimal FinePreview { get; set; }
+        public decimal FinePreview { get; set; } // Hesablanmış ümumi cərimə məbləği
 
-        // BorrowReturnDate IS NOT NULL → Qaytarılıb; IS NULL və vaxt keçməyibsə → Aktiv; IS NULL və vaxt keçibsə → Gecikir:
+        // BorrowReturnDate IS NOT NULL = Qaytarılıb | IS NULL və vaxt keçməyibsə - Aktiv | IS NULL və vaxt keçibsə = Gecikir:
         public string BorrowStatus
         {
             get

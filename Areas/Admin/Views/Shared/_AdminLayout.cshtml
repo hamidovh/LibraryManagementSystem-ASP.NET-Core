@@ -40,7 +40,7 @@
             </form>
 
             <a asp-area="" asp-controller="Login" asp-action="@(isLoggedIn ? "Account" : "LoginIndex")" class="login-link">
-                <span>@(isLoggedIn? User.Identity!.Name : "Hesab")</span>
+                <span>@(isLoggedIn ? User.Identity!.Name : "Hesab")</span>
                 <img src="~/Index/img/person-circle-icon.webp" alt="Person Circle Icon" />
             </a>
         </section>
@@ -116,7 +116,7 @@
 
     <partial name="_Footer" />
 
-    @* Səhifənin başına qaytaran düymə (sağ-aşağıda fixed, yalnız səhifə aşağı sürüşdürüləndə görünür): *@
+    @* Səhifənin başına qaytaran düymə (sağ aşağı küncdə fixed-dir, səhifə aşağı sürüşdürüləndə görünür): *@
     <button type="button" class="scroll-top" id="scrollTopBtn" title="Yuxarı">
         <i class="fa-solid fa-arrow-up"></i>
     </button>

@@ -3,7 +3,7 @@
 
 const scrollTopBtn = document.getElementById(`scrollTopBtn`);
 
-// Səhifə 50 pikseldən çox aşağı düşəndə düyməni göstərir, ən yuxarıda olanda gizlədir:
+// Bu funksiya səhifə 50 pikseldən aşağı sürüşdürüləndə düyməni göstərir, ən yuxarıda olanda gizlədir:
 const toggleScrollTopBtn = () => {
     const scrolled = document.body.scrollTop > 50 || document.documentElement.scrollTop > 50;
     scrollTopBtn.classList.toggle(`visible`, scrolled);

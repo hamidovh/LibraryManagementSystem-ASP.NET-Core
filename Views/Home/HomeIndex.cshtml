@@ -149,7 +149,7 @@
         {
             CurrentPage = currentPage,
             TotalPages = totalPages,
-            PageUrl = p => Url.Action("HomeIndex", "Home", new { page = p, categoryId = selectedCategoryId, authorId = selectedAuthorId, search = (string?)ViewBag.Search })!
+            PageUrl = p => Url.Action("HomeIndex", "Home", new { page = p, categoryId = selectedCategoryId, authorId = selectedAuthorId, search = (string?)ViewBag.Search })! // Url.Action() string? (null ola bilən) qaytarır, ! bura null gəlməyəcəyini bildirir, əgər ! qoyulmadıqda Func<int, string>-ə string? (null ola bilən) qaytaran lambda verildiyi üçün xəbərdarlıq çıxır.
         })" />
     </main>
     @* BOOKS-CONTAINER END *@

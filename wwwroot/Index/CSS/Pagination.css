@@ -25,7 +25,7 @@
     border-radius: 5px;
     text-decoration: none;
     font-size: 14px;
-    transition: 500ms ease;
+    transition: 500ms all;
 }
 
 .pagination-btn:hover,

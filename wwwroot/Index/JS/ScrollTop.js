@@ -1,5 +1,5 @@
 ﻿/* ~/wwwroot/Index/JS/ScrollTop.js: */
-/* Bu ScrollTop.js faylının istifadə olunduğu səhifələr: _Layout.cshtml. */
+/* Bu ScrollTop.js faylının istifadə olunduğu səhifələr: _Layout.cshtml, _AdminLayout.cshtml. */
 
 const scrollTopBtn = document.getElementById(`scrollTopBtn`);
 

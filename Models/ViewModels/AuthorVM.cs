@@ -31,8 +31,8 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Display(Name = "Müəllifin Yenilənmə Tarixi")]
         public DateTime? AuthorUpdatedDate { get; set; }
 
-        // Mövcud müəllif şəkilləri:
-        public virtual ICollection<TblAuthorImage> TblAuthorImages { get; set; } = new List<TblAuthorImage>();
+        // Mövcud müəllif şəkilləri (one-to-many property):
+        public virtual ICollection<TblAuthorImage> TblAuthorImages { get; set; } = new List<TblAuthorImage>(); // ICollection<T> interface-i ona verilən tipdə olan objectlərdən ibarət kolleksiya saxlayır. =-dən sonrakı hissə null xətası gəlməsin deyə verilən ilkin dəyərdir (boş list). List<T> class-ı ICollection interface-indən miras alır, interface-dən object yaratmaq olmur, ona görə property-nin object-i List<T> class-ında saxlanılır.
 
         // Müəllifə aid kitablar:
         public virtual ICollection<TblBook> Books { get; set; } = new List<TblBook>();

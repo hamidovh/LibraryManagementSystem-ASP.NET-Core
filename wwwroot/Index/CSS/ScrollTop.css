@@ -3,15 +3,15 @@
 
 /* SCROLL-TOP START */
 .scroll-top {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
     background-color: var(--primaryclr);
     color: var(--txtclr);
     display: flex;
     justify-content: center;
     align-items: center;
     border: 1px solid var(--borderhoverclr);
-    border-radius: 5px;
+    border-radius: 50%;
     font-size: 16px;
     position: fixed;
     right: 20px;

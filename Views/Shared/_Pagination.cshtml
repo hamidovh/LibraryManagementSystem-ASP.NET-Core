@@ -1,14 +1,20 @@
 ﻿@* ~/Views/Shared/_Pagination.cshtml: *@
 
+@* _Pagination.cshtml Partial View-dur. Partial View fərqli səhifələrdə təkrar istifadə olunur. Hər səhifədə eyni kodu yazmaq əvəzinə bir dəfə burada yazılıb, lazımi səhifədə
+    <partial name="_Pagination" model="@(new PaginationVM { CurrentPage = currentPage, TotalPages = totalPages, PageUrl = p => Url.Action("Action", "Controller", new { page = p, categoryId = selectedCategoryId, authorId = selectedAuthorId, search = (string?)ViewBag.Search })! })"
+ilə çağırılır. *@
+
+@* Bu Partial View PaginationVM tipində model qəbul edir: *@
 @model LibraryManagementSystem.Models.ViewModels.PaginationVM
 
-@if (Model.TotalPages > 1)
+@if (Model.TotalPages > 1) // Ümumi səhifə sayı 1-dən çoxdursa
 {
-    int start = Math.Max(1, Model.CurrentPage - 2);
-    int end = Math.Min(Model.TotalPages, Model.CurrentPage + 2);
+    @* Bütün səhifə nömrələrini göstərmək əvəzinə yalnız cari səhifədən əvvəlki və sonrakı 2 səhifə nömrəsi göstərilir (maksimum 5 səhifə nömrəsi göstərilir): *@
+    int start = Math.Max(1, Model.CurrentPage - 2); // Başlanğıc səhifə nömrəsinin 1-dən kiçik olmasının qarşısını alır.
+    int end = Math.Min(Model.TotalPages, Model.CurrentPage + 2); // Son səhifə nömrəsinin ümumi səhifə sayından böyük olmasının qarşısını alır.
 
     <div class="pagination-container">
-        @* Əvvəlki səhifə buttonu: *@
+        @* Əvvəlki səhifə buttonu (cari səhifə 1-ci səhifə olmayanda görünən və cari səhifədən bir öncəki səhifəyə aparan ox): *@
         @if (Model.CurrentPage > 1)
         {
             <a class="pagination-btn" href="@Model.PageUrl(Model.CurrentPage - 1)" title="Əvvəlki səhifə">
@@ -16,23 +22,25 @@
             </a>
         }
 
+        @* Birinci səhifə buttonu (nömrə aralığı 1-dən başlamayanda istifadəçinin birbaşa ilk səhifəyə qayıda bilməsi üçün ilk səhifənin nömrəsi ayrıca düymə kimi göstərilir): *@
         @if (start > 1)
         {
             <a class="pagination-btn" href="@Model.PageUrl(1)">1</a>
         }
 
-        @* Səhifə nömrələri *@
+        @* Səhifə nömrələri (start-dan end-ə qədər hər nömrə üçün link yaradılır, cari səhifəyə active class-ı verilir): *@
         @for (int i = start; i <= end; i++)
         {
             <a class="pagination-btn @(i == Model.CurrentPage ? "active" : "")" href="@Model.PageUrl(i)">@i</a>
         }
 
+        @* Son səhifə buttonu (nömrə aralığının sonu ümumi səhifə sayına çatmayanda istifadəçinin birbaşa son səhifəyə gedə bilməsi üçün son səhifənin nömrəsi ayrıca düymə kimi göstərilir): *@
         @if (end < Model.TotalPages)
         {
             <a class="pagination-btn" href="@Model.PageUrl(Model.TotalPages)">@Model.TotalPages</a>
         }
 
-        @* Növbəti səhifə buttonu: *@
+        @* Növbəti səhifə buttonu (cari səhifə ən son səhifə olmayanda görünən və cari səhifədən bir sonrakı səhifəyə aparan ox): *@
         @if (Model.CurrentPage < Model.TotalPages)
         {
             <a class="pagination-btn" href="@Model.PageUrl(Model.CurrentPage + 1)" title="Növbəti səhifə">

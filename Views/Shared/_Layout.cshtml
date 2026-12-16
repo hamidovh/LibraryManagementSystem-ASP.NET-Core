@@ -39,7 +39,7 @@
             </form>
 
             <a asp-controller="Login" asp-action="@(isLoggedIn ? "Account" : "LoginIndex")" class="login-link">
-                <span>@(isLoggedIn ? User.Identity!.Name : "Hesab")</span> @* Yuxarıdakı <a> tag-ının asp-action atributunda isLoggedIn true-dursa Login/Account, false-dursa Login/LoginIndex səhifəsi açılsın yazılıb. <span>-da isə giriş edibsə istifadəçi adı (login zamanı ClaimTypes.Name claim-inə yazılmış UserUsername) göstərilir, etməyibsə "Hesab" yazılır. ! işarəsi compilerə isLoggedIn true olduqda Identity-nin null olmayacağını bildirir. *@
+                <span>@(isLoggedIn ? User.Identity!.Name : "Hesab")</span> @* Yuxarıdakı <a> tag-ının asp-action atributunda "isLoggedIn true-dursa Login/Account, false-dursa Login/LoginIndex səhifəsi açılsın" yazılıb. <span>-da isə giriş edibsə istifadəçi adı (login zamanı ClaimTypes.Name claim-inə yazılmış UserUsername) göstərilir, etməyibsə "Hesab" yazılır. ! işarəsi compilerə isLoggedIn true olduqda Identity-nin null olmayacağını bildirir. *@
                 <img src="~/Index/img/person-circle-icon.webp" alt="Person Circle Icon" />
             </a>
         </section>

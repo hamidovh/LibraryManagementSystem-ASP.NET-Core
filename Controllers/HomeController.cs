@@ -1,8 +1,6 @@
 ﻿/* ~/Controllers/HomeController.cs: */
 
 using LibraryManagementSystem.Data;
-using LibraryManagementSystem.Data.Entities;
-using LibraryManagementSystem.Models;
 using LibraryManagementSystem.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,18 +9,20 @@ namespace LibraryManagementSystem.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly LMSdbContext _context;
+        private readonly LMSdbContext _context; // LMSdbContext Package Manager Console-da aparılmış Scaffolding nəticəsində yaranmış və EF Core ilə DB arasında əlaqəni təmin edən class-dır, içində DB-dəki cədvəlləri təmsil edən DbSet-lər var. _context LMSdbContext-ə aid field-dır (field class daxilində, metodlardan kənarda birbaşa elan olunan və class-ın bütün metodlarında əlçatan olan variable-dır, onu var ilə elan etmək olmaz; local variable bir metod daxilində elan olunan və yalnız orada əlçatan olan variable-dır, onu var ilə elan etmək olar; parameter metod/konstruktor mötərizəsində elan olunan və yalnız orada əlçatan olan variable-dır, onu var ilə elan etmək olmaz); readonly bu field-ə yalnız elan olunduğu yerdə və ya konstruktor daxilində dəyər verməyə icazə verir, başqa yerdə dəyər verilməsinə imkan vermir; private bu field-in bu class-dan başqa hardasa əlçatan olmasının qarşısını alır.
 
-        public HomeController(LMSdbContext context)
+        public HomeController(LMSdbContext context) // Hər HTTP sorğusu gələndə ASP.NET Core HomeController konstruktorunun LMSdbContext object-i istədiyini görür. Program.cs-dəki Dependency Injection sətri konstruktorun bu tələbi üçün bir LMSdbContext object-i yaradıb konstruktora ötürür (LMSdbContext object-i hər sorğu üçün bir dəfə yaradılır (scoped)). context parametri ancaq konstruktorun içində yaşayır, onu action-larda istifadə edə bilmək üçün o class səviyyəsində olan bir field-də saxlanılır, yəni _context-ə bərabər edilir.
         {
             _context = context;
         }
 
+        [HttpGet]
         public async Task<IActionResult> HomeIndex(int? categoryId, int? authorId, int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum kitab sayı:
             int pageSize = 21;
 
+            // Səhifə nömrəsinin 1-dən kiçik olmasının və Skip()-ə mənfi dəyər düşməsinin qarşısı alınır:
             if (page < 1)
             {
                 page = 1;
@@ -34,6 +34,10 @@ namespace LibraryManagementSystem.Controllers
                 CategoryId = c.CategoryId,
                 CategoryName = c.CategoryName
             }).ToListAsync();
+            // ViewBag Controller base class-ının property-sidir və ViewData[""] ilə TempData[""] kimi o da Controller-lərlə View-lar arasında məlumat ötürmək üçün istifadə olunur. Bu sətirdə Sidebar üçün kateqoriyalar DB-dən gətirilir və ViewBag-ə yazılır.
+            // EF Core default olaraq DB-dən gətirdiyi hər entity-ni izləyir ki, həmin entity dəyişdirildikdə SaveChanges() zamanı nəyin dəyişdiyini bilsin. Bu izləmə əlavə yaddaş və CPU istifadə edir. AsNoTracking() EF Core-a "bu məlumatlar yalnız oxunacaq, ona görə də, onları izləmə" deyir, nəticədə entity izlənmir, sorğu daha sürətli olur və yaddaşa daha az yük düşür.
+            // Select() hər elementi başqa formaya çevirən LINQ metodudur və onun sayəsində EF Core yalnız lazım olan dataları DB-dən (TblCategory entity-sindən) gətirir və müvafiq CategoryVM property-lərinə verir. Bu kod sətirində View-ya entity yox, ViewModel getdiyi üçün DB-in strukturu birbaşa View-ya sızmır.
+            // ToListAsync() SQL sorğusunu DB-ə göndərir, DB-in verdiyi cavabın (yəni göndərilmiş sorğunun nəticəsinin) bütün sətirlərini oxuyur və onları List<T>-yə yığıb qaytarır, yəni sorğunu icra edir. Async olması o deməkdir ki, DB göndərilmiş sorğuya cavab verənə qədər digər sorğular bloklanmır, serverin başqa sorğulara xidmət göstərməsinə imkan verilir.
 
             // Sidebara gələcək müəlliflər:
             ViewBag.Authors = await _context.TblAuthors.AsNoTracking().OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorSurname).Select(a => new AuthorVM
@@ -45,7 +49,7 @@ namespace LibraryManagementSystem.Controllers
 
             var books = _context.TblBooks.AsNoTracking();
 
-            search = search?.Trim();
+            search = search?.Trim(); // Trim() mətnin əvvəlindəki və sonundakı boşluqları silir, ortadakılara toxunmur. search? null gələrsə Trim() çağırılmır və nəticə null qalır.
             if (!string.IsNullOrWhiteSpace(search))
             {
                 books = books.Where(b => b.BookName.Contains(search) || b.BookIsbn.Contains(search));
@@ -55,7 +59,7 @@ namespace LibraryManagementSystem.Controllers
             if (categoryId.HasValue)
             {
                 books = books.Where(b => b.Categories.Any(c => c.CategoryId == categoryId.Value));
-            }
+            } // Any() siyahıda şərti ödəyən elementin olub-olmadığını yoxlayan LINQ metodudur.
 
             // Bir müəllif seçilibsə yalnız həmin müəllifə aid kitablar qalır:
             if (authorId.HasValue)
@@ -65,9 +69,9 @@ namespace LibraryManagementSystem.Controllers
 
             // Kitabların ümumi sayı və ümumi səhifə sayı:
             int totalBooks = await books.CountAsync();
-            int totalPages = (int)Math.Ceiling(totalBooks / (double)pageSize);
+            int totalPages = (int)Math.Ceiling(totalBooks / (double)pageSize); // Bu sətirdə kitabların ümumi sayına və bir səhifədə göstəriləcək maksimum kitab sayına əsasən ümumilikdə neçə səhifənin lazım olduğu tapılır. Math.Ceiling() ədədi yuxarı tam ədədə yuvarlaqlaşdırır və ona verilən tipə əsasən double və ya decimal qaytarır (burada double qaytarır). Bu sətirdə Math.Ceiling()-in qarşısında yazılan (int) explicit casting əməliyyatıdır və Math.Ceiling()-in qaytardığı double tipində olan ədədi int tipinə çevirir. pageSize-ın qabağında (double) yazılıb ki bölmənin nəticəsi də double olsun (çünki int / int bölməsində kəsr hissə atılır) və Math.Ceiling() onu yuxarı tam ədədə yuvarlaqlaşdıraraq qaytarsın, nəticədə bütün kitabların yerləşəcəyi qədər səhifə yaransın, heç bir kitab itməsin.
 
-            // Mövcud olmayan sonrakı səhifəyə keçidin qarşısı alınır:
+            // Mövcud olmayan sonrakı səhifəyə keçidin və Skip()-ə həddindən böyük dəyər düşməsinin qarşısı alınır:
             if (totalPages > 0 && page > totalPages)
             {
                 page = totalPages;
@@ -83,6 +87,7 @@ namespace LibraryManagementSystem.Controllers
                 Authors = b.Authors.ToList(),
                 CurrentImagePath = b.TblBookImages.OrderBy(i => i.ImageSortOrder).Select(i => i.ImagePath).FirstOrDefault()
             }).ToListAsync();
+            // Skip() siyahının əvvəlindən başlayaraq ona verilən sayda elementi yox sayan, qalanını qaytaran LINQ metodudur, onun düzgün işləməsi üçün əvvəlcə (Skip()-dən əvvəl) sıralama (OrderBy()) olmalıdır. Skip()-in iqnor edəcəyi element sayını müəyyən edən hesablama ((page - 1) * pageSize) cari səhifədə əvvəlki səhifələrdə olan bütün elementləri (kitabları) iqnor edir və qalan elementləri qaytarır. Take() isə ona verilən qiymət qədər element götürür və cari səhifədə göstərir.
 
             ViewBag.SelectedCategoryId = categoryId;
             ViewBag.SelectedAuthorId = authorId;
@@ -97,11 +102,11 @@ namespace LibraryManagementSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> BookDetails(int id)
         {
-            var book = await _context.TblBooks.AsNoTracking().Include(b => b.TblBookImages).Include(b => b.Authors).Include(b => b.Categories).FirstOrDefaultAsync(b => b.BookId == id);
+            var book = await _context.TblBooks.AsNoTracking().Include(b => b.TblBookImages).Include(b => b.Authors).Include(b => b.Categories).FirstOrDefaultAsync(b => b.BookId == id); // FirstOrDefaultAsync() şərtə uyğun ilk elementi qaytarır, şərti ödəyən heç nə tapılmasa data type-ın default dəyərini (burada null, int olsa idi 0) qaytarır.
 
             if (book == null)
             {
-                return NotFound();
+                return NotFound(); // NotFound() Controller base class-ının metodudur və "HTTP 404 (Not Found)" qaytarır.
             }
 
             var model = new BookVM
@@ -116,8 +121,10 @@ namespace LibraryManagementSystem.Controllers
                 Categories = book.Categories.ToList()
             };
 
-            // Stokda kitab var və ümumi stok miqdarı hazırda icarədə olan kitablardən çoxdur:
+            // Hazırda icarədə olan (qaytarılmamış) kitabların sayı:
             int activeBorrows = await _context.TblBorrows.CountAsync(b => b.BookId == id && b.BorrowReturnDate == null);
+
+            // Ümumi kitab sayı icarədəkilərdən çoxdursa kitab stokda var:
             ViewBag.InStock = book.BookStockQuantity > activeBorrows;
 
             return View(model);

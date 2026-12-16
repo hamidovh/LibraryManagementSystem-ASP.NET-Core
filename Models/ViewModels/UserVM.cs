@@ -76,7 +76,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Display(Name = "İstifadəçinin Yenilənmə Tarixi")]
         public DateTime? UserUpdatedDate { get; set; }
 
-        // Rol (FK) - Dropdown üçün rolların siyahısı  View-lara Controller-dən ViewBag.Roles ilə ötürülür:
+        // Rol (FK) - Dropdown üçün rolların siyahısı View-lara Controller-dən ViewBag.Roles ilə ötürülür:
         [Display(Name = "Rol")]
         [Range(1, int.MaxValue, ErrorMessage = "Rol seçilməlidir!")]
         public int RoleId { get; set; }

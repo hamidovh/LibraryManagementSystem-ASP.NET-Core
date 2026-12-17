@@ -14,6 +14,7 @@
     var selectedAuthor = authors.FirstOrDefault(a => a.AuthorId == selectedAuthorId);
     int currentPage = ViewBag.CurrentPage;
     int totalPages = ViewBag.TotalPages;
+    string? search = ViewBag.Search;
 }
 
 @section Styles {
@@ -42,7 +43,7 @@
                     foreach (var category in categories)
                     {
                         <li class="sidebar-list-item">
-                            <a asp-controller="Home" asp-action="HomeIndex" asp-route-categoryId="@category.CategoryId" class="sidebar-list-item-link @(category.CategoryId == selectedCategoryId ? "active" : "")">
+                            <a asp-controller="Home" asp-action="HomeIndex" asp-route-categoryId="@category.CategoryId" asp-route-authorId="@selectedAuthorId" asp-route-search="@search" class="sidebar-list-item-link @(category.CategoryId == selectedCategoryId ? "active" : "")">
                                 @category.CategoryName
                                 <i class="fa-solid fa-chevron-right"></i>
                             </a>
@@ -75,7 +76,7 @@
                     foreach (var author in authors)
                     {
                         <li class="sidebar-list-item">
-                            <a asp-controller="Home" asp-action="HomeIndex" asp-route-authorId="@author.AuthorId" class="sidebar-list-item-link @(author.AuthorId == selectedAuthorId ? "active" : "")">
+                            <a asp-controller="Home" asp-action="HomeIndex" asp-route-authorId="@author.AuthorId" asp-route-categoryId="@selectedCategoryId" asp-route-search="@search" class="sidebar-list-item-link @(author.AuthorId == selectedAuthorId ? "active" : "")">
                                 @author.AuthorFullName
                                 <i class="fa-solid fa-chevron-right"></i>
                             </a>

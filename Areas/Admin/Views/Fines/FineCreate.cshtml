@@ -56,7 +56,7 @@
                 <select asp-for="BorrowId" asp-items="borrows" class="form-select multiselect" data-placeholder="İcarə seçin...">
                     <option value="0">İcarə seçin...</option>
                 </select>
-                <span class="input-info">Yalnız cəriməsi olmayan icarələr göstərilir (hər icarəyə maksimum 1 cərimə).</span>
+                <span class="input-info">Cəriməsi olmayan icarələr, həmçinin qaytarılmamış icarənin gecikmə cəriməsi olanlar göstərilir (hər icarəyə maksimum 1 cərimə).</span>
                 <span asp-validation-for="BorrowId" class="validation-message"></span>
             </div>
 

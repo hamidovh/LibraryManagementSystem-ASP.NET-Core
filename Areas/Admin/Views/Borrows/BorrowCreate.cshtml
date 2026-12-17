@@ -57,7 +57,7 @@
                 <select asp-for="UserId" asp-items="users" class="form-select multiselect" data-placeholder="İstifadəçi seçin...">
                     <option value="0">İstifadəçi seçin...</option>
                 </select>
-                <span class="input-info">Yalnız aktiv istifadəçilər göstərilir.</span>
+                <span class="input-info">Bütün istifadəçilər göstərilir.</span>
                 <span asp-validation-for="UserId" class="validation-message"></span>
             </div>
 
@@ -66,7 +66,7 @@
                 <select asp-for="BookId" asp-items="books" class="form-select multiselect" data-placeholder="Kitab seçin...">
                     <option value="0">Kitab seçin...</option>
                 </select>
-                <span class="input-info">Yalnız aktiv və boş nüsxəsi olan kitablar göstərilir.</span>
+                <span class="input-info">Yalnız boş nüsxəsi olan kitablar göstərilir.</span>
                 <span asp-validation-for="BookId" class="validation-message"></span>
             </div>
 

@@ -1,0 +1,153 @@
+﻿@* ~/Views/Login/AccountEdit.cshtml: *@
+
+@model LibraryManagementSystem.Models.ViewModels.AccountEditVM
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Məlumatlarımı Redaktə Et";
+    string today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Index/CSS/Details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Index/CSS/AccountEdit.css" asp-append-version="true" />
+}
+
+<section class="details-container">
+    <h2 class="details-header breadcrumb">
+        <a asp-controller="Home" asp-action="HomeIndex" class="breadcrumb-item">KİTABLAR</a>
+        <a asp-controller="Login" asp-action="Account" class="breadcrumb-item">Hesabım</a>
+        <span class="breadcrumb-item">Məlumatlarımı redaktə et</span>
+    </h2>
+
+    <form asp-action="AccountEdit" method="post" class="edit-form">
+        @* Controller-dən gələn ümumi xəta mesajı: *@
+        <div asp-validation-summary="ModelOnly" class="edit-error"></div>
+
+        <div class="edit-section">
+            <h3 class="edit-title">Şəxsi məlumatlar</h3>
+
+            <div class="edit-row">
+                <div class="edit-group">
+                    <label asp-for="UserName">Ad:</label>
+                    <input asp-for="UserName" />
+                    <span asp-validation-for="UserName" class="edit-error"></span>
+                </div>
+
+                <div class="edit-group">
+                    <label asp-for="UserSurname">Soyad:</label>
+                    <input asp-for="UserSurname" />
+                    <span asp-validation-for="UserSurname" class="edit-error"></span>
+                </div>
+            </div>
+
+            <div class="edit-row">
+                <div class="edit-group">
+                    <label asp-for="UserDateOfBirth">Doğum tarixi:</label>
+                    <input asp-for="UserDateOfBirth" type="date" max="@today" value="@(Model.UserDateOfBirth == default ? "" : Model.UserDateOfBirth.ToString("yyyy-MM-dd"))" />
+                    <span asp-validation-for="UserDateOfBirth" class="edit-error"></span>
+                </div>
+
+                <div class="edit-group">
+                    <label asp-for="UserSex">Cins:</label>
+                    <select asp-for="UserSex">
+                        <option value="">Seçilməyib</option>
+                        <option value="Kişi">Kişi</option>
+                        <option value="Qadın">Qadın</option>
+                    </select>
+                    <span asp-validation-for="UserSex" class="edit-error"></span>
+                </div>
+            </div>
+
+            <div class="edit-group">
+                <label asp-for="UserPersonalNo">FİN:</label>
+                <input asp-for="UserPersonalNo" maxlength="7" />
+                <span class="edit-info">7 simvol (latın hərfləri və rəqəmlər)</span>
+                <span asp-validation-for="UserPersonalNo" class="edit-error"></span>
+            </div>
+
+            <div class="edit-row">
+                <div class="edit-group">
+                    <label asp-for="UserEmail">E-poçt:</label>
+                    <input asp-for="UserEmail" type="email" />
+                    <span asp-validation-for="UserEmail" class="edit-error"></span>
+                </div>
+
+                <div class="edit-group">
+                    <label asp-for="UserPhoneNo">Telefon nömrəsi:</label>
+                    <input asp-for="UserPhoneNo" type="tel" placeholder="+994501234567" />
+                    <span asp-validation-for="UserPhoneNo" class="edit-error"></span>
+                </div>
+            </div>
+
+            <div class="edit-group">
+                <label asp-for="UserAddress">Ünvan:</label>
+                <input asp-for="UserAddress" />
+                <span asp-validation-for="UserAddress" class="edit-error"></span>
+            </div>
+        </div>
+
+        <div class="edit-section">
+            <h3 class="edit-title">Hesab məlumatları</h3>
+
+            <div class="edit-group">
+                <label asp-for="UserUsername">İstifadəçi adı:</label>
+                <input asp-for="UserUsername" autocomplete="off" />
+                <span asp-validation-for="UserUsername" class="edit-error"></span>
+            </div>
+
+            <div class="edit-group">
+                <label asp-for="CurrentPassword">Cari şifrə:</label>
+                <div class="password-field">
+                    <input asp-for="CurrentPassword" type="password" autocomplete="current-password" />
+                    <button type="button" class="password-toggle" title="Göstər">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <span class="edit-info">Şifrəni dəyişmək istəmirsinizsə cari və yeni şifrə sahələrini boş buraxın.</span>
+                <span asp-validation-for="CurrentPassword" class="edit-error"></span>
+            </div>
+
+            <div class="edit-row">
+                <div class="edit-group">
+                    <label asp-for="NewPassword">Yeni şifrə:</label>
+                    <div class="password-field">
+                        <input asp-for="NewPassword" type="password" autocomplete="new-password" />
+                        <button type="button" class="password-toggle" title="Göstər">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="edit-info">Minimum 8 simvol</span>
+                    <span asp-validation-for="NewPassword" class="edit-error"></span>
+                </div>
+
+                <div class="edit-group">
+                    <label asp-for="ConfirmPassword">Yeni şifrənin təkrarı:</label>
+                    <div class="password-field">
+                        <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
+                        <button type="button" class="password-toggle" title="Göstər">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="edit-error"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-actions">
+            <a asp-action="Account" class="details-back">
+                <i class="fa-solid fa-xmark"></i>
+                <span>Ləğv et</span>
+            </a>
+
+            <button type="submit" class="details-back">
+                <i class="fa-solid fa-check"></i>
+                <span>Yadda saxla</span>
+            </button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <script src="~/Index/JS/Eye.js" asp-append-version="true"></script>
+}

@@ -4,6 +4,7 @@ using LibraryManagementSystem.Data;
 using LibraryManagementSystem.Data.Entities;
 using LibraryManagementSystem.Models.ViewModels;
 using LibraryManagementSystem.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
@@ -11,7 +12,7 @@ using System.Data;
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     public class BooksController : Controller
     {
         private readonly LMSdbContext _context;

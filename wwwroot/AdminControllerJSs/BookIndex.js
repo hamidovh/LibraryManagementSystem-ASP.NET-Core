@@ -27,7 +27,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
     // DETAILSBUTTON START
     const detailsButton = document.querySelectorAll(`.btn-details`);
 
-    detailsButton.forEach(button => {
+    detailsButton.forEach((button) => {
         button.addEventListener(`click`, () => {
             // BUTTON DATA START
             const bookId = button.dataset.bookId;
@@ -66,12 +66,10 @@ document.addEventListener(`DOMContentLoaded`, () => {
             popupBookIsActive.classList.remove(`active`, `deactive`);
             if (bookIsActive === `True` || bookIsActive === `true`) {
                 popupBookIsActive.textContent = `Aktiv`;
-                popupBookIsActive.classList.remove(`deactive`);
                 popupBookIsActive.classList.add(`active`);
             }
             else {
                 popupBookIsActive.textContent = `Deaktiv`;
-                popupBookIsActive.classList.remove(`active`);
                 popupBookIsActive.classList.add(`deactive`);
             }
             // BookCreatedDate:
@@ -91,7 +89,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
             }
             // POPUP TEXT DATA END
 
-            // Popupı açılır:
+            // Popup açılır:
             bookModal.classList.add(`active`);
 
             // Popup açıq olduqda bodynin scroll edilə bilinməsi bağlanır:
@@ -112,7 +110,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
     modalContainer.addEventListener(`click`, closeModal);
 
     // Esc düyməsi ilə popup bağlanır:
-    document.addEventListener(`keydown`, event => {
+    document.addEventListener(`keydown`, (event) => {
         if (event.key === `Escape` && bookModal.classList.contains(`active`)) {
             closeModal();
         }

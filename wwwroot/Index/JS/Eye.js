@@ -1,5 +1,5 @@
 ﻿/* ~/wwwroot/Index/JS/Eye.js: */
-/* Bu Eye.js faylının istifadə olunduğu səhifələr: UserCreate.cshtml, UserEdit.cshtml, SignIn.cshtml, SignUp.cshtml. */
+/* Bu Eye.js faylının istifadə olunduğu səhifələr: UserCreate.cshtml, UserEdit.cshtml, SignIn.cshtml, SignUp.cshtml, AccountEdit.cshtml. */
 
 document.addEventListener(`DOMContentLoaded`, () => {
     document.querySelectorAll(`.password-toggle`).forEach((button) => {

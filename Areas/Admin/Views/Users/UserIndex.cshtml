@@ -40,7 +40,7 @@
                     <option value="name_desc" selected="@(sortOrder == "name_desc")">Z-dən A-ya</option>
                 </select>
 
-                <select name="roleIds" class="multiselect" multiple data-autosubmit data-searchable data-placeholder="Rol seçin...">
+                <select name="roleIds" class="multiselect" multiple data-autosubmit data-placeholder="Rol seçin...">
                     @if (filterRoles != null)
                     {
                         foreach (var role in filterRoles)
@@ -350,6 +350,6 @@
 
 @section Scripts
 {
-    <script src="~/AdminControllerJSs/UserIndex.js"></script>
-    <script src="~/AdminControllerJSs/MultiSelect.js"></script>
+    <script src="~/AdminControllerJSs/UserIndex.js" asp-append-version="true"></script>
+    <script src="~/AdminControllerJSs/MultiSelect.js" asp-append-version="true"></script>
 }

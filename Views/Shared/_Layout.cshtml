@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     @await RenderSectionAsync("Styles", required: false) @* Bu kod sətiri bu Layout-dan istifadə edən View-larda yazılmış @section Styles { } daxilindəki CSS kodlarını burada render edir. Burada required: false View-da @section Styles { } sahəsinin olmasının məcburi olmadığını bildirir. *@
 
-    <title>@ViewData["Title"] - Kitabxana İdarəetmə Sistemi | Həmidov Həmid</title> @* ViewData Controller-dən View-ya və View-dan View-ya məlumat ötürən key-value vasitəsidir. Buradakı @ViewData["Title"]-ın yerində bu Layout-dan istifadə edən View-lardakı ViewData["Title"]-ın dəyəri görünəcək. *@
+    <title>@ViewData["Title"] - Kitabxana İdarəetmə Sistemi | Həmidov Həmid</title> @* ViewData Controller-dən View-ya və View-dan Layout-a məlumat ötürən key-value vasitəsidir. Buradakı @ViewData["Title"]-ın yerində bu Layout-dan istifadə edən View-lardakı ViewData["Title"]-ın dəyəri görünəcək. *@
 </head>
 <body>
     <header class="header">

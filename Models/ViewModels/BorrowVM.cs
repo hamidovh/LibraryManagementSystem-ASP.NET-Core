@@ -16,19 +16,21 @@ namespace LibraryManagementSystem.Models.ViewModels
         [Range(1, int.MaxValue, ErrorMessage = "Kitab seçilməlidir!")]
         public int BookId { get; set; }
 
+        // İcarə tarixi formdan gəlmir, DB-də default dəyərlə (SYSDATETIME()) yaranır və yalnız göstərmək üçündür:
         [Display(Name = "İcarə Tarixi")]
         public DateTime BorrowDate { get; set; }
 
-        // <input type="date"> tarixi göndərir, Controller bunu həmin günün sonuna (23:59:59) çevirir:
+        // <input type="date"> yalnız tarix göndərir, Controller bunu həmin günün sonuna (23:59:59) çevirir:
         [Display(Name = "Son Tarix")]
         [Required(ErrorMessage = "Son tarix daxil edilməlidir!")]
         [DataType(DataType.Date)]
         public DateTime BorrowDueDate { get; set; }
 
+        // Kitabın faktiki qaytarıldığı tarix (null olarsa kitab hələ qaytarılmayıb):
         [Display(Name = "Qaytarılma Tarixi")]
         public DateTime? BorrowReturnDate { get; set; }
 
-        // Index/Edit/Delete/Return səhifələrində göstərmək üçün (DB-ə yazılmır, formdan gəlmir):
+        // Aşağıdakı property-lər yalnız Index/Edit/Delete/Return səhifələrində göstərmək üçündür (DB-yə yazılmır, formdan gəlmir):
         public string? UserFullName { get; set; }
 
         public string? UserUsername { get; set; }
@@ -37,17 +39,19 @@ namespace LibraryManagementSystem.Models.ViewModels
 
         public string? BookIsbn { get; set; }
 
-        // Borrow-a bağlı cərimə (varsa):
-        public bool HasFine { get; set; } // Cərimə varsa true, yoxsa false
+        // İcarəyə bağlı cərimə varsa true, yoxdursa false:
+        public bool HasFine { get; set; }
 
-        public decimal? FineAmount { get; set; } // Gündəlik cərimə məbləği
+        // İcarəyə bağlı cərimənin məbləği (cərimə yoxdursa null):
+        public decimal? FineAmount { get; set; }
 
-        // Return səhifəsində göstərmək üçün - gecikmə günü və hesablanmış cərimə:
-        public int LateDays { get; set; } // Gecikən günlərin sayı
+        // Return səhifəsində göstərilir: gecikən günlərin sayı:
+        public int LateDays { get; set; }
 
-        public decimal FinePreview { get; set; } // Hesablanmış ümumi cərimə məbləği
+        // Return səhifəsində göstərilir: gecikmə günlərinə görə hesablanmış cərimə məbləği (LateDays * kitabın günlük cəriməsi):
+        public decimal FinePreview { get; set; }
 
-        // BorrowReturnDate IS NOT NULL = Qaytarılıb | IS NULL və vaxt keçməyibsə - Aktiv | IS NULL və vaxt keçibsə = Gecikir:
+        // Status: qaytarılma tarixi doludursa - Qaytarılıb; boşdursa və son tarix keçməyibsə - Aktiv; boşdursa və son tarix keçibsə - Gecikir:
         public string BorrowStatus
         {
             get

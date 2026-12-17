@@ -1,0 +1,20 @@
+﻿@* ~/Views/Home/Error.cshtml: *@
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Xəta";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Index/CSS/Details.css" asp-append-version="true" />
+}
+
+<section class="details-container">
+    <h2 class="details-header">Xəta baş verdi</h2>
+    <p class="account-empty">Gözlənilməz xəta baş verdi. Zəhmət olmasa bir az sonra yenidən cəhd edin.</p>
+
+    <a asp-controller="Home" asp-action="HomeIndex" class="details-back">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Əsas səhifə</span>
+    </a>
+</section>

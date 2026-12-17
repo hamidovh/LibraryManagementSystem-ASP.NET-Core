@@ -9,14 +9,15 @@ namespace LibraryManagementSystem.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly LMSdbContext _context; // LMSdbContext Package Manager Console-da aparılmış Scaffolding nəticəsində yaranmış və EF Core ilə DB arasında əlaqəni təmin edən class-dır, içində DB-dəki cədvəlləri təmsil edən DbSet-lər var. _context LMSdbContext-ə aid field-dır (field class daxilində, metodlardan kənarda birbaşa elan olunan və class-ın bütün metodlarında əlçatan olan variable-dır, onu var ilə elan etmək olmaz; local variable bir metod daxilində elan olunan və yalnız orada əlçatan olan variable-dır, onu var ilə elan etmək olar; parameter metod/konstruktor mötərizəsində elan olunan və yalnız orada əlçatan olan variable-dır, onu var ilə elan etmək olmaz); readonly bu field-ə yalnız elan olunduğu yerdə və ya konstruktor daxilində dəyər verməyə icazə verir, başqa yerdə dəyər verilməsinə imkan vermir; private bu field-in bu class-dan başqa hardasa əlçatan olmasının qarşısını alır.
+        private readonly LMSdbContext _context; // LMSdbContext Package Manager Console-da aparılmış Scaffolding nəticəsində yaranmış və EF Core ilə DB arasında əlaqəni təmin edən class-dır, içində DB-dəki cədvəlləri təmsil edən DbSet-lər var. _context LMSdbContext-ə aid field-dir (field class daxilində, metodlardan kənarda birbaşa elan olunan və class-ın bütün metodlarında əlçatan olan variable-dır, onu var ilə elan etmək olmaz; local variable bir metod daxilində elan olunan və yalnız orada əlçatan olan variable-dır, onu var ilə elan etmək olar; parameter metod/konstruktor mötərizəsində elan olunan və yalnız orada əlçatan olan variable-dır, onu var ilə elan etmək olmaz); readonly bu field-ə yalnız elan olunduğu yerdə və ya konstruktor daxilində dəyər verməyə icazə verir, başqa yerdə dəyər verilməsinə imkan vermir; private bu field-in bu class-dan başqa hardasa əlçatan olmasının qarşısını alır.
 
-        public HomeController(LMSdbContext context) // Hər HTTP sorğusu gələndə ASP.NET Core HomeController konstruktorunun LMSdbContext object-i istədiyini görür. Program.cs-dəki Dependency Injection sətri konstruktorun bu tələbi üçün bir LMSdbContext object-i yaradıb konstruktora ötürür (LMSdbContext object-i hər sorğu üçün bir dəfə yaradılır (scoped)). context parametri ancaq konstruktorun içində yaşayır, onu action-larda istifadə edə bilmək üçün o class səviyyəsində olan bir field-də saxlanılır, yəni _context-ə bərabər edilir.
+        public HomeController(LMSdbContext context) // Hər HTTP sorğusu gələndə ASP.NET Core HomeController konstruktorunun LMSdbContext object-i istədiyini görür. Program.cs-dəki Dependency Injection sətri konstruktorun bu tələbi üçün bir LMSdbContext object-i yaradıb konstruktora ötürür, nəticədə LMSdbContext object-ini new ilə yaratmağa ehtiyac qalmır (LMSdbContext object-i hər sorğu üçün bir dəfə yaradılır (scoped)). context parametri ancaq konstruktorun içində yaşayır, onu action-larda istifadə edə bilmək üçün o class səviyyəsində olan bir field-də saxlanılır, yəni _context-ə bərabər edilir.
         {
             _context = context;
         }
 
-        [HttpGet]
+        [HttpGet] // [HttpGet] bu action-ın yalnız HTTP GET sorğularına cavab verdiyini bildirir. GET sorğusu məlumatı oxumaq/göstərmək üçündür (DB-də dəyişiklik etmir), POST isə form-dan gələn məlumatları serverə göndərib DB-də dəyişiklik etmək üçündür (POST form məlumatlarını web tətbiqinə göndərir, DB-də dəyişikliyi isə controller edir).
+        // async sözü metod daxilində await istifadə etməyə imkan verir, await DB-ə göndərilən sorğuların cavabını gözləyərkən tətbiqin başqa sorğulara da xidmət göstərə bilməsinə imkan verir. Task sözü action-ın ən sonda bir nəticə qaytaracağını, IActionResult sözü bu actionın fərqli tiplərdə nəticələr (View, NotFound və s.) qaytara biləcəyini bildirir.
         public async Task<IActionResult> HomeIndex(int? categoryId, int? authorId, int page = 1, string? search = null)
         {
             // Bir səhifədə göstəriləcək maksimum kitab sayı:
@@ -38,6 +39,7 @@ namespace LibraryManagementSystem.Controllers
             // EF Core default olaraq DB-dən gətirdiyi hər entity-ni izləyir ki, həmin entity dəyişdirildikdə SaveChanges() zamanı nəyin dəyişdiyini bilsin. Bu izləmə əlavə yaddaş və CPU istifadə edir. AsNoTracking() EF Core-a "bu məlumatlar yalnız oxunacaq, ona görə də, onları izləmə" deyir, nəticədə entity izlənmir, sorğu daha sürətli olur və yaddaşa daha az yük düşür.
             // Select() hər elementi başqa formaya çevirən LINQ metodudur və onun sayəsində EF Core yalnız lazım olan dataları DB-dən (TblCategory entity-sindən) gətirir və müvafiq CategoryVM property-lərinə verir. Bu kod sətirində View-ya entity yox, ViewModel getdiyi üçün DB-in strukturu birbaşa View-ya sızmır.
             // ToListAsync() SQL sorğusunu DB-ə göndərir, DB-in verdiyi cavabın (yəni göndərilmiş sorğunun nəticəsinin) bütün sətirlərini oxuyur və onları List<T>-yə yığıb qaytarır, yəni sorğunu icra edir. Async olması o deməkdir ki, DB göndərilmiş sorğuya cavab verənə qədər digər sorğular bloklanmır, serverin başqa sorğulara xidmət göstərməsinə imkan verilir.
+            // async Action-da DB-ə göndərilən hər bir sorğu bir nəticə qaytaracaq olan Task-dır, await bu Task-ın tamamlanmasını gözləyir, eyni zamanda DB-dən cavab gələnədək tətbiqin başqa sorğuları emal etməsinə də imkan verir (çünki cavabın gəlməsi müəyyən müddət tələb edə bilər və bu müddət ərzində tətbiqin bloklanmasına imkan verilmir).
 
             // Sidebara gələcək müəlliflər:
             ViewBag.Authors = await _context.TblAuthors.AsNoTracking().OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorSurname).Select(a => new AuthorVM
@@ -78,7 +80,7 @@ namespace LibraryManagementSystem.Controllers
             }
 
             // Yalnız cari səhifəyə aid kitablar ViewModelə çevrilir:
-            var bookList = await books.OrderByDescending(b => b.BookCreatedDate).ThenBy(b => b.BookId).Skip((page - 1) * pageSize).Take(pageSize).Select(b => new BookVM
+            var bookList = await books.OrderByDescending(b => b.BookCreatedDate).ThenByDescending(b => b.BookId).Skip((page - 1) * pageSize).Take(pageSize).Select(b => new BookVM
             {
                 BookId = b.BookId,
                 BookName = b.BookName,
@@ -87,7 +89,7 @@ namespace LibraryManagementSystem.Controllers
                 Authors = b.Authors.ToList(),
                 CurrentImagePath = b.TblBookImages.OrderBy(i => i.ImageSortOrder).Select(i => i.ImagePath).FirstOrDefault()
             }).ToListAsync();
-            // Skip() siyahının əvvəlindən başlayaraq ona verilən sayda elementi yox sayan, qalanını qaytaran LINQ metodudur, onun düzgün işləməsi üçün əvvəlcə (Skip()-dən əvvəl) sıralama (OrderBy()) olmalıdır. Skip()-in iqnor edəcəyi element sayını müəyyən edən hesablama ((page - 1) * pageSize) cari səhifədə əvvəlki səhifələrdə olan bütün elementləri (kitabları) iqnor edir və qalan elementləri qaytarır. Take() isə ona verilən qiymət qədər element götürür və cari səhifədə göstərir.
+            // Skip() siyahının əvvəlindən başlayaraq ona verilən sayda elementi yox sayan, qalanını qaytaran LINQ metodudur, onun düzgün işləməsi üçün əvvəlcə (Skip()-dən əvvəl) sıralama (OrderBy()) olmalıdır. Skip()-in iqnor edəcəyi element sayını müəyyən edən hesablama ((page - 1) * pageSize) cari səhifədən əvvəlki səhifələrdə olan bütün elementləri (kitabları) iqnor edir və qalan elementləri qaytarır. Take() isə ona verilən qiymət qədər element götürür və cari səhifədə göstərir.
 
             ViewBag.SelectedCategoryId = categoryId;
             ViewBag.SelectedAuthorId = authorId;
@@ -95,7 +97,7 @@ namespace LibraryManagementSystem.Controllers
             ViewBag.TotalPages = totalPages;
             ViewBag.Search = search;
 
-            return View(bookList);
+            return View(bookList); // Action bookList object-ini View-ya göndərir. Bu object View-nun istifadə etdiyi modelə aid object-dir (View-nun @model-i olan List<BookVM> tipindədir).
         }
 
         // GET: Home/BookDetails/5
@@ -128,6 +130,12 @@ namespace LibraryManagementSystem.Controllers
             ViewBag.InStock = book.BookStockQuantity > activeBorrows;
 
             return View(model);
+        }
+
+        // GET: Home/Error (Program.cs-dəki UseExceptionHandler xəta baş verəndə bu səhifəni açır)
+        public IActionResult Error()
+        {
+            return View();
         }
     }
 }

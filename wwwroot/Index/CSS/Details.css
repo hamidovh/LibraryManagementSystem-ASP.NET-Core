@@ -264,3 +264,20 @@ button.details-back {
 .account-books {
     justify-content: flex-start;
 }
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.account-success {
+    background-color: var(--hoverclr);
+    color: var(--popisactive);
+    margin-top: 20px;
+    padding: 10px 15px;
+    border: 1px solid var(--borderclr);
+    border-radius: 5px;
+    font-size: 14px;
+}

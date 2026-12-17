@@ -53,7 +53,7 @@
 
             <div class="form-group">
                 <label asp-for="BorrowId" class="form-label">İcarə:</label>
-                <select asp-for="BorrowId" asp-items="borrows" class="form-select multiselect" data-single data-searchable data-placeholder="İcarə seçin...">
+                <select asp-for="BorrowId" asp-items="borrows" class="form-select multiselect" data-placeholder="İcarə seçin...">
                     <option value="0">İcarə seçin...</option>
                 </select>
                 <span class="input-info">Yalnız cəriməsi olmayan icarələr göstərilir (hər icarəyə maksimum 1 cərimə).</span>
@@ -99,5 +99,5 @@
 @section Scripts
 {
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/AdminControllerJSs/MultiSelect.js"></script>
+    <script src="~/AdminControllerJSs/MultiSelect.js" asp-append-version="true"></script>
 }

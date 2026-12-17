@@ -1,0 +1,106 @@
+﻿/* ~/wwwroot/Index/CSS/AccountEdit.css */
+/* Bu AccountEdit.css faylının istifadə olunduğu səhifə: AccountEdit.cshtml. */
+
+.edit-form {
+    width: 100%;
+    max-width: 760px;
+    background-color: var(--hoverclr);
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid var(--borderclr);
+    border-radius: 8px;
+}
+
+.edit-section + .edit-section {
+    margin-top: 30px;
+}
+
+.edit-title {
+    color: var(--txtclr);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borderclr);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.edit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.edit-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.edit-group label {
+    color: var(--plclr);
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.edit-group input,
+.edit-group select {
+    height: 45px;
+    background-color: var(--bcgclr);
+    color: var(--txtclr);
+    padding: 0 12px;
+    border: 1px solid var(--borderclr);
+    border-radius: 5px;
+    outline: none;
+    color-scheme: dark;
+    font-size: 14px;
+    transition: 500ms all;
+}
+
+.edit-group input:focus,
+.edit-group select:focus {
+    background-color: var(--inputfocusclr);
+    border-color: var(--borderhoverclr);
+}
+
+.edit-group input::placeholder {
+    color: var(--popiconclr);
+}
+
+.edit-info {
+    color: var(--popiconclr);
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.edit-error {
+    color: var(--btndeleteclr);
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.password-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.password-field input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    width: 45px;
+    height: 45px;
+    background-color: transparent;
+    color: var(--popiconclr);
+    border: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--txtclr);
+}

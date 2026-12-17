@@ -22,9 +22,9 @@ document.addEventListener(`DOMContentLoaded`, () => {
     // POPUP ELEMENTS END
 
     // DETAILSBUTTON START
-    const detailsButtons = document.querySelectorAll(`.btn-details`);
+    const detailsButton = document.querySelectorAll(`.btn-details`);
 
-    detailsButtons.forEach((button) => {
+    detailsButton.forEach((button) => {
         button.addEventListener(`click`, () => {
             // BUTTON DATA START
             const borrowId = button.dataset.borrowId;

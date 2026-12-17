@@ -12,14 +12,13 @@ using System.Data;
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize] // [Authorize] attributeunun vəzifəsi yazıldığı Controller və ya Actiona yalnız authenticationdan keçmiş istifadəçilərin daxil ola bilməsinə icazə verməkdir.
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")] // [Authorize] attributeunun vəzifəsi yazıldığı Controller və ya Actiona yalnız authenticationdan keçmiş istifadəçilərin daxil ola bilməsinə icazə verməkdir.
     public class CategoriesController : Controller
     {
-        private readonly LMSdbContext _context; // _context LMSdbContext classına aid objectdir. Yəni EF Core vasitəsilə DBə giriş əldə etdiyimiz əsas object _contextdir.
+        private readonly LMSdbContext _context;
         private readonly IImageStore _images;
 
-        public CategoriesController(LMSdbContext context, IImageStore images) // Constructor metod: ASP.NET Core özü LMSdbContext və IImageStore object-lərini bura ötürür (Dependency Injection), yəni bu object-ləri new ilə yaratmağa ehtiyac yoxdur.
+        public CategoriesController(LMSdbContext context, IImageStore images) // Constructor metod: ASP.NET Core özü LMSdbContext və IImageStore object-lərini bura ötürür (Dependency Injection ilə), yəni bu object-ləri new ilə yaratmağa ehtiyac yoxdur.
         {
             _context = context;
             _images = images;

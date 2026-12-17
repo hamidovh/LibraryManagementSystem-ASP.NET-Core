@@ -15,7 +15,7 @@ namespace LibraryManagementSystem.Models.ViewModels
         // DB-də yalnız "Gecikir" və ya "İtirilib" ola bilər (CK_tblFines_FineReason):
         [Display(Name = "Cərimənin Səbəbi")]
         [Required(ErrorMessage = "Cərimənin səbəbi daxil edilməlidir!")]
-        [RegularExpression("^[Gecikir|İtirilib]$")]
+        [RegularExpression("^(Gecikir|İtirilib)$")]
         public string FineReason { get; set; } = null!;
 
         [Display(Name = "Cərimənin Yaranma Tarixi")]

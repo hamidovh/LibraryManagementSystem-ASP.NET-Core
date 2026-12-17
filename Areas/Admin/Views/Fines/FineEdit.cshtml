@@ -81,7 +81,7 @@
             <div class="form-group">
                 <label asp-for="FineAmount" class="form-label">Cərimə məbləği:</label>
                 <input asp-for="FineAmount" type="number" min="0.01" step="0.01" value="@Model.FineAmount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" class="form-input" placeholder="Cərimə məbləğini daxil edin..." />
-                <span class="input-info">AZN. Yalnız ödənilməmiş cəriminin məbləğini dəyişmək olar.</span>
+                <span class="input-info">AZN. Yalnız ödənilməmiş cərimənin məbləğini dəyişmək olar.</span>
                 <span asp-validation-for="FineAmount" class="validation-message"></span>
             </div>
         </div>

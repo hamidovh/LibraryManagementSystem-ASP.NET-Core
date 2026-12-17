@@ -46,12 +46,10 @@ document.addEventListener(`DOMContentLoaded`, () => {
             popupCategoryIsActive.classList.remove(`active`, `deactive`);
             if (categoryIsActive === `True` || categoryIsActive === `true`) {
                 popupCategoryIsActive.textContent = `Aktiv`;
-                popupCategoryIsActive.classList.remove(`deactive`);
                 popupCategoryIsActive.classList.add(`active`);
             }
             else {
                 popupCategoryIsActive.textContent = `Deaktiv`;
-                popupCategoryIsActive.classList.remove(`active`);
                 popupCategoryIsActive.classList.add(`deactive`);
             }
             // CategoryCreatedDate:
@@ -71,10 +69,10 @@ document.addEventListener(`DOMContentLoaded`, () => {
             }
             // POPUP TEXT DATA END
 
-            // Popupı açır:
+            // Popup açılır:
             categoryModal.classList.add(`active`);
 
-            // Popup açıq olanda bodynin scroll edilə bilinməsini bağlayır:
+            // Popup açıq olduqda bodynin scroll edilə bilinməsi bağlanır:
             document.body.style.overflow = `hidden`;
         });
     });
@@ -83,7 +81,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
     function closeModal() {
         categoryModal.classList.remove(`active`);
 
-        // Popup bağlandıqda bodynin scroll edilə bilinməsini aktivləşdirir:
+        // Popup bağlandıqda bodynin scroll edilə bilinməsi aktivləşir:
         document.body.style.overflow = ``;
     }
 
@@ -91,10 +89,9 @@ document.addEventListener(`DOMContentLoaded`, () => {
 
     modalContainer.addEventListener(`click`, closeModal);
 
-    // Esc düyməsi ilə popupı bağlamaq:
+    // Esc düyməsi ilə popup bağlanır:
     document.addEventListener(`keydown`, (event) => {
-        if (event.key === `Escape` &&
-            categoryModal.classList.contains(`active`)) {
+        if (event.key === `Escape` && categoryModal.classList.contains(`active`)) {
             closeModal();
         }
     });

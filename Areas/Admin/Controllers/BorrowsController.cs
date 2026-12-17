@@ -316,7 +316,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            var borrow = await _context.TblBorrows.Include(b => b.User).Include(b => b.Book).FirstOrDefaultAsync(b => b.BorrowId == id);
+            var borrow = await _context.TblBorrows.Include(b => b.User).Include(b => b.Book).Include(b => b.TblFine).FirstOrDefaultAsync(b => b.BorrowId == id);
 
             if (borrow == null)
             {
@@ -369,6 +369,21 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             borrow.BorrowDueDate = ToEndOfDay(model.BorrowDueDate);
+
+            // Müddət dəyişdiyi üçün ödənilməmiş gecikmə cəriməsi yenidən hesablanır, icarə artıq gecikmirsə cərimə silinir:
+            if (borrow.TblFine != null && !borrow.TblFine.FineIsPaid && borrow.TblFine.FineReason == "Gecikir")
+            {
+                int lateDays = CalculateLateDays(borrow.BorrowDueDate, DateTime.Now);
+
+                if (lateDays > 0)
+                {
+                    borrow.TblFine.FineAmount = lateDays * borrow.Book.BookFineAmount;
+                }
+                else
+                {
+                    _context.TblFines.Remove(borrow.TblFine);
+                }
+            }
 
             try
             {
@@ -453,18 +468,26 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             borrow.BorrowReturnDate = returnDate;
 
-            // Gecikmə varsa və kitabın günlük cərimə məbləği 0-dan böyükdürsə cərimə yaradılır (hər icarəyə maksimum 1 cərimə - UQ_tblFines_BorrowID):
-            bool fineCreated = false;
+            // Gecikmə varsa və kitabın günlük cərimə məbləği 0-dan böyükdürsə cərimə yaradılır, avtomatik yaranmış ödənilməmiş cərimə varsa son məbləğə yenilənir (hər icarəyə maksimum 1 cərimə - UQ_tblFines_BorrowID):
+            bool fineSaved = false;
 
-            if (lateDays > 0 && fineAmount > 0 && borrow.TblFine == null)
+            if (lateDays > 0 && fineAmount > 0)
             {
-                borrow.TblFine = new TblFine
+                if (borrow.TblFine == null)
                 {
-                    FineReason = "Gecikir",
-                    FineAmount = fineAmount,
-                    FineIsPaid = false
-                };
-                fineCreated = true;
+                    borrow.TblFine = new TblFine
+                    {
+                        FineReason = "Gecikir",
+                        FineAmount = fineAmount,
+                        FineIsPaid = false
+                    };
+                    fineSaved = true;
+                }
+                else if (!borrow.TblFine.FineIsPaid && borrow.TblFine.FineReason == "Gecikir")
+                {
+                    borrow.TblFine.FineAmount = fineAmount;
+                    fineSaved = true;
+                }
             }
 
             try
@@ -477,7 +500,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return RedirectToAction(nameof(BorrowIndex));
             }
 
-            TempData["Success"] = fineCreated ? $"Kitab qaytarıldı! {lateDays} gün gecikmə üçün {fineAmount:0.00} AZN cərimə yaradıldı." : "Kitab uğurla qaytarıldı!";
+            TempData["Success"] = fineSaved ? $"Kitab qaytarıldı! {lateDays} gün gecikmə üçün {fineAmount:0.00} AZN cərimə qeyd olundu." : "Kitab uğurla qaytarıldı!";
             return RedirectToAction(nameof(BorrowIndex));
         }
 

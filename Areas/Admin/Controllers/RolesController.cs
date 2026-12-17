@@ -11,7 +11,6 @@ using System.Data;
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize]
     [Authorize(Roles = "Admin")]
     public class RolesController : Controller
     {

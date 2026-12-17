@@ -185,7 +185,8 @@
 
 .auth-error {
     color: var(--btndeleteclr);
-    margin-top: 6px;
+    margin-top: 5px;
+    margin-bottom: 10px;
     font-size: 12px;
 }
 

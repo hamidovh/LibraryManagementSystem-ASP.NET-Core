@@ -48,7 +48,7 @@
 
     <div class="auth-group">
         <label asp-for="UserPersonalNo">FİN:</label>
-        <input asp-for="UserPersonalNo" maxlength="7" placeholder="FİN daxil edin..." />
+        <input asp-for="UserPersonalNo" maxlength="7" minlength="7" placeholder="FİN daxil edin..." />
         <span class="auth-info">7 simvol</span>
         <span asp-validation-for="UserPersonalNo" class="auth-error"></span>
     </div>

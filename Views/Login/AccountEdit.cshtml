@@ -61,8 +61,8 @@
 
             <div class="edit-group">
                 <label asp-for="UserPersonalNo">FİN:</label>
-                <input asp-for="UserPersonalNo" maxlength="7" />
-                <span class="edit-info">7 simvol (latın hərfləri və rəqəmlər)</span>
+                <input asp-for="UserPersonalNo" maxlength="7" minlength="7" />
+                <span class="edit-info">7 simvol</span>
                 <span asp-validation-for="UserPersonalNo" class="edit-error"></span>
             </div>
 

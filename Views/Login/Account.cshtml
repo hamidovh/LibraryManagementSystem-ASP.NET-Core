@@ -27,6 +27,7 @@
         <h1 class="details-title">@Model.User.UserFullName</h1>
         <p class="details-authors">@@@Model.User.UserUsername</p>
 
+        <h2 class="account-title">Şəxsi məlumatlar</h2>
         <dl class="details-facts">
             <div class="details-fact">
                 <dt>Doğum tarixi</dt>
@@ -62,7 +63,7 @@
             </div>
         </dl>
 
-        <h2 class="account-title">Ümumi məlumat</h2>
+        <h2 class="account-title">Ümumi məlumatlar</h2>
         <dl class="details-facts">
             <div class="details-fact">
                 <dt>İcarələrin sayı</dt>
@@ -251,7 +252,7 @@
 
             <a asp-controller="Login" asp-action="AccountEdit" class="details-back">
                 <i class="fa-solid fa-user-pen"></i>
-                <span>Məlumatlarımı redaktə et</span>
+                <span>Şəxsi məlumatları redaktə et</span>
             </a>
 
             @if (User.IsInRole("Admin"))

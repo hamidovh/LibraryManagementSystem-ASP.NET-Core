@@ -34,11 +34,11 @@ document.addEventListener(`DOMContentLoaded`, () => {
             const categoryImage = button.dataset.categoryImage;
             // BUTTON DATA END
 
-            // POPUP TEXT DATA START 
+            // POPUP TEXT DATA START
             // CategoryID:
             popupCategoryId.textContent = categoryId || `-`;
             // CategoryTitle and CategoryName:
-            popupCategoryTitle.textContent = categoryName || `-`;
+            popupCategoryTitle.textContent = categoryName || `Kateqoriya`;
             popupCategoryName.textContent = categoryName || `-`;
             // CategoryDescription:
             popupCategoryDescription.textContent = categoryDescription && categoryDescription.trim() !== `` ? categoryDescription : `-`;

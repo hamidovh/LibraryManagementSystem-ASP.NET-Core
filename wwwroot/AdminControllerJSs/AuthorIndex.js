@@ -40,7 +40,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
             // AuthorID:
             popupAuthorId.textContent = authorId || `-`;
             // AuthorTitle (ad + soyad):
-            popupAuthorTitle.textContent = `${authorName || ``} ${authorSurname || ``}`.trim() || `-`;
+            popupAuthorTitle.textContent = `${authorName ||} ${authorSurname || }`.trim() || `Müəllif`
             // AuthorName:
             popupAuthorName.textContent = authorName || `-`;
             // AuthorSurname:

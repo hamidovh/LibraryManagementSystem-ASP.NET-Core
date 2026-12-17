@@ -50,7 +50,7 @@
     @* TRANSACTION-FORM START *@
     <form asp-area="Admin" asp-controller="Books" asp-action="BookEdit" asp-route-id="@Model.BookId" method="post" enctype="multipart/form-data" class="transaction-form">
         @* Kitab ID-si POST zamanı modelə göndərilir: *@
-        <input type="hidden" asp-for="BookId" />
+        <input asp-for="BookId" type="hidden" />
 
         @* Controller-dən gələn "Heç bir dəyişiklik edilməyib!" xəbərdarlığı: *@
         <div asp-validation-summary="ModelOnly" class="validation-message warning-message"></div>

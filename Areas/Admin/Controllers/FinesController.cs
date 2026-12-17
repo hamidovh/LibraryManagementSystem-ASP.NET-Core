@@ -144,7 +144,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         {
             var now = DateTime.Now;
 
-            var borrows = await _context.TblBorrows.AsNoTracking().Where(b => !_context.TblFines.Any(f => f.BorrowId == b.BorrowId)).OrderByDescending(b => b.BorrowDate).Select(b => new
+            var borrows = await _context.TblBorrows.AsNoTracking().Where(b => !_context.TblFines.Any(f => f.BorrowId == b.BorrowId) || (b.BorrowReturnDate == null && _context.TblFines.Any(f => f.BorrowId == b.BorrowId && f.FineReason == ReasonLate && !f.FineIsPaid))).OrderByDescending(b => b.BorrowDate).Select(b => new
             {
                 b.BorrowId,
                 BookName = b.Book.BookName,
@@ -217,16 +217,21 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // İcarə mövcud olmalıdır (kitabın stokunu dəyişmək üçün Book da gətirilir):
             var borrow = await _context.TblBorrows.Include(b => b.Book).FirstOrDefaultAsync(b => b.BorrowId == model.BorrowId);
 
+            TblFine? existingFine = null;
+            bool replaceLateFine = false;
+
             if (borrow == null)
             {
                 ModelState.AddModelError(nameof(model.BorrowId), "Seçilmiş icarə mövcud deyil!");
             }
             else
             {
-                // Hər icarəyə maksimum 1 cərimə ola bilər:
-                bool hasFine = await _context.TblFines.AnyAsync(f => f.BorrowId == model.BorrowId);
+                // Hər icarəyə maksimum 1 cərimə ola bilər. Yalnız qaytarılmamış icarənin ödənilməmiş gecikmə cəriməsi kitab itiriləndə "İtirilib" cəriməsi ilə əvəz oluna bilər:
+                existingFine = await _context.TblFines.FirstOrDefaultAsync(f => f.BorrowId == model.BorrowId);
 
-                if (hasFine)
+                replaceLateFine = existingFine != null && existingFine.FineReason == ReasonLate && !existingFine.FineIsPaid && model.FineReason == ReasonLost && borrow.BorrowReturnDate == null;
+
+                if (existingFine != null && !replaceLateFine)
                 {
                     ModelState.AddModelError(nameof(model.BorrowId), "Bu icarəyə artıq cərimə yazılıb!");
                 }
@@ -254,16 +259,23 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return await Redisplay();
             }
 
-            // Yeni TblFine entity-si yaradılır (FineDate DB-nin default SYSDATETIME() dəyərini alır):
-            var fine = new TblFine
+            if (replaceLateFine)
             {
-                BorrowId = model.BorrowId,
-                FineReason = model.FineReason,
-                FineAmount = model.FineAmount,
-                FineIsPaid = false
-            };
-
-            _context.TblFines.Add(fine);
+                // Avtomatik yaranmış gecikmə cəriməsi kitab itirildiyi üçün "İtirilib" cəriməsinə çevrilir:
+                existingFine!.FineReason = ReasonLost;
+                existingFine.FineAmount = model.FineAmount;
+            }
+            else
+            {
+                // Yeni TblFine entity-si yaradılır (FineDate DB-nin default SYSDATETIME() dəyərini alır):
+                _context.TblFines.Add(new TblFine
+                {
+                    BorrowId = model.BorrowId,
+                    FineReason = model.FineReason,
+                    FineAmount = model.FineAmount,
+                    FineIsPaid = false
+                });
+            }
 
             // Kitab itirilibsə icarə bağlanır və itirilmiş nüsxə stokdan çıxarılır (stok >= aktiv icarə sayı qaydası pozulmasın deyə hər ikisi eyni SaveChanges-də edilir):
             bool isLost = model.FineReason == ReasonLost;
@@ -354,6 +366,13 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return RedirectToAction(nameof(FineIndex));
             }
 
+            // Qaytarılmamış icarənin gecikmə cəriməsi hər saat avtomatik yenilənir (OverdueFineService), ona görə əl ilə dəyişdirilə bilməz:
+            if (fine.FineReason == ReasonLate && fine.Borrow.BorrowReturnDate == null)
+            {
+                TempData["Error"] = "Qaytarılmamış icarənin gecikmə cəriməsi avtomatik hesablanır, redaktə etmək mümkün deyil!";
+                return RedirectToAction(nameof(FineIndex));
+            }
+
             return View(MapToVM(fine));
         }
 
@@ -377,6 +396,13 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             if (fine.FineIsPaid)
             {
                 TempData["Error"] = "Ödənilmiş cəriməni redaktə etmək mümkün deyil!";
+                return RedirectToAction(nameof(FineIndex));
+            }
+
+            // Qaytarılmamış icarənin gecikmə cəriməsi hər saat avtomatik yenilənir (OverdueFineService), ona görə əl ilə dəyişdirilə bilməz:
+            if (fine.FineReason == ReasonLate && fine.Borrow.BorrowReturnDate == null)
+            {
+                TempData["Error"] = "Qaytarılmamış icarənin gecikmə cəriməsi avtomatik hesablanır, redaktə etmək mümkün deyil!";
                 return RedirectToAction(nameof(FineIndex));
             }
 
@@ -450,6 +476,13 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return RedirectToAction(nameof(FineIndex));
             }
 
+            // Kitab qaytarılmayıbsa cərimə hər gün artır, ödəniş qeyd olunsa məbləğ dondurulardı. Əvvəlcə kitab qaytarılmalıdır:
+            if (fine.FineReason == ReasonLate && fine.Borrow.BorrowReturnDate == null)
+            {
+                TempData["Error"] = "Kitab hələ qaytarılmayıb, cərimə hər gün artır. Əvvəlcə kitabı qaytarın!";
+                return RedirectToAction(nameof(FineIndex));
+            }
+
             return View(MapToVM(fine));
         }
 
@@ -458,7 +491,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> FinePayConfirmed(int id)
         {
-            var fine = await _context.TblFines.FirstOrDefaultAsync(f => f.FineId == id);
+            var fine = await _context.TblFines.Include(f => f.Borrow).FirstOrDefaultAsync(f => f.FineId == id);
 
             if (fine == null)
             {
@@ -469,6 +502,13 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             if (fine.FineIsPaid)
             {
                 TempData["Error"] = "Bu cərimə artıq ödənilib!";
+                return RedirectToAction(nameof(FineIndex));
+            }
+
+            // Kitab qaytarılmayıbsa cərimə hər gün artır, ödəniş qeyd olunsa məbləğ dondurulardı. Əvvəlcə kitab qaytarılmalıdır:
+            if (fine.FineReason == ReasonLate && fine.Borrow.BorrowReturnDate == null)
+            {
+                TempData["Error"] = "Kitab hələ qaytarılmayıb, cərimə hər gün artır. Əvvəlcə kitabı qaytarın!";
                 return RedirectToAction(nameof(FineIndex));
             }
 

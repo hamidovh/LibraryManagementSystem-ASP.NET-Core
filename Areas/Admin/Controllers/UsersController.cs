@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
+using System.Security.Claims;
 
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
@@ -335,6 +336,15 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return await Redisplay();
             }
 
+            // Admin öz rolunu dəyişə və ya özünü deaktiv edə bilməz (panelə girişini itirməsin deyə):
+            int currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            if (id == currentUserId && (model.RoleId != user.RoleId || !model.UserIsActive))
+            {
+                ModelState.AddModelError(string.Empty, "Öz rolunuzu dəyişə və ya özünüzü deaktiv edə bilməzsiniz!");
+                return await Redisplay();
+            }
+
             // Rol və 4 UNIQUE sahə yoxlanılır (istifadəçinin öz qeydi çıxarılır):
             await ValidateUserFields(model, id, user.RoleId);
 
@@ -434,6 +444,12 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             if (user == null)
             {
                 return NotFound();
+            }
+
+            if (id == int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!))
+            {
+                TempData["DeleteError"] = "Öz hesabınızı silmək mümkün deyil!";
+                return RedirectToAction(nameof(UserIndex));
             }
 
             // İstifadəçiyə bağlı aktiv icarə olub-olmadığı yoxlanılır:

@@ -90,6 +90,7 @@
             foreach (var fine in Model)
             {
                 string statusClass = fine.FineIsPaid ? "active" : "overdue";
+                bool isAutoFine = fine.FineReason == "Gecikir" && !fine.BorrowReturnDate.HasValue;
                 @* CONTENT-CARD START *@
                 <div class="content-card">
                     @* CONTENT-INFO START *@
@@ -102,7 +103,7 @@
 
                         @* CONTENT-NAME-AREA START *@
                         <div class="content-name-area">
-                            <span class="content-label">Cərimə</span>
+                            <span class="content-label">Cərİmə</span>
 
                             <h2 class="content-name">@fine.BookName</h2>
 
@@ -146,7 +147,7 @@
                         </button>
                         @* BTN-DETAILS (popup-ı açan button) END *@
 
-                        @if (!fine.FineIsPaid)
+                        @if (!fine.FineIsPaid && !isAutoFine)
                         {
                             @* BTN-PAY START *@
                             <a asp-area="Admin" asp-controller="Fines" asp-action="FinePay" asp-route-id="@fine.FineId" class="btn-edit" title="Ödənilmiş kimi qeyd et">
@@ -203,7 +204,7 @@
                 </div>
 
                 <div>
-                    <span class="popup-label">Cərimə məlumatları</span>
+                    <span class="popup-label">Cərİmə məlumatları</span>
                     <h2 id="popupFineTitle">Cərimə</h2>
                 </div>
             </div>

@@ -70,7 +70,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
             popupUserUsername.textContent = userUsername || `-`;
             // UserRoleName:
             popupUserRoleName.textContent = userRoleName || `-`;
-            // UserIsActive
+            // UserIsActive:
             popupUserIsActive.classList.remove(`active`, `deactive`);
             if (userIsActive === `True` || userIsActive === `true`) {
                 popupUserIsActive.textContent = `Aktiv`;

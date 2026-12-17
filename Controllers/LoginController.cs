@@ -64,7 +64,7 @@ namespace LibraryManagementSystem.Controllers
             // Username və ya email ilə daxil olmaq olar:
             string login = model.Username.Trim();
 
-            // Include(u => u.Role) istifadəçinin rolunu da (TblRole) eyni sorğu ilə gətirir (SQL-də JOIN). Rolun adı aşağıda cookie-yə yazılmalı və admin olub-olmadığı yoxlanmalı olduğu üçün lazımdır. Include olmasa user.Role null olardı.
+            // Include() istifadəçinin rolunu da (TblRole) eyni sorğu ilə gətirir (SQL-də JOIN). Rolun adı aşağıda cookie-yə yazılmalı və admin olub-olmadığı yoxlanmalı olduğu üçün lazımdır. Include olmasa user.Role null olardı.
             var user = await _context.TblUsers.Include(u => u.Role).FirstOrDefaultAsync(u => u.UserUsername == login || u.UserEmail == login);
 
             // Username, email və ya şifrə səhv olduqda eyni mesaj göstərilir (hansının səhv olduğunu bildirməmək üçün, çünki bu, kənar şəxsə mövcud istifadəçi adlarını tapmağa kömək edər).
@@ -235,7 +235,7 @@ namespace LibraryManagementSystem.Controllers
             // User cari sorğunu göndərən istifadəçidir, cookie-dən bərpa olunur. FindFirstValue(ClaimTypes.NameIdentifier) SignIn zamanı cookie-yə yazılmış istifadəçi ID-sini mətn kimi qaytarır, int.Parse() onu int-ə çevirir. ! işarəsi [Authorize] sayəsində bu claim-in mövcud olacağını (null olmayacağını) bildirir.
             int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            // Giriş edən istifadəçi DB-dən tapılır (məlumat yalnız göstəriləcək, dəyişdirilməyəcək, ona görə də AsNoTracking). Rolun adı lazım olduğu üçün Include(u => u.Role) istifadə olunur.
+            // Giriş edən istifadəçi DB-dən tapılır (məlumat yalnız göstəriləcək, dəyişdirilməyəcək, ona görə də AsNoTracking). Rolun adı lazım olduğu üçün Include() ilə rol da gətirilir.
             var user = await _context.TblUsers.AsNoTracking().Include(u => u.Role).FirstOrDefaultAsync(u => u.UserId == userId);
 
             // İstifadəçi DB-dən silinibsə, cookie də silinir:
@@ -267,7 +267,7 @@ namespace LibraryManagementSystem.Controllers
             };
 
             // İstifadəçinin bütün icarələri kitab və cərimə ilə birlikdə gətirilir:
-            // Include(b => b.Book) icarənin kitabını, Include(b => b.TblFine) varsa cəriməsini də gətirir. Where yalnız bu istifadəçinin icarələrini saxlayır, OrderByDescending ən yeni icarələri yuxarıda göstərir.
+            // Include() ilə icarənin kitabı və varsa cəriməsi də gətirilir. Where yalnız bu istifadəçinin icarələrini saxlayır, OrderByDescending ən yeni icarələri yuxarıda göstərir.
             var borrows = await _context.TblBorrows.AsNoTracking().Include(b => b.Book).Include(b => b.TblFine).Where(b => b.UserId == userId).OrderByDescending(b => b.BorrowDate).ToListAsync();
 
             model.TotalBorrowCount = borrows.Count;
@@ -429,6 +429,15 @@ namespace LibraryManagementSystem.Controllers
             model.UserAddress = model.UserAddress.Trim();
             model.UserUsername = model.UserUsername.Trim();
             model.UserSex = string.IsNullOrWhiteSpace(model.UserSex) ? null : model.UserSex.Trim();
+
+            // Heç bir dəyişiklik edilməyibsə POST icra olunmur (DB-ə heç nə save edilmir) və xəbərdarlıq mesajı göstərilir. Şifrə sahəsi boşdursa şifrə dəyişdirilmir:
+            bool isNotChanged = user.UserName == model.UserName && user.UserSurname == model.UserSurname && user.UserDateOfBirth == model.UserDateOfBirth && user.UserSex == model.UserSex && user.UserPersonalNo == model.UserPersonalNo && user.UserEmail == model.UserEmail && user.UserPhoneNo == model.UserPhoneNo && user.UserAddress == model.UserAddress && user.UserUsername == model.UserUsername && string.IsNullOrWhiteSpace(model.NewPassword);
+
+            if (isNotChanged)
+            {
+                ModelState.AddModelError(string.Empty, "Heç bir dəyişiklik edilməyib!");
+                return View(model);
+            }
 
             // 4 UNIQUE sahə başqa istifadəçiyə aid olmamalıdır (istifadəçinin öz qeydi yoxlamadan çıxarılır):
             if (await _context.TblUsers.AnyAsync(u => u.UserPersonalNo == model.UserPersonalNo && u.UserId != userId))

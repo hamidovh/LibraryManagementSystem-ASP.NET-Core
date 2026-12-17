@@ -24,7 +24,7 @@
     <div class="content-header">
         <h1 class="content-title">Kateqoriyalar</h1>
 
-        @* CONTENT-SORT START *@
+        @* CONTENT-FILTER START *@
         <div class="content-filter">
             <form asp-area="Admin" asp-controller="Categories" asp-action="CategoryIndex" method="get">
                 <input type="hidden" name="search" value="@ViewBag.Search" />
@@ -38,7 +38,7 @@
                 </select>
             </form>
         </div>
-        @* CONTENT-SORT END *@
+        @* CONTENT-FILTER END *@
 
         @* BTN-CREATE START *@
         <a class="btn-create" asp-area="Admin" asp-controller="Categories" asp-action="CategoryCreate">
@@ -100,7 +100,7 @@
                                 data-category-description="@category.CategoryDescription"
                                 data-category-is-active="@category.CategoryIsActive"
                                 data-category-created-date="@category.CategoryCreatedDate.ToString("dd.MM.yyyy HH:mm")"
-                                data-category-updated-date="@(category.CategoryUpdatedDate.HasValue ? category.CategoryUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")"
+                                data-category-updated-date="@(category.CategoryUpdatedDate.HasValue? category.CategoryUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")"
                                 data-category-image="@imagePath">
 
                             <i class="fa-solid fa-eye"></i>
@@ -139,11 +139,11 @@
 
     @* PAGINATION START *@
     <partial name="_Pagination" model="@(new PaginationVM
-    {
-        CurrentPage = currentPage,
-        TotalPages = totalPages,
-        PageUrl = p => Url.Action("CategoryIndex", "Categories", new { area = "Admin", page = p, sortOrder, search = (string?)ViewBag.Search })!
-    })" />
+                                {
+                                    CurrentPage = currentPage,
+                                    TotalPages = totalPages,
+                                    PageUrl = p => Url.Action("CategoryIndex", "Categories", new { area = "Admin", page = p, sortOrder, search = (string?)ViewBag.Search })!
+                                })" />
     @* PAGINATION END *@
 </div>
 @* CONTENT-CONTAINER END *@

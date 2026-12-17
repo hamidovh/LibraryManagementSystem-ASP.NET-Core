@@ -17,17 +17,17 @@ namespace LibraryManagementSystem.Models.ViewModels
         public int BookId { get; set; }
 
         // İcarə tarixi formdan gəlmir, DB-də default dəyərlə (SYSDATETIME()) yaranır və yalnız göstərmək üçündür:
-        [Display(Name = "İcarə Tarixi")]
+        [Display(Name = "Kitabın İcarəyə Götürülmə Tarixi")]
         public DateTime BorrowDate { get; set; }
 
         // <input type="date"> yalnız tarix göndərir, Controller bunu həmin günün sonuna (23:59:59) çevirir:
-        [Display(Name = "Son Tarix")]
-        [Required(ErrorMessage = "Son tarix daxil edilməlidir!")]
+        [Display(Name = "Kitabın Qaytarılmalı Olduğu Son Tarix")]
+        [Required(ErrorMessage = "Kitabın qaytarılmalı olduğu son tarix daxil edilməlidir!")]
         [DataType(DataType.Date)]
         public DateTime BorrowDueDate { get; set; }
 
         // Kitabın faktiki qaytarıldığı tarix (null olarsa kitab hələ qaytarılmayıb):
-        [Display(Name = "Qaytarılma Tarixi")]
+        [Display(Name = "Kitabın Qaytarıldığı Tarix")]
         public DateTime? BorrowReturnDate { get; set; }
 
         // Aşağıdakı property-lər yalnız Index/Edit/Delete/Return səhifələrində göstərmək üçündür (DB-yə yazılmır, formdan gəlmir):

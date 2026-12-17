@@ -44,7 +44,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 borrows = borrows.Where(b => (b.User.UserName + " " + b.User.UserSurname).Contains(search) || b.User.UserUsername.Contains(search) || b.Book.BookName.Contains(search));
             }
 
-            // Statusa görə filtr (active / overdue / returned, boşdursa hamısı):
+            // Statusa görə filtr (active / overdue / returned (statusa görə filtr boşdursa bütün icarələr göstərilir)):
             switch (status)
             {
                 case "active":
@@ -117,10 +117,10 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             return View(borrowList);
         }
 
-        // Create səhifəsində istifadəçi və kitab siyahıları doldurulur (yalnız aktiv istifadəçilər və stokda boş nüsxəsi olan aktiv kitablar):
+        // Create səhifəsində istifadəçi və kitab siyahıları doldurulur (bütün istifadəçilər və yalnız stokda boş nüsxəsi olan kitablar):
         private async Task LoadUsersAndBooks()
         {
-            var users = await _context.TblUsers.AsNoTracking().Where(u => u.UserIsActive).OrderBy(u => u.UserName).ThenBy(u => u.UserSurname).Select(u => new { u.UserId, u.UserName, u.UserSurname, u.UserUsername }).ToListAsync();
+            var users = await _context.TblUsers.AsNoTracking().OrderBy(u => u.UserName).ThenBy(u => u.UserSurname).Select(u => new { u.UserId, u.UserName, u.UserSurname, u.UserUsername }).ToListAsync();
 
             ViewBag.Users = users.Select(u => new SelectListItem
             {
@@ -129,7 +129,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }).ToList();
 
             // Mövcud nüsxə sayı = stok miqdarı − hazırda icarədə olan nüsxələr:
-            var books = await _context.TblBooks.AsNoTracking().Where(b => b.BookIsActive).OrderBy(b => b.BookName).Select(b => new
+            var books = await _context.TblBooks.AsNoTracking().OrderBy(b => b.BookName).Select(b => new
             {
                 b.BookId,
                 b.BookName,
@@ -144,13 +144,13 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }).ToList();
         }
 
-        // Qaytarılma müddəti həmin günün sonuna çevrilir (CK_tblBorrows_DueDate: BorrowDueDate >= BorrowDate olmalıdır, bugünü seçəndə də düzgün işləsin deyə):
+        // Kitabın qaytarılmalı olduğu son tarix həmin günün sonuna çevrilir (CK_tblBorrows_DueDate: BorrowDueDate >= BorrowDate olmalıdır, bugün icarəyə götürülmüş kitabın qaytarılmalı olduğu son tarix kimi də bu gün seçilərsə belə düzgün işləsin deyə):
         private static DateTime ToEndOfDay(DateTime date)
         {
             return date.Date.AddDays(1).AddTicks(-1);
         }
 
-        // Gecikmə günü (qaytarılma müddətinin keçdiyi tam təqvim günləri):
+        // Gecikmə günləri (kitabın qaytarılmalı olduğu son tarixdən sonrakı tam təqvim günləri):
         private static int CalculateLateDays(DateTime dueDate, DateTime returnDate)
         {
             return Math.Max(0, (returnDate.Date - dueDate.Date).Days);
@@ -162,7 +162,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         {
             var model = new BorrowVM
             {
-                BorrowDueDate = DateTime.Today.AddDays(14) // Default qaytarılma müddəti: 14 gün sonra (formda dəyişdirilə bilər).
+                BorrowDueDate = DateTime.Today.AddDays(14) // Default kitabın qaytarılmalı olduğu son tarix: 14 gün sonradır (formda dəyişdirilə bilər).
             };
 
             await LoadUsersAndBooks();
@@ -176,11 +176,11 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         {
             if (model.BorrowDueDate == default)
             {
-                ModelState.AddModelError(nameof(model.BorrowDueDate), "Qaytarılma müddəti daxil edilməlidir!");
+                ModelState.AddModelError(nameof(model.BorrowDueDate), "Kitabın qaytarılmalı olduğu son tarix daxil edilməlidir!");
             }
             else if (model.BorrowDueDate.Date < DateTime.Today)
             {
-                ModelState.AddModelError(nameof(model.BorrowDueDate), "Qaytarılma müddəti keçmişdə ola bilməz!");
+                ModelState.AddModelError(nameof(model.BorrowDueDate), "Kitabın qaytarılmalı olduğu son tarix keçmişdə ola bilməz!");
             }
 
             if (!ModelState.IsValid)
@@ -190,19 +190,19 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             // İstifadəçi mövcud və aktiv olmalıdır:
-            bool userOk = await _context.TblUsers.AnyAsync(u => u.UserId == model.UserId && u.UserIsActive);
+            bool userOk = await _context.TblUsers.AnyAsync(u => u.UserId == model.UserId);
 
             if (!userOk)
             {
-                ModelState.AddModelError(nameof(model.UserId), "Seçilmiş istifadəçi mövcud deyil və ya deaktivdir!");
+                ModelState.AddModelError(nameof(model.UserId), "Seçilmiş istifadəçi mövcud deyil!");
             }
 
             // Kitab mövcud və aktiv olmalıdır:
-            var book = await _context.TblBooks.AsNoTracking().FirstOrDefaultAsync(b => b.BookId == model.BookId && b.BookIsActive);
+            var book = await _context.TblBooks.AsNoTracking().FirstOrDefaultAsync(b => b.BookId == model.BookId);
 
             if (book == null)
             {
-                ModelState.AddModelError(nameof(model.BookId), "Seçilmiş kitab mövcud deyil və ya deaktivdir!");
+                ModelState.AddModelError(nameof(model.BookId), "Seçilmiş kitab mövcud deyil!");
             }
             else
             {
@@ -229,7 +229,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return View(model);
             }
 
-            // Yeni TblBorrow entity-si yaradılır (BorrowDate DB-nin default SYSDATETIME() dəyərini alır):
+            // Yeni TblBorrow entity-si yaradılır (BorrowDate DB-in default SYSDATETIME() dəyərini alır):
             var borrow = new TblBorrow
             {
                 UserId = model.UserId,
@@ -254,7 +254,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             return RedirectToAction(nameof(BorrowIndex));
         }
 
-        // GET: Admin/Borrows/BorrowEdit/5 (yalnız qaytarılma müddətini uzatmaq/dəyişmək mümkündür, istifadəçi və kitab dəyişmir)
+        // GET: Admin/Borrows/BorrowEdit/5 (yalnız kitabın qaytarılmalı olduğu son tarixi uzatmaq/dəyişmək mümkündür, istifadəçi və kitab dəyişmir)
         [HttpGet]
         public async Task<IActionResult> BorrowEdit(int? id)
         {
@@ -270,7 +270,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            // Qaytarılmış icarə dəyişdirilə bilməz:
+            // Qaytarılmış icarəni redaktə etmək olmaz:
             if (borrow.BorrowReturnDate != null)
             {
                 TempData["Error"] = "Qaytarılmış icarəni redaktə etmək mümkün deyil!";
@@ -349,11 +349,11 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             if (model.BorrowDueDate == default)
             {
-                ModelState.AddModelError(nameof(model.BorrowDueDate), "Qaytarılma müddəti daxil edilməlidir!");
+                ModelState.AddModelError(nameof(model.BorrowDueDate), "Kitabın qaytarılmalı olduğu son tarix daxil edilməlidir!");
             }
             else if (model.BorrowDueDate.Date < borrow.BorrowDate.Date)
             {
-                ModelState.AddModelError(nameof(model.BorrowDueDate), "Qaytarılma müddəti icarə tarixindən əvvəl ola bilməz!");
+                ModelState.AddModelError(nameof(model.BorrowDueDate), "Kitabın qaytarılmalı olduğu son tarix onun icarəyə götürülmə tarixindən əvvəl ola bilməz!");
             }
 
             if (!ModelState.IsValid)
@@ -370,7 +370,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             borrow.BorrowDueDate = ToEndOfDay(model.BorrowDueDate);
 
-            // Müddət dəyişdiyi üçün ödənilməmiş gecikmə cəriməsi yenidən hesablanır, icarə artıq gecikmirsə cərimə silinir:
+            // Kitabın qaytarılmalı olduğu son tarix dəyişdiyi üçün ödənilməmiş gecikmə cəriməsi yenidən hesablanır, icarə artıq gecikmirsə cərimə silinir:
             if (borrow.TblFine != null && !borrow.TblFine.FineIsPaid && borrow.TblFine.FineReason == "Gecikir")
             {
                 int lateDays = CalculateLateDays(borrow.BorrowDueDate, DateTime.Now);
@@ -400,7 +400,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
             catch (DbUpdateException)
             {
-                TempData["Error"] = "Dəyişiklikləri yadda saxlamaq mümkün olmadı, zəhmət olmasa yenidən cəhd edin.";
+                TempData["Error"] = "Dəyişiklikləri yadda saxlamaq mümkün olmadı!";
                 return RedirectToAction(nameof(BorrowEdit), new { id });
             }
 
@@ -496,11 +496,11 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
             catch (DbUpdateException)
             {
-                TempData["Error"] = "Qaytarılmanı yadda saxlamaq mümkün olmadı, zəhmət olmasa yenidən cəhd edin.";
+                TempData["Error"] = "Qaytarılmanı yadda saxlamaq mümkün olmadı!";
                 return RedirectToAction(nameof(BorrowIndex));
             }
 
-            TempData["Success"] = fineSaved ? $"Kitab qaytarıldı! {lateDays} gün gecikmə üçün {fineAmount:0.00} AZN cərimə qeyd olundu." : "Kitab uğurla qaytarıldı!";
+            TempData["Success"] = fineSaved ? $"Kitab qaytarıldı! {lateDays} gün gecikməyə görə {fineAmount:0.00} AZN cəriməsi var." : "Kitab uğurla qaytarıldı!";
             return RedirectToAction(nameof(BorrowIndex));
         }
 
@@ -541,7 +541,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            // Kitab hələ qaytarılmayıbsa (icarə aktivdir və ya gecikir), icarə silinmir (itirilmiş kitabın icarəsi cərimə yazılanda bağlanır):
+            // Kitab hələ qaytarılmayıbsa (icarə aktivdir və ya gecikirsə), icarə silinmir (itirilmiş kitabın icarəsi cərimə yazılanda bağlanır):
             if (borrow.BorrowReturnDate == null)
             {
                 TempData["DeleteError"] = "Bu icarəni silmək mümkün deyil! Kitab hələ qaytarılmayıb.";

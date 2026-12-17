@@ -86,6 +86,7 @@
                     "Gecikir" => "overdue",
                     _ => "deactive"
                 };
+
                 @* CONTENT-CARD START *@
                 <div class="content-card">
                     @* CONTENT-INFO START *@
@@ -108,7 +109,7 @@
 
                             <span class="content-user-count">
                                 <i class="fa-solid fa-calendar-day"></i>
-                                Müddət: @borrow.BorrowDueDate.ToString("dd.MM.yyyy")
+                                Kitabın qaytarılmalı olduğu son tarix: @borrow.BorrowDueDate.ToString("dd.MM.yyyy")
                             </span>
                         </div>
                         @* CONTENT-NAME-AREA END *@
@@ -149,7 +150,7 @@
                             @* BTN-RETURN END *@
 
                             @* BTN-EDIT START *@
-                            <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowEdit" asp-route-id="@borrow.BorrowId" class="btn-edit" title="Müddəti dəyiş">
+                            <a asp-area="Admin" asp-controller="Borrows" asp-action="BorrowEdit" asp-route-id="@borrow.BorrowId" class="btn-edit" title="Kitabın qaytarılmalı olduğu son tarixi dəyiş">
                                 <i class="fa-solid fa-pen"></i>
                                 <span>Redaktə Et</span>
                             </a>
@@ -269,7 +270,7 @@
                 <div class="detail-item">
                     <span class="detail-label">
                         <i class="fa-solid fa-calendar-plus"></i>
-                        İcarə tarixi
+                        Kitabın icarəyə götürülmə tarixi
                     </span>
 
                     <span class="detail-value" id="popupBorrowDate">-</span>
@@ -278,7 +279,7 @@
                 <div class="detail-item">
                     <span class="detail-label">
                         <i class="fa-solid fa-calendar-day"></i>
-                        Qaytarılma müddəti
+                        Kitabın qaytarılmalı olduğu son tarix
                     </span>
 
                     <span class="detail-value" id="popupBorrowDueDate">-</span>

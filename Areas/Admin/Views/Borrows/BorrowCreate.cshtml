@@ -71,9 +71,9 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="BorrowDueDate" class="form-label">Qaytarılma müddəti:</label>
-                <input asp-for="BorrowDueDate" type="date" min="@today" value="@(Model.BorrowDueDate == default ? "" : Model.BorrowDueDate.ToString("yyyy-MM-dd"))" class="form-input" style="color-scheme: dark;" /> @* style="color-scheme: dark;" *@
-                <span class="input-info">Kitab bu günün sonuna qədər qaytarılmalıdır. Gecikmə hər gün üçün cərimə yaradır.</span>
+                <label asp-for="BorrowDueDate" class="form-label">Kitabın qaytarılmalı olduğu son tarix:</label>
+                <input asp-for="BorrowDueDate" type="date" min="@today" value="@(Model.BorrowDueDate == default ? "" : Model.BorrowDueDate.ToString("yyyy-MM-dd"))" class="form-input" />
+                <span class="input-info">Kitab qeyd olunan günün sonuna qədər qaytarılmalıdır. Qaytarılmasa gecikən hər gün üçün cərimə yaranır.</span>
                 <span asp-validation-for="BorrowDueDate" class="validation-message"></span>
             </div>
         </div>

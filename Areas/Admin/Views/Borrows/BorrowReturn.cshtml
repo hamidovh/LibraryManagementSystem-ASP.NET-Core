@@ -51,7 +51,7 @@
 
                 <div class="warning-content">
                     <h2>Kitabın qaytarıldığını təsdiqləyirsiniz?</h2>
-                    <p>Qaytarılma tarixi olaraq indiki vaxt qeyd olunacaq. Bu əməliyyatdan sonra icarə redaktə edilə bilməyəcək!</p>
+                    <p>Kitabın aytarılma tarixi olaraq indiki vaxt qeyd olunacaq. Bu əməliyyatdan sonra icarəni redaktə etmək mümkün olmayacaq!</p>
                 </div>
             </div>
             @* DELETE-WARNING END *@
@@ -107,7 +107,7 @@
                     <div class="detail-item">
                         <span class="detail-label">
                             <i class="fa-solid fa-calendar-plus"></i>
-                            İcarə tarixi
+                            Kitabın icarəyə götürülmə tarixi
                         </span>
 
                         <span class="detail-value">
@@ -118,7 +118,7 @@
                     <div class="detail-item">
                         <span class="detail-label">
                             <i class="fa-solid fa-calendar-day"></i>
-                            Qaytarılma müddəti
+                            Kitabın qaytarılmalı olduğu son tarix
                         </span>
 
                         <span class="detail-value">
@@ -168,7 +168,7 @@
                 <i class="fa-solid fa-circle-info"></i>
                 @if (Model.LateDays > 0 && Model.FinePreview > 0)
                 {
-                    <span>Gecikmə mövcuddur, təsdiq etdikdən sonra @Model.FinePreview.ToString("0.00") AZN məbləğində cərimə qeyd olunacaq!</span>
+                    <span>Gecikmə mövcuddur, təsdiq etdikdən sonra bu icarəyə aid @Model.FinePreview.ToString("0.00") AZN məbləğində cərimə qeyd olunacaq!</span>
                 }
                 else
                 {

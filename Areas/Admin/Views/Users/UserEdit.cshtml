@@ -72,7 +72,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label asp-for="UserDateOfBirth" class="form-label">Doğum tarixi:</label>
-                    <input asp-for="UserDateOfBirth" type="date" max="@today" value="@Model.UserDateOfBirth.ToString("yyyy-MM-dd")" class="form-input" style="color-scheme: dark;" /> @* style="color-scheme: dark;" *@
+                    <input asp-for="UserDateOfBirth" type="date" max="@today" value="@Model.UserDateOfBirth.ToString("yyyy-MM-dd")" class="form-input" />
                     <span asp-validation-for="UserDateOfBirth" class="validation-message"></span>
                 </div>
 

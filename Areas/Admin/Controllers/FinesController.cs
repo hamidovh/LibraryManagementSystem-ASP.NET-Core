@@ -214,7 +214,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return await Redisplay();
             }
 
-            // İcarə mövcud olmalıdır (kitabın stokunu dəyişmək üçün Book da gətirilir):
+            // İcarə mövcud olmalıdır (kitabın stok miqdarını dəyişmək üçün Include() ilə Book da gətirilir):
             var borrow = await _context.TblBorrows.Include(b => b.Book).FirstOrDefaultAsync(b => b.BorrowId == model.BorrowId);
 
             TblFine? existingFine = null;

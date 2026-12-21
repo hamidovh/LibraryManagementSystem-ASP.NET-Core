@@ -281,7 +281,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 RoleId = user.RoleId
             };
 
-            LoadRoles();
+            await LoadRoles();
             return View(model);
         }
 

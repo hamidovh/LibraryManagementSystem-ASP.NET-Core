@@ -353,7 +353,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
             else if (model.BorrowDueDate.Date < borrow.BorrowDate.Date)
             {
-                ModelState.AddModelError(nameof(model.BorrowDueDate), "Kitabın qaytarılmalı olduğu son tarix onun icarəyə götürülmə tarixindən əvvəl ola bilməz!");
+                ModelState.AddModelError(nameof(model.BorrowDueDate), "Kitabın qaytarılmalı olduğu son tarix onun icarəyə götürüldüyü tarixdən əvvəl ola bilməz!");
             }
 
             if (!ModelState.IsValid)
@@ -468,7 +468,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             borrow.BorrowReturnDate = returnDate;
 
-            // Gecikmə varsa və kitabın günlük cərimə məbləği 0-dan böyükdürsə cərimə yaradılır, avtomatik yaranmış ödənilməmiş cərimə varsa son məbləğə yenilənir (hər icarəyə maksimum 1 cərimə - UQ_tblFines_BorrowID):
+            // Gecikmə varsa və kitabın günlük cərimə məbləği 0-dan böyükdürsə cərimə yaradılır, avtomatik yaranmış ödənilməmiş cərimə varsa son məbləğə əlavə edilir (hər icarəyə maksimum 1 cərimə - UQ_tblFines_BorrowID):
             bool fineSaved = false;
 
             if (lateDays > 0 && fineAmount > 0)
@@ -500,7 +500,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return RedirectToAction(nameof(BorrowIndex));
             }
 
-            TempData["Success"] = fineSaved ? $"Kitab qaytarıldı! {lateDays} gün gecikməyə görə {fineAmount:0.00} AZN cəriməsi var." : "Kitab uğurla qaytarıldı!";
+            TempData["Success"] = fineSaved ? $"Kitab qaytarıldı! İcarənin {lateDays} gün gecikməyə görə {fineAmount:0.00} AZN cəriməsi var." : "Kitab uğurla qaytarıldı!";
             return RedirectToAction(nameof(BorrowIndex));
         }
 

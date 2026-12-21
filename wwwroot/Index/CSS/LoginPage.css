@@ -119,7 +119,7 @@
     background-color: var(--sliderhoverclr);
     padding: 40px;
     border: 1px solid var(--borderhoverclr);
-    border-radius: 12px;
+    border-radius: 15px;
     text-align: left;
 }
 
@@ -157,7 +157,7 @@
     color: var(--txtclr);
     padding: 0 12px;
     border: 1px solid var(--borderhoverclr);
-    border-radius: 6px;
+    border-radius: 5px;
     outline: none;
     font-size: 14px;
     transition: 500ms all;
@@ -169,7 +169,7 @@
 }
 
 .auth-group input::placeholder {
-    color: var(--borderhoverclr); /* var(--copyrightsclr) */
+    color: var(--borderhoverclr);
 }
 
 .auth-group select option {
@@ -178,8 +178,8 @@
 }
 
 .auth-info {
-    color: var(--borderhoverclr); /* var(--copyrightsclr) */
-    margin-top: 6px;
+    color: var(--borderhoverclr);
+    margin-top: 5px;
     font-size: 12px;
 }
 
@@ -196,7 +196,7 @@
     margin-bottom: 20px;
     padding: 10px 15px;
     border: 1px solid var(--borderclr);
-    border-radius: 6px;
+    border-radius: 5px;
     font-size: 14px;
 }
 
@@ -230,7 +230,7 @@
     width: 45px;
     height: 45px;
     background-color: transparent;
-    color: var(--borderclr); /* var(--plclr) */
+    color: var(--borderclr);
     border: none;
     position: absolute;
     top: 0;
@@ -242,3 +242,14 @@
     color: var(--txtclr);
 }
 /* AUTH-FORM END */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--txtclr);
+    caret-color: var(--txtclr);
+    transition: background-color 9999s ease-in-out 0s !important;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    box-shadow: 0 0 0 1000px transparent inset;
+}

@@ -9,7 +9,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-left: auto;
     padding: 0 12px;
     border: 1px solid var(--borderclr);
@@ -53,13 +53,13 @@
     width: 100%;
     background-color: var(--hoverclr);
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 25px;
 }
 
 .section-title {
     color: var(--txtclr);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     padding-bottom: 15px;
     margin-bottom: 20px;
@@ -190,7 +190,7 @@
     color: var(--plclr);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     font-size: 12px;
     cursor: pointer;
 }
@@ -295,7 +295,7 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-top: 16px;
     margin-left: auto;
 }
@@ -306,7 +306,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     padding: 0 12px;
     border-radius: 5px;
     text-decoration: none;

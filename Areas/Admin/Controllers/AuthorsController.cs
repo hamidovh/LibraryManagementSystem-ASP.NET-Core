@@ -257,7 +257,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // Heç bir dəyişiklik edilməyibsə POST icra olunmur (DB-ə heç nə save edilmir) və Edit səhifəsində xəbərdarlıq mesajı göstərilir. Ordinal müqayisə böyük-kiçik hərf dəyişikliyinin də dəyişiklik hesab edilməsi üçündür. Yeni şəkil seçilməyibsə və mövcud şəkil silinməyibsə, şəkil üzrə dəyişiklik yoxdur:
             bool noImageChange = (model.ImageFile is null || model.ImageFile.Length == 0) && !model.DeleteImage;
 
-            bool isNotChanged = string.Equals(author.AuthorName, model.AuthorName, StringComparison.Ordinal) && string.Equals(author.AuthorSurname, model.AuthorSurname, StringComparison.Ordinal) && string.Equals(author.AuthorInfo ?? string.Empty, model.AuthorInfo ?? string.Empty, StringComparison.Ordinal) && author.AuthorIsActive == model.AuthorIsActive && noImageChange;
+            bool isNotChanged = string.Equals(author.AuthorName, model.AuthorName, StringComparison.Ordinal) && string.Equals(author.AuthorSurname, model.AuthorSurname, StringComparison.Ordinal) && string.Equals(author.AuthorInfo ?? string.Empty, model.AuthorInfo ?? string.Empty, StringComparison.Ordinal) && noImageChange;
 
             if (isNotChanged)
             {

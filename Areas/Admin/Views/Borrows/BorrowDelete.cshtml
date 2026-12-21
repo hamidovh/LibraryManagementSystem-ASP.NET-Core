@@ -112,11 +112,11 @@
                     <div class="detail-item">
                         <span class="detail-label">
                             <i class="fa-solid fa-calendar-plus"></i>
-                            Kitabın icarəyə götürülmə tarixi
+                            Kitabın icarəyə götürüldüyü tarixi
                         </span>
 
                         <span class="detail-value">
-                            @Model.BorrowDate.ToString("dd.MM.yyyy HH:mm")
+                            @Model.BorrowDate.ToString("dd.MM.yyyy")
                         </span>
                     </div>
 
@@ -138,7 +138,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @(Model.BorrowReturnDate.HasValue ? Model.BorrowReturnDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")
+                            @(Model.BorrowReturnDate.HasValue ? Model.BorrowReturnDate.Value.ToString("dd.MM.yyyy") : "-")
                         </span>
                     </div>
 

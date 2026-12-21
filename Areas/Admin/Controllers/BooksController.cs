@@ -326,7 +326,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // Heç bir dəyişiklik edilməyibsə POST icra olunmur (DB-ə heç nə save edilmir) və Edit səhifəsində xəbərdarlıq mesajı göstərilir. Ordinal müqayisə böyük-kiçik hərf dəyişikliyinin də dəyişiklik hesab edilməsi üçündür. Yeni şəkil seçilməyibsə və mövcud şəkil silinməyibsə, şəkil üzrə dəyişiklik yoxdur:
             bool noImageChange = (model.ImageFile is null || model.ImageFile.Length == 0) && !model.DeleteImage;
 
-            bool isNotChanged = string.Equals(book.BookName, model.BookName, StringComparison.Ordinal) && string.Equals(book.BookIsbn, model.BookIsbn, StringComparison.Ordinal) && string.Equals(book.BookAbout ?? string.Empty, model.BookAbout ?? string.Empty, StringComparison.Ordinal) && book.BookStockQuantity == model.BookStockQuantity && book.BookFineAmount == model.BookFineAmount && book.BookIsActive == model.BookIsActive && oldAuthorIds.SequenceEqual(newAuthorIds) && oldCategoryIds.SequenceEqual(newCategoryIds) && noImageChange;
+            bool isNotChanged = string.Equals(book.BookName, model.BookName, StringComparison.Ordinal) && string.Equals(book.BookIsbn, model.BookIsbn, StringComparison.Ordinal) && string.Equals(book.BookAbout ?? string.Empty, model.BookAbout ?? string.Empty, StringComparison.Ordinal) && book.BookStockQuantity == model.BookStockQuantity && book.BookFineAmount == model.BookFineAmount && oldAuthorIds.SequenceEqual(newAuthorIds) && oldCategoryIds.SequenceEqual(newCategoryIds) && noImageChange;
 
             // Stok miqdarı hazırda icarədə olan nüsxə sayından az ola bilməz:
             int activeCount = await _context.TblBorrows.CountAsync(b => b.BookId == id && b.BorrowReturnDate == null);

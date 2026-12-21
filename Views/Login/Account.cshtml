@@ -33,33 +33,40 @@
                 <dt>Doğum tarixi</dt>
                 <dd>@Model.User.UserDateOfBirth.ToString("dd.MM.yyyy")</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Cins</dt>
                 <dd>@(string.IsNullOrWhiteSpace(Model.User.UserSex) ? "-" : Model.User.UserSex)</dd>
             </div>
+
             <div class="details-fact">
                 <dt>FİN</dt>
                 <dd>@Model.User.UserPersonalNo</dd>
             </div>
+
             <div class="details-fact">
                 <dt>E-poçt</dt>
                 <dd>@Model.User.UserEmail</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Telefon nömrəsi</dt>
                 <dd>@Model.User.UserPhoneNo</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Ünvan</dt>
                 <dd>@Model.User.UserAddress</dd>
             </div>
+
             <div class="details-fact" style="display: none">
                 <dt>Rol</dt>
                 <dd>@Model.User.RoleName</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Qeydiyyat tarixi</dt>
-                <dd>@Model.User.UserRegistrationDate.ToString("dd.MM.yyyy HH:mm")</dd>
+                <dd>@Model.User.UserRegistrationDate.ToString("dd.MM.yyyy")</dd>
             </div>
         </dl>
 
@@ -69,18 +76,22 @@
                 <dt>İcarələrin sayı</dt>
                 <dd>@Model.TotalBorrowCount</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Aktiv icarələr</dt>
                 <dd>@Model.ActiveBorrows.Count</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Keçmiş icarələr</dt>
                 <dd>@Model.PastBorrows.Count</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Götürülmüş kitablar</dt>
                 <dd>@Model.BookNames.Count</dd>
             </div>
+
             <div class="details-fact">
                 <dt>Ödənilməli ümumi cərimə məbləği</dt>
                 <dd>@Model.TotalPayable.ToString("0.00") AZN</dd>
@@ -99,13 +110,14 @@
                     <thead>
                         <tr>
                             <th>Kitab</th>
-                            <th>Götürülmə tarixi</th>
-                            <th>Son tarix</th>
-                            <th>Gecikmə (gün)</th>
+                            <th>Götürüldüyü tarixi</th>
+                            <th>Qaytarılmalı olduğu son tarix</th>
+                            <th>Gecikdiyi günlərin sayı</th>
                             <th>Günlük cərimə məbləği</th>
                             <th>Yığılan ümumi cərimə</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach (var borrow in Model.ActiveBorrows)
                         {
@@ -135,12 +147,13 @@
                     <thead>
                         <tr>
                             <th>Kitab</th>
-                            <th>Götürülmə tarixi</th>
-                            <th>Son tarix</th>
-                            <th>Qaytarılma tarixi</th>
-                            <th>Gecikmə (gün)</th>
+                            <th>Götürüldüyü tarix</th>
+                            <th>Qaytarılmalı olduğu son tarix</th>
+                            <th>Qaytarıldığı  tarix</th>
+                            <th>Gecikdiyi günlərin sayı</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach (var borrow in Model.PastBorrows)
                         {
@@ -171,11 +184,12 @@
                             <th>Kitab</th>
                             <th>Səbəb</th>
                             <th>Cərimə tarixi</th>
-                            <th>Gecikmə (gün)</th>
+                            <th>Gecikdiyi günlərin sayı</th>
                             <th>Günlük cərimə məbləği</th>
                             <th>Yığılan məbləğ</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach (var fine in Model.UnpaidFines)
                         {
@@ -207,11 +221,12 @@
                             <th>Kitab</th>
                             <th>Səbəb</th>
                             <th>Cərimə tarixi</th>
-                            <th>Gecikmə (gün)</th>
+                            <th>Gecikdiyi günlərin sayı</th>
                             <th>Məbləğ</th>
                             <th>Ödəniş tarixi</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach (var fine in Model.PaidFines)
                         {

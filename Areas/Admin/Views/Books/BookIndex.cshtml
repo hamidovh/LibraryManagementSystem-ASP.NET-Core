@@ -41,7 +41,7 @@
                     <option value="name_desc" selected="@(sortOrder == "name_desc")">Z-dən A-ya</option>
                 </select>
 
-                <select name="authorIds" class="multiselect" multiple data-autosubmit data-placeholder="Müəllif seçin...">
+                <select multiple name="authorIds" class="multiselect" data-autosubmit data-placeholder="Müəllif seçin...">
                     @if (filterAuthors != null)
                     {
                         foreach (var author in filterAuthors)
@@ -51,7 +51,7 @@
                     }
                 </select>
 
-                <select name="categoryIds" class="multiselect" multiple data-autosubmit data-placeholder="Kateqoriya seçin...">
+                <select multiple name="categoryIds" class="multiselect" data-autosubmit data-placeholder="Kateqoriya seçin...">
                     @if (filterCategories != null)
                     {
                         foreach (var category in filterCategories)
@@ -136,8 +136,8 @@
                                 data-book-stock-quantity="@book.BookStockQuantity"
                                 data-book-fine-amount="@book.BookFineAmount.ToString("0.00")"
                                 data-book-is-active="@book.BookIsActive"
-                                data-book-created-date="@book.BookCreatedDate.ToString("dd.MM.yyyy HH:mm")"
-                                data-book-updated-date="@(book.BookUpdatedDate.HasValue ? book.BookUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")"
+                                data-book-created-date="@book.BookCreatedDate.ToString("dd.MM.yyyy")"
+                                data-book-updated-date="@(book.BookUpdatedDate.HasValue ? book.BookUpdatedDate.Value.ToString("dd.MM.yyyy") : "-")"
                                 data-book-authors="@(book.Authors != null && book.Authors.Any() ? string.Join(", ", book.Authors.Select(a => a.AuthorName + " " + a.AuthorSurname)) : "-")"
                                 data-book-categories="@(book.Categories != null && book.Categories.Any() ? string.Join(", ", book.Categories.Select(c => c.CategoryName)) : "-")"
                                 data-book-image="@imagePath">
@@ -314,7 +314,7 @@
                     </span>
                 </div>
 
-                <div class="detail-item">
+                <div class="detail-item" style="display: none;">
                     <span class="detail-label">
                         <i class="fa-solid fa-circle-check"></i>
                         Status

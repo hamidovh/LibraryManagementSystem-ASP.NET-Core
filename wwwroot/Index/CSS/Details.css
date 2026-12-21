@@ -21,7 +21,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .breadcrumb-item {
@@ -42,8 +42,7 @@
 .breadcrumb-item + .breadcrumb-item::before {
     content: "/";
     color: var(--plclr);
-    margin-right: 8px;
-    text-decoration: none !important;
+    margin-right: 10px;
 }
 
 /* DETAILS-MAIN START */
@@ -63,7 +62,7 @@
     width: 100%;
     background-color: var(--hoverclr);
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
 }
 
@@ -95,7 +94,7 @@
     width: fit-content;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-top: 15px;
     padding: 5px;
     font-size: 14px;
@@ -113,7 +112,7 @@
 .details-facts {
     background-color: var(--hoverclr);
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
     margin-top: 20px;
 }
 
@@ -147,7 +146,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 10px;
 }
 
 .details-tag {
@@ -188,7 +187,7 @@
     color: var(--txtclr);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-top: 30px;
     padding: 10px 15px;
     border: 1px solid var(--borderclr);
@@ -234,7 +233,7 @@ button.details-back {
     overflow-x: auto;
     background-color: var(--hoverclr);
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .account-table {

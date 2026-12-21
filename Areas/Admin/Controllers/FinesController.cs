@@ -14,7 +14,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
     [Authorize(Roles = "Admin")]
     public class FinesController : Controller
     {
-        // DB-dəki CK_tblFines_FineReason constraint-i ilə eyni dəyərlər (BorrowsController da gecikmə cəriməsini "Gecikir" ilə yaradır):
+        // DB-dəki CK_tblFines_FineReason constraint-i ilə eyni dəyərlər (BorrowsController də gecikmə cəriməsini "Gecikir" ilə yaradır):
         private const string ReasonLate = "Gecikir";
         private const string ReasonLost = "İtirilib";
 
@@ -226,7 +226,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
             else
             {
-                // Hər icarəyə maksimum 1 cərimə ola bilər. Yalnız qaytarılmamış icarənin ödənilməmiş gecikmə cəriməsi kitab itiriləndə "İtirilib" cəriməsi ilə əvəz oluna bilər:
+                // Hər icarəyə aid maksimum 1 cərimə ola bilər. Yalnız qaytarılmamış icarənin ödənilməmiş gecikmə cəriməsi kitab itiriləndə "İtirilib" cəriməsi ilə əvəz oluna bilər:
                 existingFine = await _context.TblFines.FirstOrDefaultAsync(f => f.BorrowId == model.BorrowId);
 
                 replaceLateFine = existingFine != null && existingFine.FineReason == ReasonLate && !existingFine.FineIsPaid && model.FineReason == ReasonLost && borrow.BorrowReturnDate == null;
@@ -243,7 +243,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
                     if (!wasLate)
                     {
-                        ModelState.AddModelError(nameof(model.BorrowId), "Bu icarə hələ gecikməyib, gecikmə cəriməsi yazıla bilməz!");
+                        ModelState.AddModelError(nameof(model.BorrowId), "Bu icarə hələ gecikməyib, gecikmə cəriməsi yazmaq olmaz!");
                     }
                 }
 
@@ -359,14 +359,14 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            // Ödənilmiş cərimə dəyişdirilə bilməz:
+            // Ödənilmiş cəriməni redaktə etmək olmaz:
             if (fine.FineIsPaid)
             {
                 TempData["Error"] = "Ödənilmiş cəriməni redaktə etmək mümkün deyil!";
                 return RedirectToAction(nameof(FineIndex));
             }
 
-            // Qaytarılmamış icarənin gecikmə cəriməsi hər saat avtomatik yenilənir (OverdueFineService), ona görə əl ilə dəyişdirilə bilməz:
+            // Qaytarılmamış icarənin gecikmə cəriməsi hər saat avtomatik yenilənir (OverdueFineService ilə), ona görə əl ilə dəyişdirmək mümkün deyil:
             if (fine.FineReason == ReasonLate && fine.Borrow.BorrowReturnDate == null)
             {
                 TempData["Error"] = "Qaytarılmamış icarənin gecikmə cəriməsi avtomatik hesablanır, redaktə etmək mümkün deyil!";

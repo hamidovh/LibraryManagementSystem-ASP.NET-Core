@@ -40,7 +40,7 @@
                     <option value="name_desc" selected="@(sortOrder == "name_desc")">Z-dən A-ya</option>
                 </select>
 
-                <select name="roleIds" class="multiselect" multiple data-autosubmit data-placeholder="Rol seçin...">
+                <select multiple name="roleIds" class="multiselect" data-autosubmit data-placeholder="Rol seçin...">
                     @if (filterRoles != null)
                     {
                         foreach (var role in filterRoles)
@@ -130,8 +130,8 @@
                                 data-user-username="@user.UserUsername"
                                 data-user-role-name="@user.RoleName"
                                 data-user-is-active="@user.UserIsActive"
-                                data-user-registration-date="@user.UserRegistrationDate.ToString("dd.MM.yyyy HH:mm")"
-                                data-user-updated-date="@(user.UserUpdatedDate.HasValue ? user.UserUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")">
+                                data-user-registration-date="@user.UserRegistrationDate.ToString("dd.MM.yyyy")"
+                                data-user-updated-date="@(user.UserUpdatedDate.HasValue ? user.UserUpdatedDate.Value.ToString("dd.MM.yyyy") : "-")">
 
                             <i class="fa-solid fa-eye"></i>
 
@@ -309,7 +309,7 @@
                     <span class="detail-value" id="popupUserRoleName">-</span>
                 </div>
 
-                <div class="detail-item">
+                <div class="detail-item" style="display: none;">
                     <span class="detail-label">
                         <i class="fa-solid fa-circle-check"></i>
                         Status

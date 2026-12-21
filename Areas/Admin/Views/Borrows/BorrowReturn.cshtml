@@ -107,11 +107,11 @@
                     <div class="detail-item">
                         <span class="detail-label">
                             <i class="fa-solid fa-calendar-plus"></i>
-                            Kitabın icarəyə götürülmə tarixi
+                            Kitabın icarəyə götürüldüyü tarixi
                         </span>
 
                         <span class="detail-value">
-                            @Model.BorrowDate.ToString("dd.MM.yyyy HH:mm")
+                            @Model.BorrowDate.ToString("dd.MM.yyyy")
                         </span>
                     </div>
 
@@ -140,7 +140,7 @@
                     <div class="detail-item">
                         <span class="detail-label">
                             <i class="fa-solid fa-hourglass-half"></i>
-                            Gecikmə (gün)
+                            Gecikdiyi günlərin sayı
                         </span>
 
                         <span class="detail-value">
@@ -168,7 +168,7 @@
                 <i class="fa-solid fa-circle-info"></i>
                 @if (Model.LateDays > 0 && Model.FinePreview > 0)
                 {
-                    <span>Gecikmə mövcuddur, təsdiq etdikdən sonra bu icarəyə aid @Model.FinePreview.ToString("0.00") AZN məbləğində cərimə qeyd olunacaq!</span>
+                    <span>Gecikmə mövcuddur, ona görə də, bu icarəyə aid @Model.FinePreview.ToString("0.00") AZN məbləğində cərimə də mövcuddur! Kitabın qaytarıldığı təsdiq edilsə belə ödənilməmiş cərimə qüvvədə qalacaqdır! Cərimənin ödənişi ilə bağlı məlumatları yalnız kitab qaytarıldıqdan sonra Cərimələr səhifəsindən redaktə edə bilərsiniz.</span>
                 }
                 else
                 {

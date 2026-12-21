@@ -224,7 +224,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }
 
             // Heç bir dəyişiklik edilməyibsə POST icra olunmur (DB-ə heç nə save edilmir) və Edit səhifəsində xəbərdarlıq mesajı göstərilir. Ordinal müqayisə böyük-kiçik hərf dəyişikliyinin də (məsələn, "admin"-dən  "Admin"-ə) dəyişiklik hesab edilməsi üçündür.
-            bool isNotChanged = string.Equals(role.RoleName, model.RoleName, StringComparison.Ordinal) && role.RoleIsActive == model.RoleIsActive;
+            bool isNotChanged = string.Equals(role.RoleName, model.RoleName, StringComparison.Ordinal);
 
             if (isNotChanged)
             {

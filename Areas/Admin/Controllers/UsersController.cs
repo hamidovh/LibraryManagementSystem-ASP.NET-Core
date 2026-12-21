@@ -328,7 +328,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             NormalizeModel(model);
 
             // Heç bir dəyişiklik edilməyibsə POST icra olunmur (DB-ə heç nə save edilmir) və Edit səhifəsində xəbərdarlıq mesajı göstərilir. Ordinal müqayisə böyük-kiçik hərf dəyişikliyinin də dəyişiklik hesab edilməsi üçündür. Parol sahəsi boşdursa parol dəyişdirilmir:
-            bool isNotChanged = string.Equals(user.UserName, model.UserName, StringComparison.Ordinal) && string.Equals(user.UserSurname, model.UserSurname, StringComparison.Ordinal) && user.UserDateOfBirth == model.UserDateOfBirth && string.Equals(user.UserSex ?? string.Empty, model.UserSex ?? string.Empty, StringComparison.Ordinal) && string.Equals(user.UserPersonalNo, model.UserPersonalNo, StringComparison.Ordinal) && string.Equals(user.UserEmail, model.UserEmail, StringComparison.Ordinal) && string.Equals(user.UserPhoneNo, model.UserPhoneNo, StringComparison.Ordinal) && string.Equals(user.UserAddress, model.UserAddress, StringComparison.Ordinal) && string.Equals(user.UserUsername, model.UserUsername, StringComparison.Ordinal) && user.UserIsActive == model.UserIsActive && user.RoleId == model.RoleId && string.IsNullOrWhiteSpace(model.UserPassword);
+            bool isNotChanged = string.Equals(user.UserName, model.UserName, StringComparison.Ordinal) && string.Equals(user.UserSurname, model.UserSurname, StringComparison.Ordinal) && user.UserDateOfBirth == model.UserDateOfBirth && string.Equals(user.UserSex ?? string.Empty, model.UserSex ?? string.Empty, StringComparison.Ordinal) && string.Equals(user.UserPersonalNo, model.UserPersonalNo, StringComparison.Ordinal) && string.Equals(user.UserEmail, model.UserEmail, StringComparison.Ordinal) && string.Equals(user.UserPhoneNo, model.UserPhoneNo, StringComparison.Ordinal) && string.Equals(user.UserAddress, model.UserAddress, StringComparison.Ordinal) && string.Equals(user.UserUsername, model.UserUsername, StringComparison.Ordinal) && user.RoleId == model.RoleId && string.IsNullOrWhiteSpace(model.UserPassword);
 
             if (isNotChanged)
             {
@@ -339,7 +339,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // Admin öz rolunu dəyişə və ya özünü deaktiv edə bilməz (panelə girişini itirməsin deyə):
             int currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            if (id == currentUserId && (model.RoleId != user.RoleId || !model.UserIsActive))
+            if (id == currentUserId && (model.RoleId != user.RoleId)) //if (id == currentUserId && (model.RoleId != user.RoleId || !model.UserIsActive))
             {
                 ModelState.AddModelError(string.Empty, "Öz rolunuzu dəyişə və ya özünüzü deaktiv edə bilməzsiniz!");
                 return await Redisplay();

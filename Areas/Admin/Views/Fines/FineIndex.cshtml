@@ -135,12 +135,12 @@
                                 data-fine-book-isbn="@fine.BookIsbn"
                                 data-fine-reason="@fine.FineReason"
                                 data-fine-amount="@(fine.FineAmount.ToString("0.00") + " AZN")"
-                                data-fine-date="@fine.FineDate.ToString("dd.MM.yyyy HH:mm")"
+                                data-fine-date="@fine.FineDate.ToString("dd.MM.yyyy")"
                                 data-fine-status="@fine.FineStatus"
-                                data-fine-payment-date="@(fine.FinePaymentDate.HasValue ? fine.FinePaymentDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")"
-                                data-fine-borrow-date="@fine.BorrowDate.ToString("dd.MM.yyyy HH:mm")"
+                                data-fine-payment-date="@(fine.FinePaymentDate.HasValue ? fine.FinePaymentDate.Value.ToString("dd.MM.yyyy") : "-")"
+                                data-fine-borrow-date="@fine.BorrowDate.ToString("dd.MM.yyyy")"
                                 data-fine-borrow-due-date="@fine.BorrowDueDate.ToString("dd.MM.yyyy")"
-                                data-fine-borrow-return-date="@(fine.BorrowReturnDate.HasValue ? fine.BorrowReturnDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")">
+                                data-fine-borrow-return-date="@(fine.BorrowReturnDate.HasValue ? fine.BorrowReturnDate.Value.ToString("dd.MM.yyyy") : "-")">
 
                             <i class="fa-solid fa-eye"></i>
 
@@ -272,7 +272,7 @@
                 </div>
 
                 <div class="detail-item">
-                    <span class="detail-label"><i class="fa-solid fa-calendar-plus"></i>Kitabın icarəyə götürülmə tarixi</span>
+                    <span class="detail-label"><i class="fa-solid fa-calendar-plus"></i>Kitabın icarəyə götürüldüyü tarix</span>
                     <span class="detail-value" id="popupFineBorrowDate">-</span>
                 </div>
 

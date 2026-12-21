@@ -272,14 +272,14 @@ namespace LibraryManagementSystem.Controllers
 
             model.TotalBorrowCount = borrows.Count;
 
-            // foreach hər icarəni ayrı-ayrılıqda yoxlayır: gecikmə gününü hesablayır, icarəni aktiv/keçmiş siyahısına, cəriməni ödənilmiş/ödənilməmiş siyahısına əlavə edir və borcu ümumi məbləğə əlavə edir.
+            // foreach hər icarəni ayrı-ayrılıqda yoxlayır: gecikmə günlərini hesablayır, icarəni aktiv/keçmiş siyahısına, cəriməni ödənilmiş/ödənilməmiş siyahısına əlavə edir və borcu ümumi məbləğə əlavə edir.
             foreach (var borrow in borrows)
             {
-                // Gecikmə günü = qaytarma tarixi (qaytarılmayıbsa bu gün) ilə son tarix arasındakı fərq.
+                // Gecikdiyi günlərin sayı = kitabın fiziki olaraq qaytarıldığı tarix (qaytarılmayıbsa bu gün) ilə qaytarılmalı olduğu son tarix arasındakı fərq.
                 // ?? operatoru sol tərəf null-dırsa sağ tərəfi verir: kitab qaytarılıbsa qaytarma tarixi, qaytarılmayıbsa indiki vaxt götürülür.
                 DateTime endDate = borrow.BorrowReturnDate ?? DateTime.Now;
 
-                // .Date saat hissəsini atır, yalnız günlər müqayisə olunur. İki tarixin fərqi (TimeSpan) .Days ilə gün sayına çevrilir. Math.Max(0, ...) kitab vaxtından əvvəl və ya vaxtında qaytarılanda fərq mənfi çıxmasın və gecikmə 0 olsun deyə istifadə olunur.
+                // .Date saat hissəsini atır, yalnız günlər müqayisə olunur. İki tarixin fərqi (TimeSpan) .Days ilə gün sayına çevrilir. Math.Max(0, ...) kitab vaxtından əvvəl və ya vaxtında qaytarılanda fərq mənfi çıxmasın və gecikmə günlərinin sayı 0 olsun deyə istifadə olunur.
                 int lateDays = Math.Max(0, (endDate.Date - borrow.BorrowDueDate.Date).Days);
 
                 // Bu icarə üçün cədvəl sətrinin məlumatı hazırlanır.

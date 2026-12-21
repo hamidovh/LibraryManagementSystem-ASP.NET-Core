@@ -1,7 +1,7 @@
 ﻿/* ~/wwwroot/AdminControllerJSs/MultiSelect.js: */
 /* Bu MultiSelect.js faylının istifadə olunduğu səhifələr: BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BorrowCreate.cshtml, FineCreate.cshtml. */
 /* Bu MultiSelect.js faylındakı classlara Filter.css faylında CSS verilib. */
-/* Rejimlər: <select multiple> - çoxlu seçim; <select> (multiple YOXDUR) - tək seçim (seçəndə dropdown bağlanır, value-su "" və ya "0" olan option placeholder sayılır və siyahıda göstərilmir). */
+/* Rejimlər: <select multiple> - çoxlu seçim; <select> (multiple YOXDUR) - tək seçim (seçiləndə dropdown bağlanır, value-su "" və ya "0" olan option placeholder sayılır və siyahıda göstərilmir). */
 
 document.addEventListener(`DOMContentLoaded`, () => {
     const selects = document.querySelectorAll(`.multiselect`);
@@ -9,11 +9,11 @@ document.addEventListener(`DOMContentLoaded`, () => {
     selects.forEach((select) => {
         const isSingle = !select.multiple;
 
-        // Select-in ətrafına düymə, axtarış sahəsi və siyahı olan wrapper qurulur:
-        const wrapper = document.createElement(`div`);
-        wrapper.className = `multiselect-wrapper`;
-        wrapper.innerHTML = `
-            <button type="button" class="multiselect-trigger">
+        // Select-ə çoxlu seçim üçün button, axtarış sahəsi və siyahı olan multiselect-container qurulur:
+        const msContainer = document.createElement(`div`);
+        msContainer.className = `multiselect-container`;
+        msContainer.innerHTML = `
+            <button type="button" class="multiselect-btn">
                 <span class="multiselect-value"></span>
                 <i class="fa-solid fa-chevron-down multiselect-arrow"></i>
             </button>
@@ -25,14 +25,14 @@ document.addEventListener(`DOMContentLoaded`, () => {
                 <div class="multiselect-options"></div>
             </div>`;
 
-        select.parentNode.insertBefore(wrapper, select);
-        wrapper.prepend(select);
+        select.parentNode.insertBefore(msContainer, select);
+        msContainer.prepend(select);
         select.classList.add(`multiselect-source`);
 
-        const trigger = wrapper.querySelector(`.multiselect-trigger`);
-        const selectedText = wrapper.querySelector(`.multiselect-value`);
-        const searchInput = wrapper.querySelector(`.multiselect-search-input`);
-        const optionsList = wrapper.querySelector(`.multiselect-options`);
+        const msBtn = msContainer.querySelector(`.multiselect-btn`);
+        const selectedText = msContainer.querySelector(`.multiselect-value`);
+        const searchInput = msContainer.querySelector(`.multiselect-search-input`);
+        const optionsList = msContainer.querySelector(`.multiselect-options`);
 
         // Tək seçimdə value-su boş və ya 0 olan option placeholder sayılır (məsələn, <option value="0">İstifadəçi seçin...</option>):
         function isPlaceholder(option) {
@@ -121,19 +121,19 @@ document.addEventListener(`DOMContentLoaded`, () => {
         }
 
         function closeDropdown() {
-            wrapper.classList.remove(`is-open`);
+            msContainer.classList.remove(`is-open`);
 
             // Axtarış təmizlənir ki, növbəti açılışda bütün siyahı görünsün:
             searchInput.value = ``;
             renderOptions();
         }
 
-        trigger.addEventListener(`click`, () => {
-            if (wrapper.classList.contains(`is-open`)) {
+        msBtn.addEventListener(`click`, () => {
+            if (msContainer.classList.contains(`is-open`)) {
                 closeDropdown();
             }
             else {
-                wrapper.classList.add(`is-open`);
+                msContainer.classList.add(`is-open`);
                 renderOptions();
                 searchInput.focus();
             }
@@ -151,7 +151,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
 
         // Kənara klikləyəndə dropdown bağlanır (başqa dropdown-un düyməsinə klik də kənar kliksayılır, ona görə eyni anda yalnız biri açıq qalır):
         document.addEventListener(`click`, (event) => {
-            if (!wrapper.contains(event.target)) {
+            if (!msContainer.contains(event.target)) {
                 closeDropdown();
             }
         });
@@ -161,7 +161,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
 
         // Filtrasiyadan sonra səhifə yenilənəndə həmin dropdown açıq qalır:
         if (sessionStorage.getItem(`multiselect-open`) === select.name) {
-            wrapper.classList.add(`is-open`);
+            msContainer.classList.add(`is-open`);
             sessionStorage.removeItem(`multiselect-open`);
         }
     });

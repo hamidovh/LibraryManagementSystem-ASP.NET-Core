@@ -99,8 +99,8 @@
                                 data-category-name="@category.CategoryName"
                                 data-category-description="@category.CategoryDescription"
                                 data-category-is-active="@category.CategoryIsActive"
-                                data-category-created-date="@category.CategoryCreatedDate.ToString("dd.MM.yyyy HH:mm")"
-                                data-category-updated-date="@(category.CategoryUpdatedDate.HasValue ? category.CategoryUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")"
+                                data-category-created-date="@category.CategoryCreatedDate.ToString("dd.MM.yyyy")"
+                                data-category-updated-date="@(category.CategoryUpdatedDate.HasValue ? category.CategoryUpdatedDate.Value.ToString("dd.MM.yyyy") : "-")"
                                 data-category-image="@imagePath">
 
                             <i class="fa-solid fa-eye"></i>
@@ -220,7 +220,7 @@
                     </span>
                 </div>
 
-                <div class="detail-item">
+                <div class="detail-item" style="display: none;">
                     <span class="detail-label">
                         <i class="fa-solid fa-circle-check"></i>
                         Status

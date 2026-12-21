@@ -129,9 +129,9 @@
                                 data-borrow-user-username="@borrow.UserUsername"
                                 data-borrow-book-name="@borrow.BookName"
                                 data-borrow-book-isbn="@borrow.BookIsbn"
-                                data-borrow-date="@borrow.BorrowDate.ToString("dd.MM.yyyy HH:mm")"
+                                data-borrow-date="@borrow.BorrowDate.ToString("dd.MM.yyyy")"
                                 data-borrow-due-date="@borrow.BorrowDueDate.ToString("dd.MM.yyyy")"
-                                data-borrow-return-date="@(borrow.BorrowReturnDate.HasValue ? borrow.BorrowReturnDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")"
+                                data-borrow-return-date="@(borrow.BorrowReturnDate.HasValue ? borrow.BorrowReturnDate.Value.ToString("dd.MM.yyyy") : "-")"
                                 data-borrow-status="@borrow.BorrowStatus"
                                 data-borrow-fine="@(borrow.FineAmount.HasValue ? borrow.FineAmount.Value.ToString("0.00") + " AZN" : "-")">
 
@@ -270,7 +270,7 @@
                 <div class="detail-item">
                     <span class="detail-label">
                         <i class="fa-solid fa-calendar-plus"></i>
-                        Kitabın icarəyə götürülmə tarixi
+                        Kitabın icarəyə götürüldüyü tarix
                     </span>
 
                     <span class="detail-value" id="popupBorrowDate">-</span>

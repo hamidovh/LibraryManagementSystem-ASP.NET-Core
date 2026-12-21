@@ -71,7 +71,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label asp-for="SelectedAuthorIds" class="form-label">Müəlliflər:</label>
-                    <select asp-for="SelectedAuthorIds" class="form-select multiselect" multiple data-placeholder="Müəllif seçin...">
+                    <select multiple asp-for="SelectedAuthorIds" class="form-select multiselect" data-placeholder="Müəllif seçin...">
                         @if (authors != null)
                         {
                             foreach (var author in authors)
@@ -85,7 +85,7 @@
 
                 <div class="form-group">
                     <label asp-for="SelectedCategoryIds" class="form-label">Kateqoriyalar:</label>
-                    <select asp-for="SelectedCategoryIds" class="form-select multiselect" multiple data-placeholder="Kateqoriya seçin...">
+                    <select multiple asp-for="SelectedCategoryIds" class="form-select multiselect" data-placeholder="Kateqoriya seçin...">
                         @if (categories != null)
                         {
                             foreach (var category in categories)
@@ -112,8 +112,8 @@
                     <span asp-validation-for="BookFineAmount" class="validation-message"></span>
                 </div>
             </div>
-
-            <div class="form-group form-group-inline">
+            
+            <div class="form-group form-group-inline" style="display: none;">
                 <label asp-for="BookIsActive" class="form-label">Status:</label>
                 <label class="status-checkbox">
                     <input asp-for="BookIsActive" />

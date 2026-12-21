@@ -51,7 +51,7 @@
 .popup-title-area {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
 }
 
 .popup-icon {
@@ -64,7 +64,7 @@
     justify-content: center;
     align-items: center;
     border: 1px solid var(--borderclr);
-    border-radius: 6px;
+    border-radius: 5px;
     font-size: 18px;
 }
 
@@ -130,14 +130,13 @@
     align-items: center;
     margin-bottom: auto;
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
 }
 
 .popup-content-image {
     width: 100%;
     height: 100%;
-    /* object-fit: cover;*/
     display: none;
 }
 
@@ -179,7 +178,7 @@
     color: var(--copyrightsclr);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-right: auto;
     font-size: 12px;
     font-weight: 600;
@@ -211,7 +210,7 @@
     margin: 0;
     padding: 10px;
     border: 1px solid var(--borderclr);
-    border-radius: 6px;
+    border-radius: 5px;
     text-align: left;
     font-size: 12px;
     line-height: 1.8;

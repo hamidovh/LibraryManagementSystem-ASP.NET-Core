@@ -236,7 +236,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             bool noImageChange = (model.ImageFile is null || model.ImageFile.Length == 0) && !model.DeleteImage;
 
-            bool isNotChanged = string.Equals(category.CategoryName, model.CategoryName, StringComparison.Ordinal) && string.Equals(category.CategoryDescription ?? string.Empty, model.CategoryDescription ?? string.Empty, StringComparison.Ordinal) && category.CategoryIsActive == model.CategoryIsActive && noImageChange;
+            bool isNotChanged = string.Equals(category.CategoryName, model.CategoryName, StringComparison.Ordinal) && string.Equals(category.CategoryDescription ?? string.Empty, model.CategoryDescription ?? string.Empty, StringComparison.Ordinal) && noImageChange;
 
             if (isNotChanged)
             {

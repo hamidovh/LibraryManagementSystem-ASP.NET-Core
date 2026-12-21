@@ -1,19 +1,34 @@
 ﻿@* ~/Views/Home/HomeIndex.cshtml: *@
 
+@* Bu sətir aşağıda istifadə olunan CategoryVM, AuthorVM və PaginationVM class-larını çağırmağa imkan verir: *@
 @using LibraryManagementSystem.Models.ViewModels
+
+@* @model View-ya Controller-dən hansı tipdə data gələcəyini bildirir. HomeController-dəki HomeIndex action-ı View(bookList) ilə bu View-ya bookList-i göndərir və bookList @model-in gətirdiyi tipdədir (yəni, BookVM siyahısıdır). View-da @model-in gətirdiyi tipdə olan dataya Model sözü ilə müraciət olunur. *@
 @model List<LibraryManagementSystem.Models.ViewModels.BookVM>
 
+@* @{ } blokunun içində C# kodları yazılır. Burada elan olunan variable-lar aşağıdakı HTML hissəsində istifadə olunurlar. *@
 @{
     Layout = "_Layout";
     ViewData["Title"] = "Əsas Səhifə";
+
+    // Controller-dən ViewBag ilə gələn dəyərlər data type-sızdır (View onların type-ını bilmir). as solundakı ViewBag ilə gələn dəyəri sağındakı tipə çevirir, çevirmək mümkün olmasa nəticə null olur. ?? operatoru solundakı dəyər null-dırsa sağındakı dəyəri verir, yəni burada ViewBag.Categories null gələrsə boş siyahı götürülür. Nəticədə aşağıdakı categories.Any() və foreach null xətası verə bilmir.
     var categories = ViewBag.Categories as List<CategoryVM> ?? new List<CategoryVM>();
+
+    // int? null ola bilən int-dir - kateqoriya seçilməyibsə selectedCategoryId null olur, seçilibsə seçilmiş kateqoriyanın ID-sini saxlayır:
     var selectedCategoryId = ViewBag.SelectedCategoryId as int?;
+
+    // Seçilmiş kateqoriyanın adı səhifənin başlığındakı breadcrumb-da göstərilməlidir, ona görə siyahıdan seçilmiş kateqoriya tapılır. FirstOrDefault() şərti ödəyən ilk elementi qaytarır, şərti ödəyən element tapılmasa null qaytarır. Mötərizənin içindəki yazılış => lambda ifadəsidir, siyahıdakı hər c kateqoriyası üçün "c-nin CategoryId-si seçilmiş ID-yə bərabərdirmi" şərtini yoxlayan qısa funksiyadır. Kateqoriya seçilməyibsə heç bir kateqoriya şərtə uyğun gəlmir və nəticə null olur:
     var selectedCategory = categories.FirstOrDefault(c => c.CategoryId == selectedCategoryId);
+
     var authors = ViewBag.Authors as List<AuthorVM> ?? new List<AuthorVM>();
     var selectedAuthorId = ViewBag.SelectedAuthorId as int?;
     var selectedAuthor = authors.FirstOrDefault(a => a.AuthorId == selectedAuthorId);
+
+    // Cari səhifə nömrəsi və ümumi səhifə sayı (HomeController bu dəyərləri ViewBag-ə yazır, ona görə null yoxlaması lazım deyil) - aşağıda Pagination üçün istifadə olunurlar:
     int currentPage = ViewBag.CurrentPage;
     int totalPages = ViewBag.TotalPages;
+
+    // Axtarış mətni (axtarış edilməyibsə null) - Sidebar-dakı linklərə əlavə olunur ki, kateqoriya və ya müəllif seçiləndə axtarış mətni itməsin:
     string? search = ViewBag.Search;
 }
 

@@ -20,7 +20,7 @@
     width: 100%;
     max-width: 260px;
     background-color: var(--hoverclr);
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .sidebar-header {
@@ -141,7 +141,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .breadcrumb-item {
@@ -162,7 +162,7 @@
 .breadcrumb-item + .breadcrumb-item::before {
     content: "/";
     color: var(--plclr);
-    margin-right: 8px;
+    margin-right: 10px;
 }
 
 .books {
@@ -180,7 +180,7 @@
     align-items: center;
     padding: 20px;
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
     transition: 500ms all;
 }
 
@@ -193,7 +193,7 @@
     width: 135px;
     height: 205px;
     min-height: 205px;
-    border-radius: 3px;
+    border-radius: 5px;
     transition: 500ms all;
 }
 
@@ -261,7 +261,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     padding: 10px 15px;
     border-radius: 5px;
     text-decoration: none;

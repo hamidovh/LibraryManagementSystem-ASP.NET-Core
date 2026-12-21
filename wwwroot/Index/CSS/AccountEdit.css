@@ -8,7 +8,7 @@
     margin: 0 auto;
     padding: 30px;
     border: 1px solid var(--borderclr);
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .edit-section + .edit-section {

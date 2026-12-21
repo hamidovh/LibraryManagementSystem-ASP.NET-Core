@@ -205,7 +205,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @Model.UserRegistrationDate.ToString("dd.MM.yyyy HH:mm")
+                            @Model.UserRegistrationDate.ToString("dd.MM.yyyy")
                         </span>
                     </div>
 
@@ -216,7 +216,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @(Model.UserUpdatedDate.HasValue ? Model.UserUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")
+                            @(Model.UserUpdatedDate.HasValue ? Model.UserUpdatedDate.Value.ToString("dd.MM.yyyy") : "-")
                         </span>
                     </div>
                 </div>

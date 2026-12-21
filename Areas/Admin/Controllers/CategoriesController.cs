@@ -130,8 +130,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             var category = new TblCategory
             {
                 CategoryName = model.CategoryName,
-                CategoryDescription = model.CategoryDescription,
-                CategoryIsActive = model.CategoryIsActive
+                CategoryDescription = model.CategoryDescription
             };
 
             string? newFileName = null;
@@ -257,7 +256,6 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             category.CategoryName = model.CategoryName;
             category.CategoryDescription = model.CategoryDescription;
-            category.CategoryIsActive = model.CategoryIsActive;
             category.CategoryUpdatedDate = DateTime.Now;
 
             var oldImage = category.TblCategoryImages.OrderBy(i => i.ImageSortOrder).FirstOrDefault();

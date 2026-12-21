@@ -22,6 +22,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
     const popupFineBorrowDate = document.getElementById(`popupFineBorrowDate`);
     const popupFineBorrowDueDate = document.getElementById(`popupFineBorrowDueDate`);
     const popupFineBorrowReturnDate = document.getElementById(`popupFineBorrowReturnDate`);
+    const popupFineLateDays = document.getElementById(`popupFineLateDays`);
     // POPUP ELEMENTS END
 
     // DETAILSBUTTON START
@@ -43,6 +44,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
             const borrowDate = button.dataset.fineBorrowDate;
             const borrowDueDate = button.dataset.fineBorrowDueDate;
             const borrowReturnDate = button.dataset.fineBorrowReturnDate;
+            const lateDays = button.dataset.fineLateDays
             // BUTTON DATA END
 
             // POPUP TEXT DATA START
@@ -74,6 +76,8 @@ document.addEventListener(`DOMContentLoaded`, () => {
             popupFineBorrowDate.textContent = borrowDate || `-`;
             popupFineBorrowDueDate.textContent = borrowDueDate || `-`;
             popupFineBorrowReturnDate.textContent = borrowReturnDate || `-`;
+            //LateDays:
+            popupFineLateDays.textContent = lateDays || 0;
             // POPUP TEXT DATA END
 
             // Popup açılır:

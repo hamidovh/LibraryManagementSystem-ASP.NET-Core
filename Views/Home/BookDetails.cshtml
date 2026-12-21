@@ -1,11 +1,14 @@
 ﻿@* ~/Views/Home/BookDetails.cshtml: *@
 
+@* HomeController-dəki BookDetails action-ı View(model) ilə bir BookVM object-i göndərir (yalnız bir kitab), ona görə burada List yox, birbaşa BookVM yazılır və Model bir kitabın məlumatlarıdır. *@
 @model LibraryManagementSystem.Models.ViewModels.BookVM
 
 @{
     Layout = "_Layout";
     ViewData["Title"] = Model.BookName;
+    // Kitabın stokda olub-olmadığı (true/false) HomeController-də hesablanıb ViewBag.InStock-a yazılıb. Burada o birbaşa bool variable-ına verilir:
     bool inStock = ViewBag.InStock;
+    // Kitabın şəkilləri siyahıya çevrilir. HomeController-də şəkillər ImageSortOrder-ə görə sıralanıb, ona görə siyahının birinci şəkli əsas şəkildir:
     var images = Model.TblBookImages.ToList();
 }
 
@@ -24,6 +27,7 @@
     <div class="details-main">
         <div class="details-gallery">
             <div class="details-image">
+                @* FirstOrDefault() siyahının birinci şəklini qaytarır, şəkil yoxdursa null qaytarır. ? solundakı dəyər null-dırsa xəta atmır, sağdakı ImagePath-a da keçmir və nəticə null olur; null deyilsə şəklin ImagePath-ını (fayl adını) verir. Fayl wwwroot/Uploads qovluğundadır. *@
                 <img src="~/Uploads/@(images.FirstOrDefault()?.ImagePath)" alt="@Model.BookName" id="detailsImage" />
             </div>
         </div>
@@ -33,6 +37,7 @@
 
             <p class="details-authors">@string.Join(", ", Model.Authors.Select(a => $"{a.AuthorName} {a.AuthorSurname}"))</p>
 
+            @* inStock true-dursa "Stokda var", false-dursa "Stokda yoxdur" yazısı göstərilir (stokun hesablanması HomeController-dədir): *@
             @if (inStock)
             {
                 <span class="details-status available">
@@ -62,6 +67,7 @@
                 <div class="details-fact">
                     <dt>Kateqoriyalar</dt>
                     <dd class="details-tags">
+                        @* Kitabın hər kateqoriyası üçün link yaradılır. Linkə klik edəndə ana səhifə həmin kateqoriya seçilmiş halda açılır (asp-route-categoryId HomeIndex action-ının categoryId parametrinə dəyər verir). *@
                         @foreach (var category in Model.Categories)
                         {
                             <a asp-controller="Home" asp-action="HomeIndex" asp-route-categoryId="@category.CategoryId" class="details-tag">@category.CategoryName</a>

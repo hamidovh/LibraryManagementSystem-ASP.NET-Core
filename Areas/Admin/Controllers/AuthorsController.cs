@@ -143,8 +143,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             {
                 AuthorName = model.AuthorName,
                 AuthorSurname = model.AuthorSurname,
-                AuthorInfo = model.AuthorInfo,
-                AuthorIsActive = model.AuthorIsActive
+                AuthorInfo = model.AuthorInfo
             };
 
             string? newFileName = null;
@@ -282,7 +281,6 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             author.AuthorName = model.AuthorName;
             author.AuthorSurname = model.AuthorSurname;
             author.AuthorInfo = model.AuthorInfo;
-            author.AuthorIsActive = model.AuthorIsActive;
             author.AuthorUpdatedDate = DateTime.Now;
 
             // Müəllifin hazırkı ilk şəkli tapılır:

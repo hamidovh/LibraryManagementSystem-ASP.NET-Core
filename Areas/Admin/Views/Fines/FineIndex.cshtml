@@ -91,6 +91,8 @@
             {
                 string statusClass = fine.FineIsPaid ? "active" : "overdue";
                 bool isAutoFine = fine.FineReason == "Gecikir" && !fine.BorrowReturnDate.HasValue;
+                DateTime endDate = fine.BorrowReturnDate ?? DateTime.Now;
+                int lateDays = Math.Max(0, (endDate.Date - fine.BorrowDueDate.Date).Days);
                 @* CONTENT-CARD START *@
                 <div class="content-card">
                     @* CONTENT-INFO START *@
@@ -114,6 +116,11 @@
                             <span class="content-user-count">
                                 <i class="fa-solid fa-circle-exclamation"></i>
                                 @fine.FineReason — @fine.FineAmount.ToString("0.00") AZN
+                            </span>
+
+                            <span class="content-user-count">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                                Gecikdiyi günlərin sayı: @lateDays
                             </span>
                         </div>
                         @* CONTENT-NAME-AREA END *@
@@ -139,8 +146,9 @@
                                 data-fine-status="@fine.FineStatus"
                                 data-fine-payment-date="@(fine.FinePaymentDate.HasValue ? fine.FinePaymentDate.Value.ToString("dd.MM.yyyy") : "-")"
                                 data-fine-borrow-date="@fine.BorrowDate.ToString("dd.MM.yyyy")"
-                                data-fine-borrow-due-date="@fine.BorrowDueDate.ToString("dd.MM.yyyy")"
-                                data-fine-borrow-return-date="@(fine.BorrowReturnDate.HasValue ? fine.BorrowReturnDate.Value.ToString("dd.MM.yyyy") : "-")">
+                                data-fine-borrow-due-date="@fine.BorrowDueDate.ToString("dd.MM.yyyy")"                                
+                                data-fine-borrow-return-date="@(fine.BorrowReturnDate.HasValue ? fine.BorrowReturnDate.Value.ToString("dd.MM.yyyy") : "-")"
+                                data-fine-late-days="@lateDays">
 
                             <i class="fa-solid fa-eye"></i>
 
@@ -284,6 +292,15 @@
                 <div class="detail-item">
                     <span class="detail-label"><i class="fa-solid fa-calendar-check"></i>Kitabın qaytarıldığı tarix</span>
                     <span class="detail-value" id="popupFineBorrowReturnDate">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        Gecikdiyi günlərin sayı
+                    </span>
+
+                    <span class="detab-value" id="popupFineLateDays">-</span>
                 </div>
             </div>
             @* POPUP-DETAILS END *@

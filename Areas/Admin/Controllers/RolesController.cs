@@ -127,8 +127,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // Yeni TblRole entity-si yaradılır:
             var role = new TblRole
             {
-                RoleName = model.RoleName,
-                RoleIsActive = model.RoleIsActive
+                RoleName = model.RoleName
             };
 
             // Rol DB-ə əlavə olunur:
@@ -248,7 +247,6 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             // Əsas rol məlumatları yenilənir:
             role.RoleName = model.RoleName;
-            role.RoleIsActive = model.RoleIsActive;
             role.RoleUpdatedDate = DateTime.Now;
 
             try

@@ -18,6 +18,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
     const popupBorrowDueDate = document.getElementById(`popupBorrowDueDate`);
     const popupBorrowReturnDate = document.getElementById(`popupBorrowReturnDate`);
     const popupBorrowStatus = document.getElementById(`popupBorrowStatus`);
+    const popupBorrowLateDays = document.getElementById(`popupBorrowLateDays`);
     const popupBorrowFine = document.getElementById(`popupBorrowFine`);
     // POPUP ELEMENTS END
 
@@ -36,6 +37,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
             const dueDate = button.dataset.borrowDueDate;
             const returnDate = button.dataset.borrowReturnDate;
             const status = button.dataset.borrowStatus;
+            const lateDays = button.dataset.borrowLateDays
             const fine = button.dataset.borrowFine;
             // BUTTON DATA END
 
@@ -66,6 +68,8 @@ document.addEventListener(`DOMContentLoaded`, () => {
             else {
                 popupBorrowStatus.classList.add(`deactive`);
             }
+            // LateDays:
+            popupBorrowLateDays.textContent = lateDays || 0;
             // Fine:
             popupBorrowFine.textContent = fine || `-`;
             // POPUP TEXT DATA END

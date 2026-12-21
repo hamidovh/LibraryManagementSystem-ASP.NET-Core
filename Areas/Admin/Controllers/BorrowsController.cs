@@ -189,7 +189,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return View(model);
             }
 
-            // İstifadəçi mövcud və aktiv olmalıdır:
+            // İstifadəçi mövcud olmalıdır:
             bool userOk = await _context.TblUsers.AnyAsync(u => u.UserId == model.UserId);
 
             if (!userOk)

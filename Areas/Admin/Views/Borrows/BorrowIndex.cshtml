@@ -87,6 +87,9 @@
                     _ => "deactive"
                 };
 
+                DateTime endDate = borrow.BorrowReturnDate ?? DateTime.Now;
+                int lateDays = Math.Max(0, (endDate.Date - borrow.BorrowDueDate.Date).Days);
+
                 @* CONTENT-CARD START *@
                 <div class="content-card">
                     @* CONTENT-INFO START *@
@@ -111,6 +114,11 @@
                                 <i class="fa-solid fa-calendar-day"></i>
                                 Kitabın qaytarılmalı olduğu son tarix: @borrow.BorrowDueDate.ToString("dd.MM.yyyy")
                             </span>
+
+                            <span class="content-user-count">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                                Gecikdiyi günlərin sayı: @lateDays
+                            </span>
                         </div>
                         @* CONTENT-NAME-AREA END *@
                     </div>
@@ -130,9 +138,10 @@
                                 data-borrow-book-name="@borrow.BookName"
                                 data-borrow-book-isbn="@borrow.BookIsbn"
                                 data-borrow-date="@borrow.BorrowDate.ToString("dd.MM.yyyy")"
-                                data-borrow-due-date="@borrow.BorrowDueDate.ToString("dd.MM.yyyy")"
+                                data-borrow-due-date="@borrow.BorrowDueDate.ToString("dd.MM.yyyy")"                                
                                 data-borrow-return-date="@(borrow.BorrowReturnDate.HasValue ? borrow.BorrowReturnDate.Value.ToString("dd.MM.yyyy") : "-")"
                                 data-borrow-status="@borrow.BorrowStatus"
+                                data-borrow-late-days="@lateDays"
                                 data-borrow-fine="@(borrow.FineAmount.HasValue ? borrow.FineAmount.Value.ToString("0.00") + " AZN" : "-")">
 
                             <i class="fa-solid fa-eye"></i>
@@ -305,6 +314,15 @@
                             -
                         </span>
                     </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        Gecikdiyi günlərin sayı
+                    </span>
+
+                    <span class="detail-value" id="popupBorrowLateDays">-</span>
                 </div>
 
                 <div class="detail-item">

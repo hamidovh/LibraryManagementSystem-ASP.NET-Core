@@ -103,7 +103,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             }).ToListAsync();
 
             // Filtr dropdownu üçün rollar:
-            ViewBag.FilterRoles = await _context.TblRoles.Where(r => r.RoleIsActive || roleIds.Contains(r.RoleId)).OrderBy(r => r.RoleName).ToListAsync();
+            ViewBag.FilterRoles = await _context.TblRoles.OrderBy(r => r.RoleName).ToListAsync();
             ViewBag.SelectedRoleIds = roleIds;
 
             // Məlumatlar Viewa ötürülür:
@@ -116,10 +116,10 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             return View(userList);
         }
 
-        // Create/Edit səhifələrində rolların siyahısı doldurulur (keepRoleId: deaktiv olsa belə siyahıda qalmalı olan (istifadəçinin hazırkı) rolun ID-si):
-        private async Task LoadRoles(int? keepRoleId = null)
+        // Create/Edit səhifələrində rolların siyahısı doldurulur:
+        private async Task LoadRoles()
         {
-            ViewBag.Roles = await _context.TblRoles.Where(r => r.RoleIsActive || r.RoleId == keepRoleId).OrderBy(r => r.RoleName).ToListAsync();
+            ViewBag.Roles = await _context.TblRoles.OrderBy(r => r.RoleName).ToListAsync();
         }
 
         // Formdan gələn mətn sahələri təmizlənir:
@@ -138,15 +138,14 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
         // Rolun seçilə bilən olması və 4 UNIQUE sahənin başqa istifadəçiyə aid olmaması yoxlanılır (xətalar ModelState-ə əlavə olunur).
         // ignoreUserId: Edit zamanı istifadəçinin öz qeydi yoxlamadan çıxarılır (Create-də 0, çünki ID-lər 1-dən başlayır).
-        // currentRoleId: Edit zamanı istifadəçinin hazırkı rolu deaktiv olsa belə seçilə bilər.
-        private async Task ValidateUserFields(UserVM model, int ignoreUserId = 0, int? currentRoleId = null)
+        private async Task ValidateUserFields(UserVM model, int ignoreUserId = 0)
         {
             bool isEdit = ignoreUserId != 0;
 
-            bool roleOk = await _context.TblRoles.AnyAsync(r => r.RoleId == model.RoleId && (r.RoleIsActive || r.RoleId == currentRoleId));
+            bool roleOk = await _context.TblRoles.AnyAsync(r => r.RoleId == model.RoleId);
             if (!roleOk)
             {
-                ModelState.AddModelError(nameof(model.RoleId), "Seçilmiş rol mövcud deyil və ya deaktivdir!");
+                ModelState.AddModelError(nameof(model.RoleId), "Seçilmiş rol mövcud deyil!");
             }
 
             if (await _context.TblUsers.AnyAsync(u => u.UserPersonalNo == model.UserPersonalNo && u.UserId != ignoreUserId))
@@ -223,7 +222,6 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 UserPhoneNo = model.UserPhoneNo,
                 UserAddress = model.UserAddress,
                 UserUsername = model.UserUsername,
-                UserIsActive = model.UserIsActive,
                 RoleId = model.RoleId
             };
 
@@ -283,8 +281,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 RoleId = user.RoleId
             };
 
-            // İstifadəçinin hazırkı rolu deaktiv olsa belə siyahıda qalır:
-            await LoadRoles(user.RoleId);
+            LoadRoles();
             return View(model);
         }
 
@@ -316,7 +313,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             {
                 model.UserRegistrationDate = user.UserRegistrationDate;
                 model.UserUpdatedDate = user.UserUpdatedDate;
-                await LoadRoles(user.RoleId);
+                await LoadRoles();
                 return View(model);
             }
 
@@ -336,17 +333,17 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return await Redisplay();
             }
 
-            // Admin öz rolunu dəyişə və ya özünü deaktiv edə bilməz (panelə girişini itirməsin deyə):
+            // Admin öz rolunu dəyişə bilməz (panelə girişini itirməsin deyə):
             int currentUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            if (id == currentUserId && (model.RoleId != user.RoleId)) //if (id == currentUserId && (model.RoleId != user.RoleId || !model.UserIsActive))
+            if (id == currentUserId && model.RoleId != user.RoleId)
             {
                 ModelState.AddModelError(string.Empty, "Öz rolunuzu dəyişə və ya özünüzü deaktiv edə bilməzsiniz!");
                 return await Redisplay();
             }
 
             // Rol və 4 UNIQUE sahə yoxlanılır (istifadəçinin öz qeydi çıxarılır):
-            await ValidateUserFields(model, id, user.RoleId);
+            await ValidateUserFields(model, id);
 
             if (!ModelState.IsValid)
             {
@@ -363,7 +360,6 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             user.UserPhoneNo = model.UserPhoneNo;
             user.UserAddress = model.UserAddress;
             user.UserUsername = model.UserUsername;
-            user.UserIsActive = model.UserIsActive;
             user.RoleId = model.RoleId;
             user.UserUpdatedDate = DateTime.Now;
 

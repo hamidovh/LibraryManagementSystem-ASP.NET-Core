@@ -90,11 +90,6 @@ document.addEventListener(`DOMContentLoaded`, () => {
                     if (isSingle) {
                         option.selected = true; // Tək seçimdə əvvəlki seçim özü silinir.
                         closeDropdown();
-
-                        // Seçimdən sonra xəta mesajı (varsa) yox olsun deyə jQuery Validation yenidən yoxlayır:
-                        if (window.jQuery && window.jQuery.fn.valid) {
-                            window.jQuery(select).valid();
-                        }
                     }
                     else {
                         option.selected = !option.selected;

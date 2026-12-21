@@ -117,7 +117,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @Model.RoleCreatedDate.ToString("dd.MM.yyyy HH:mm")
+                            @Model.RoleCreatedDate.ToString("dd.MM.yyyy")
                         </span>
                     </div>
 
@@ -128,7 +128,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @(Model.RoleUpdatedDate.HasValue ? Model.RoleUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")
+                            @(Model.RoleUpdatedDate.HasValue ? Model.RoleUpdatedDate.Value.ToString("dd.MM.yyyy") : "-")
                         </span>
                     </div>
                 </div>

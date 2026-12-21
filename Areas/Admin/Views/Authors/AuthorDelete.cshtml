@@ -153,7 +153,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @Model.AuthorCreatedDate.ToString("dd.MM.yyyy HH:mm")
+                            @Model.AuthorCreatedDate.ToString("dd.MM.yyyy")
                         </span>
                     </div>
 
@@ -164,7 +164,7 @@
                         </span>
 
                         <span class="detail-value">
-                            @(Model.AuthorUpdatedDate.HasValue ? Model.AuthorUpdatedDate.Value.ToString("dd.MM.yyyy HH:mm") : "-")
+                            @(Model.AuthorUpdatedDate.HasValue ? Model.AuthorUpdatedDate.Value.ToString("dd.MM.yyyy") : "-")
                         </span>
                     </div>
                 </div>

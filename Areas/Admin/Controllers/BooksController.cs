@@ -105,10 +105,9 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 Categories = b.Categories.ToList()
             }).ToListAsync();
 
-            // Filtr dropdown-ları üçün siyahılar (yalnız aktiv müəllif və kateqoriyalar):
-            ViewBag.FilterAuthors = await _context.TblAuthors.Where(a => a.AuthorIsActive).OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorSurname).ToListAsync();
-            ViewBag.FilterCategories = await _context.TblCategories.Where(c => c.CategoryIsActive).OrderBy(c => c.CategoryName).ToListAsync();
-            // Deaktiv bir müəllif və ya kateqoriya URL-dəki authorIds/categoryIds ilə gəlsə filtr yenə işləyər, sadəcə dropdown-da görünməz.
+            // Filtr dropdown-ları üçün siyahılar:
+            ViewBag.FilterAuthors = await _context.TblAuthors.OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorSurname).ToListAsync();
+            ViewBag.FilterCategories = await _context.TblCategories.OrderBy(c => c.CategoryName).ToListAsync();
 
             // Məlumatlar Viewa ötürülür:
             ViewBag.SelectedAuthorIds = authorIds;
@@ -122,15 +121,11 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             return View(bookList);
         }
 
-        // Create/Edit səhifələrində müəllif və kateqoriya siyahıları doldurulur (yüklənir) (keep...Ids: deaktiv olsalar belə siyahıda qalmalı olan (kitabın hazırkı) müəllif/kateqoriya ID-ləri):
-        private async Task LoadAuthorsAndCategories(IEnumerable<int>? keepAuthorIds = null, IEnumerable<int>? keepCategoryIds = null)
+        // Create/Edit səhifələrində müəllif və kateqoriya siyahıları doldurulur:
+        private async Task LoadAuthorsAndCategories()
         {
-            var authorIds = keepAuthorIds?.ToList() ?? new List<int>();
-            var categoryIds = keepCategoryIds?.ToList() ?? new List<int>();
-
-            ViewBag.Authors = await _context.TblAuthors.Where(a => a.AuthorIsActive || authorIds.Contains(a.AuthorId)).OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorSurname).ToListAsync();
-
-            ViewBag.Categories = await _context.TblCategories.Where(c => c.CategoryIsActive || categoryIds.Contains(c.CategoryId)).OrderBy(c => c.CategoryName).ToListAsync();
+            ViewBag.Authors = await _context.TblAuthors.OrderBy(a => a.AuthorName).ThenBy(a => a.AuthorSurname).ToListAsync();
+            ViewBag.Categories = await _context.TblCategories.OrderBy(c => c.CategoryName).ToListAsync();
         }
 
         // GET: Admin/Books/BookCreate
@@ -186,8 +181,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 BookIsbn = model.BookIsbn,
                 BookAbout = model.BookAbout,
                 BookStockQuantity = model.BookStockQuantity,
-                BookFineAmount = model.BookFineAmount,
-                BookIsActive = model.BookIsActive
+                BookFineAmount = model.BookFineAmount
             };
 
             // Seçilmiş müəlliflər tapılır:
@@ -263,8 +257,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 SelectedCategoryIds = book.Categories.Select(c => c.CategoryId).ToList()
             };
 
-            // Kitabın hazırkı müəllif/kateqoriyası deaktiv olsa belə siyahıda qalır:
-            await LoadAuthorsAndCategories(model.SelectedAuthorIds, model.SelectedCategoryIds);
+            await LoadAuthorsAndCategories();
             return View(model);
         }
 
@@ -297,7 +290,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 model.BookCreatedDate = book.BookCreatedDate;
                 model.BookUpdatedDate = book.BookUpdatedDate;
                 model.TblBookImages = book.TblBookImages.OrderBy(i => i.ImageSortOrder).ToList();
-                await LoadAuthorsAndCategories(book.Authors.Select(a => a.AuthorId), book.Categories.Select(c => c.CategoryId));
+                await LoadAuthorsAndCategories();
                 return View(model);
             }
 
@@ -358,32 +351,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             book.BookAbout = model.BookAbout;
             book.BookStockQuantity = model.BookStockQuantity;
             book.BookFineAmount = model.BookFineAmount;
-            book.BookIsActive = model.BookIsActive;
             book.BookUpdatedDate = DateTime.Now;
-
-            /*// Mövcud müəllif əlaqələri təmizlənir, daha sonra müəllif əlaqələri yenilənir:
-            book.Authors.Clear();
-            // Yeni seçilmiş müəlliflər əlavə edilir:
-            if (newAuthorIds.Any())
-            {
-                var selectedAuthors = await _context.TblAuthors.Where(a => newAuthorIds.Contains(a.AuthorId)).ToListAsync();
-                foreach (var author in selectedAuthors)
-                {
-                    book.Authors.Add(author);
-                }
-            }
-
-            // Mövcud kateqoriya əlaqələri təmizlənir, daha sonra kateqoriya əlaqələri yenilənir:
-            book.Categories.Clear();
-            // Yeni seçilmiş kateqoriyalar əlavə edilir:
-            if (newCategoryIds.Any())
-            {
-                var selectedCategories = await _context.TblCategories.Where(c => newCategoryIds.Contains(c.CategoryId)).ToListAsync();
-                foreach (var category in selectedCategories)
-                {
-                    book.Categories.Add(category);
-                }
-            }*/
 
             // Seçilməyən müəlliflər silinir:
             foreach (var author in book.Authors.Where(a => !newAuthorIds.Contains(a.AuthorId)).ToList())

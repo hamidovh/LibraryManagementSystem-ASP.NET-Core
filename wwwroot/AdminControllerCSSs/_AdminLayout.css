@@ -126,11 +126,6 @@
 .sidebar-menu-text:hover {
     text-decoration: underline;
 }
-
-.sidebar-menu-item-link:hover .sidebar-menu-text,
-.sidebar-menu-item-link.active .sidebar-menu-text {
-    text-decoration: underline;
-}
 /* SIDEBAR-MENU END */
 /* SIDEBAR-LEFT END */
 

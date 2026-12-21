@@ -52,11 +52,13 @@
                 <input type="text" class="sidebar-search-input" placeholder="Axtar..." autocomplete="off" />
             </div>
 
+            @* Kateqoriya siyahısı: Any() siyahıda ən azı bir element olub-olmadığını yoxlayır. Varsa foreach ilə hər kateqoriya üçün bir sətir yaradılır, yoxdursa kod aşağıdakı else hissəsinə düşür. foreach siyahıdakı elementləri bir-bir götürür, hər li-də category həmin anki kateqoriyadır. *@
             <ul class="sidebar-list">
                 @if (categories.Any())
                 {
                     foreach (var category in categories)
                     {
+                        @* asp-controller, asp-action və asp-route-xxx atributları Tag Helper-lərdir: ASP.NET Core bunlara baxıb linkin ünvanını (href) özü yaradır. Bu link /Home/HomeIndex?categoryId=&authorId=&search= kimi ola bilər. asp-route-xxx HomeIndex action-ının xxx parametrinə dəyər ötürür, dəyəri null olan parametr linkə yazılmır. Kateqoriya linkində seçilmiş müəllif (authorId) və axtarış (search) da saxlanılır ki, kateqoriya dəyişəndə digər filtrlər itməsin. page parametri verilmir, ona görə də filtr dəyişəndə 1-ci səhifə açılır. class atributundakı @(şərt ? "active" : "") ternary operatordur: şərt doğrudursa hazırda seçilmiş kateqoriyanın linkinə "active" class-ı əlavə olunur və o fərqli görünür, şərt yanlışdırsa heç nə baş vermir. *@
                         <li class="sidebar-list-item">
                             <a asp-controller="Home" asp-action="HomeIndex" asp-route-categoryId="@category.CategoryId" asp-route-authorId="@selectedAuthorId" asp-route-search="@search" class="sidebar-list-item-link @(category.CategoryId == selectedCategoryId ? "active" : "")">
                                 @category.CategoryName
@@ -125,11 +127,13 @@
             }
         </h2>
 
+        @* Kitablar: Model HomeController-dən gələn BookVM siyahısıdır. foreach hər kitab üçün bir kart yaradır. *@
         <div class="books">
             @foreach (var book in Model)
             {
                 <div class="book-card">
                     <a asp-controller="Home" asp-action="BookDetails" asp-route-id="@book.BookId" title="@book.BookName">
+                        @* Kitabın şəkli wwwroot/Uploads qovluğundadır, CurrentImagePath kitabın ilk şəklinin fayl adıdır (HomeController-də ImageSortOrder-ə görə seçilir). *@
                         <img src="~/Uploads/@book.CurrentImagePath" alt="@book.BookName" class="book-image" />
                     </a>
 
@@ -161,6 +165,7 @@
             }
         </div>
 
+        @* <partial> Views/Shared/_Pagination.cshtml Partial View-nu buraya yerləşdirir və ona model göndərir. Göndərilən model PaginationVM object-idir. new PaginationVM { } yazılışında class-ın property-lərinə elə yaradılarkən dəyər verilir: CurrentPage və TotalPages yuxarıda ViewBag-dən götürülmüş cari səhifə və ümumi səhifə sayıdır. PageUrl hər səhifə nömrəsi üçün (p) həmin səhifənin linkini qaytaran funksiyadır. Url.Action() kodla link yaradır (asp-action atributunun C# kodundakı qarşılığıdır). Linkə səhifə nömrəsi ilə yanaşı seçilmiş kateqoriya, müəllif və axtarış mətni də yazılır ki, səhifələri dəyişəndə filtrlər itməsin. *@
         <partial name="_Pagination" model="@(new PaginationVM
         {
             CurrentPage = currentPage,

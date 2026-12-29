@@ -1,33 +1,59 @@
 ﻿/* ~/wwwroot/Index/CSS/Reset.css */
-/* Reset.css-in istifadə olunduğu səhifələr: _Layout.cshtml, _LoginLayout.cshtml, _AdminLayout.cshtml. */
+/* Reset.css-in istifadə olunduğu səhifələr: _Layout.cshtml, _AdminLayout.cshtml. */
 
 /* RESET CSS START */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 :root {
-    --bcgclr: #30303a; /* #fff; */
-    --txtclr: #fff; /* #000; */
-    --primaryclr: #45454e; /* #e4e6ec; */
-    --hoverclr: #252536; /* #f4f5f8; */
-    --cardhoverclr: #29293a; /* #eef0f5; */
-    --plclr: #bdbdc5; /* #5c5c68; */
-    --borderclr: rgba(255, 255, 255, 0.08); /* rgba(0, 0, 0, 0.08); */
-    --borderhoverclr: rgba(255, 255, 255, 0.16); /* rgba(0, 0, 0, 0.16); */
-    --sliderclr: rgba(0, 0, 0, 0.4); /* rgba(255, 255, 255, 0.4); */
-    --sliderhoverclr: rgba(0, 0, 0, 0.8); /* rgba(255, 255, 255, 0.8); */
-    --copyrightsclr: #888894; /* #6e6e7a; */
-    --labelclr: #7f7f8b; /* #7a7a86; */
-    --popuplabelclr: #858591; /* #70707c; */
-    --popupcloseclr: #8f8f9a; /* #6a6a76; */
-    --popiconclr: #777783; /* #80808c; */
-    --popdetailvalue: #e0e0e5; /* #2a2a34; */
-    --popisactive: #8fc49d; /* #2e7d46; */
-    --popisdeactive: #aaaab4; /* #6b6b76; */
-    --btneditclr: #c6c6d0; /* #3a3a46; */
-    --btndeleteclr: #d99797; /* #c0392b; */
-    --btndeletehoverclr: #efb0b0; /* #a02c20; */
-    --inputfocusclr: #343440; /* #e9ebf1; */
-    --loginhoverclr: #009688; /* #00796b; */
+    --bcgclr: #30303a;
+    --txtclr: #fff;
+    --primaryclr: #45454e;
+    --hoverclr: #252536;
+    --cardhoverclr: #29293a;
+    --plclr: #bdbdc5;
+    --borderclr: rgba(255, 255, 255, 0.08);
+    --borderhoverclr: rgba(255, 255, 255, 0.16);
+    --sliderclr: rgba(0, 0, 0, 0.4);
+    --sliderhoverclr: rgba(0, 0, 0, 0.8);
+    --copyrightsclr: #888894;
+    --labelclr: #7f7f8b;
+    --popuplabelclr: #858591;
+    --popupcloseclr: #8f8f9a;
+    --popiconclr: #777783;
+    --popdetailvalue: #e0e0e5;
+    --popisactive: #8fc49d;
+    --popisdeactive: #aaaab4
+    --btneditclr: #c6c6d0;
+    --btndeleteclr: #d99797;
+    --btndeletehoverclr: #efb0b0;
+    --inputfocusclr: #343440;
+    --loginhoverclr: #009688;
+}
+
+.light-theme {
+    --bcgclr: #f6f1e7;
+    --hoverclr: #fffdf8;
+    --primaryclr: #eadfca;
+    --cardhoverclr: #f1e9da;
+    --inputfocusclr: #fff7e6;
+    --txtclr: #2b2118;
+    --popdetailvalue: #43352a;
+    --plclr: #6b5b4b;
+    --copyrightsclr: #75644f;
+    --labelclr: #75644f;
+    --popuplabelclr: #75644f;
+    --popupcloseclr: #6b5b4b;
+    --popiconclr: #7d6c59;
+    --borderclr: rgba(92, 64, 35, 0.16);
+    --borderhoverclr: rgba(92, 64, 35, 0.38);
+    --sliderclr: rgba(43, 33, 24, 0.25);
+    --sliderhoverclr: rgba(43, 33, 24, 0.55);
+    --popisactive: #2f6b45;
+    --popisdeactive: #9a5515;
+    --btneditclr: #1f5f73;
+    --btndeleteclr: #b03a2e;
+    --btndeletehoverclr: #8c2a20;
+    --loginhoverclr: #00695c;
 }
 
 * {

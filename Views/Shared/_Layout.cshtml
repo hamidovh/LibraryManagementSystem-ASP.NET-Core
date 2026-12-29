@@ -10,6 +10,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+        if (localStorage.getItem(`theme`) === `light`) {
+            document.documentElement.classList.add(`light-theme`);
+        }
+    </script>
+
     <link rel="shortcut icon" href="~/Index/img/lmsfavicon.png" type="image/png" />
     <link rel="stylesheet" href="~/Index/CSS/Reset.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Index/CSS/Header.css" asp-append-version="true" />
@@ -38,6 +44,10 @@
                 </div>
             </form>
 
+            <button type="button" class="dark-light" id="darklight">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+
             <a asp-controller="Login" asp-action="@(isLoggedIn ? "Account" : "LoginIndex")" class="login-link">
                 <span>@(isLoggedIn ? User.Identity!.Name : "Hesab")</span> @* Yuxarıdakı <a> tag-ının asp-action atributunda "isLoggedIn true-dursa Login/Account, false-dursa Login/LoginIndex səhifəsi açılsın" yazılıb. <span>-da isə giriş edibsə istifadəçi adı (login zamanı ClaimTypes.Name claim-inə yazılmış UserUsername) göstərilir, etməyibsə "Hesab" yazılır. ! işarəsi compilerə isLoggedIn true olduqda Identity-nin null olmayacağını bildirir. *@
                 <img src="~/Index/img/person-circle-icon.webp" alt="Person Circle Icon" />
@@ -54,6 +64,7 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
+    <script src="~/Index/JS/Theme.js" asp-append-version="true"></script>
     <script src="~/Index/JS/ScrollTop.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false) @* Bu Layout-dan istifadə edən View-larda yazılmış @section Scripts { } daxilindəki script kodları burada render olunur. *@
 </body>

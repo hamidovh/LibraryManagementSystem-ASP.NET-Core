@@ -11,6 +11,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+        if (localStorage.getItem(`theme`) === `light`) {
+            document.documentElement.classList.add(`light-theme`);
+        }
+    </script>
+
     <link rel="shortcut icon" href="~/Index/img/lmsfavicon.png" type="image/png" />
     <link rel="stylesheet" href="~/Index/CSS/Reset.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Index/CSS/Header.css" asp-append-version="true" />
@@ -39,6 +45,10 @@
                     </button>
                 </div>
             </form>
+
+            <button type="button" class="dark-light" id="darklight">
+                <i class="fa-solid fa-sun"></i>
+            </button>
 
             <a asp-area="" asp-controller="Login" asp-action="@(isLoggedIn ? "Account" : "LoginIndex")" class="login-link">
                 <span>@(isLoggedIn ? User.Identity!.Name : "Hesab")</span>
@@ -124,6 +134,7 @@
     </button>
 
     <script src="~/AdminControllerJSs/_AdminLayoutJS.js" asp-append-version="true"></script>
+    <script src="~/Index/JS/Theme.js" asp-append-version="true"></script>
     <script src="~/Index/JS/ScrollTop.js" asp-append-version="true"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false) @* Bu kod sətiri bu Layout-dan istifadə edən View-larda yazılmış @section Scripts { } daxilindəki script kodlarını burada render edir (göstərir). required: false @section Scripts { } sahəsinin View-da olmasının məcburi olmadığını bildirir. *@

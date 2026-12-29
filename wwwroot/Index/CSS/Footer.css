@@ -77,6 +77,11 @@
     background-color: transparent;
     transform: scale(1.5);
 }
+
+.light-theme .shortcut-icon:not(:hover) {
+    background-color: var(--hoverclr);
+    border: 1px solid var(--borderclr);
+}
 /* SHORTCUTS END */
 /* FOOTER END */
 

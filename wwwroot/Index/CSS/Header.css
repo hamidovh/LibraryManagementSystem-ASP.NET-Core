@@ -88,6 +88,27 @@
     background-color: var(--hoverclr);
 }
 
+/* DARK-LIGHT START (_Layout.cshtml-dəki tema dəyişmə buttonu) */
+.dark-light {
+    width: 45px;
+    height: 45px;
+    background-color: var(--primaryclr);
+    color: var(--txtclr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: 500ms all;
+    cursor: pointer;
+}
+
+.dark-light:hover {
+    background-color: var(--hoverclr);
+}
+/* DARK-LIGHT END */
+
 .login-link {
     height: 45px;
     background-color: var(--primaryclr);

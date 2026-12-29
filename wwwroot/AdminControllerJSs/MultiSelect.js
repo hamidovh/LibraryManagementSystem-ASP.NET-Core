@@ -23,7 +23,8 @@ document.addEventListener(`DOMContentLoaded`, () => {
                     <input type="text" class="multiselect-search-input" placeholder="Axtar..." autocomplete="off" />
                 </div>
                 <div class="multiselect-options"></div>
-            </div>`;
+            </div>
+        `;
 
         select.parentNode.insertBefore(msContainer, select);
         msContainer.prepend(select);

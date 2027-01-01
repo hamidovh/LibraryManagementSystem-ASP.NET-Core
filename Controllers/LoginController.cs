@@ -22,7 +22,7 @@ namespace LibraryManagementSystem.Controllers
 
         private readonly LMSdbContext _context;
 
-        // IPasswordHasher<TblUser> şifrəni hash-ləyən (geri qaytarıla bilinməyən şifrələnmiş formaya salan) və daxil edilən şifrənin DB-dəki hash ilə uyğun olub-olmadığını yoxlayan servisdir. LMSdbContext kimi o da Dependency Injection ilə gəlir.
+        // IPasswordHasher<TblUser> şifrəni hash-ə (geri çevrilə bilməyən mətnə) çevirir və daxil edilən şifrənin DB-dəki hash-ə uyğun olub-olmadığını yoxlayır. LMSdbContext kimi o da Dependency Injection ilə gəlir.
         private readonly IPasswordHasher<TblUser> _passwordHasher;
 
         // Burada konstruktor iki object istəyir, ikisi də Dependency Injection ilə verilir və eyni qaydada field-lərdə saxlanılırlar.
@@ -50,7 +50,7 @@ namespace LibraryManagementSystem.Controllers
         // POST: Login/SignIn (giriş formundan gələn məlumatları qəbul edib istifadəçini hesabına daxil edir)
         // [HttpPost] bu action-ın yalnız HTTP POST sorğularına cavab verdiyini bildirir, yəni form method="post" ilə göndəriləndə işləyir. Eyni adlı iki SignIn metodu olduğu üçün ASP.NET Core onları HTTP metoduna görə ayırır: GET formu göstərir, POST formu qəbul edir.
         [HttpPost]
-        // [ValidateAntiForgeryToken] CSRF (Cross-Site Request Forgery) hücumundan qoruyur. CSRF-də istifadəçi hesabına daxil olanda başqa bir sayt onun adından gizli şəkildə bu saytın formuna sorğu göndərə bilər. Form <form asp-action="..."> ilə yaradılanda ASP.NET Core formun içinə gizli token əlavə edir və eyni token cookie-də də saxlanılır. POST sorğusu gələndə bu iki token uyğun gəlmirsə (və ya yoxdursa) action işləmir və sorğu rədd edilir (HTTP 400). Beləliklə sorğunun məhz bu saytın öz formundan gəldiyi təsdiqlənir. (Program.cs-dəki AutoValidateAntiforgeryToken filtri bütün POST sorğularında bu yoxlamanı onsuz da edir, atribut burada aydınlıq üçün saxlanılıb.)
+        // [ValidateAntiForgeryToken] CSRF (Cross-Site Request Forgery) hücumundan qoruyur. CSRF-də istifadəçi hesabına daxil olanda başqa bir sayt onun adından gizli şəkildə bu saytın formuna sorğu göndərə bilər. Form Tag Helper ilə yaradılanda formun içinə gizli token əlavə olunur, brauzerə isə ona uyğun ikinci token cookie kimi göndərilir. POST zamanı bu iki token bir-birinə uyğun gəlmirsə (və ya biri yoxdursa), action işləmir və HTTP 400 qaytarılır. POST sorğusu gələndə bu iki token uyğun gəlmirsə (və ya yoxdursa) action işləmir və sorğu rədd edilir (HTTP 400). Beləliklə sorğunun məhz bu saytın öz formundan gəldiyi təsdiqlənir. (Program.cs-dəki AutoValidateAntiforgeryToken filtri bütün POST sorğularında bu yoxlamanı onsuz da edir, atribut burada aydınlıq üçün saxlanılıb.)
         [ValidateAntiForgeryToken]
         // SignInVM model parametrinə formdakı input-ların dəyərləri avtomatik doldurulur (model binding: input-un name atributu ilə VM-in property adı eyni olmalıdır).
         public async Task<IActionResult> SignIn(SignInVM model)
@@ -128,7 +128,7 @@ namespace LibraryManagementSystem.Controllers
 
             model.UserName = model.UserName.Trim(); // Boşluqlar yığışdırılır.
             model.UserSurname = model.UserSurname.Trim();
-            model.UserPersonalNo = model.UserPersonalNo.Trim().ToUpperInvariant(); // FİN böyük hərflərlə saxlanılır. ToUpperInvariant() kompüterin dil ayarından asılı olmadan eyni nəticə verir.
+            model.UserPersonalNo = model.UserPersonalNo.Trim().ToUpperInvariant(); // // FİN-də yalnız böyük hərf və rəqəm qəbul olunur (UserVM-dəki yoxlama). ToUpperInvariant() kompüterin dil ayarından asılı olmadan eyni nəticə verir.
             model.UserEmail = model.UserEmail.Trim();
             model.UserPhoneNo = model.UserPhoneNo.Trim();
             model.UserAddress = model.UserAddress.Trim();
@@ -191,7 +191,7 @@ namespace LibraryManagementSystem.Controllers
             };
 
             // Açıq şifrə DB-ə yazılmır, yalnız hash saxlanılır:
-            // HashPassword() şifrəni hash-ə çevirir. Hash-dən əsl şifrəni öyrənmək olmur, DB sızsa belə şifrələr oxunmur. model.UserPassword-dəki ! işarəsi yuxarıda şifrənin boş olmadığı yoxlanıldığı üçün null olmayacağını bildirir.
+            // HashPassword() şifrəni hash-ə çevirir. Hash-i birbaşa geri çevirmək olmur, ona görə DB-də açıq şifrə saxlanılmır. model.UserPassword-dəki ! işarəsi yuxarıda şifrənin boş olmadığı yoxlanıldığı üçün null olmayacağını bildirir.
             user.UserPasswordHash = _passwordHasher.HashPassword(user, model.UserPassword!);
 
             // Add() yeni istifadəçini yalnız EF Core-a bildirir, hələ DB-ə yazmır. DB-ə yazılma SaveChangesAsync() ilə olur (INSERT sorğusu göndərilir).
@@ -430,7 +430,7 @@ namespace LibraryManagementSystem.Controllers
             model.UserUsername = model.UserUsername.Trim();
             model.UserSex = string.IsNullOrWhiteSpace(model.UserSex) ? null : model.UserSex.Trim();
 
-            // Heç bir dəyişiklik edilməyibsə POST icra olunmur (DB-ə heç nə save edilmir) və xəbərdarlıq mesajı göstərilir. Şifrə sahəsi boşdursa şifrə dəyişdirilmir:
+            // Heç bir dəyişiklik edilməyibsə DB-ə heç nə yazılmır və xəbərdarlıq mesajı göstərilir. Şifrə sahəsi boşdursa şifrə dəyişdirilmir:
             bool isNotChanged = user.UserName == model.UserName && user.UserSurname == model.UserSurname && user.UserDateOfBirth == model.UserDateOfBirth && user.UserSex == model.UserSex && user.UserPersonalNo == model.UserPersonalNo && user.UserEmail == model.UserEmail && user.UserPhoneNo == model.UserPhoneNo && user.UserAddress == model.UserAddress && user.UserUsername == model.UserUsername && string.IsNullOrWhiteSpace(model.NewPassword);
 
             if (isNotChanged)

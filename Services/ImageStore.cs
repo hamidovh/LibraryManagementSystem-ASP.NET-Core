@@ -17,7 +17,7 @@ namespace LibraryManagementSystem.Services
     public class ImageStore : IImageStore
     {
         // Yüklənməsinə icazə verilən fayl (şəkil) uzantıları (extensionlar):
-        private static readonly string[] AllowedExtensions = { ".jpg", ".jpeg", ".png", ".webp" }; // string[] - string-lərdən ibarət array deməkdir, içində nöqtə ilə yazılmış icazə verilən uzantılar var (Path.GetExtension() uzantını nöqtə ilə qaytarır). static olduğu üçün bu arrayi istifadə etmək üçün ImageStore object-i yaratmaq lazım deyil. private sözü arrayi yalnız bu class daxilində istifadə etməyə icazə verir. readonly sözü arrayə başqa yerdə yeni array mənimsədilməsinin qarşısını alır.
+        private static readonly string[] AllowedExtensions = { ".jpg", ".jpeg", ".png", ".webp" }; // string[] - string-lərdən ibarət array deməkdir, içində nöqtə ilə yazılmış icazə verilən uzantılar var (Path.GetExtension() uzantını nöqtə ilə qaytarır). static sözü bu array-in hər object üçün ayrıca yaranmadığını, class üçün bir dənə olduğunu bildirir. private sözü arrayi yalnız bu class daxilində istifadə etməyə icazə verir. readonly sözü arrayə sonradan başqa array mənimsədilməsinin qarşısını alır.
 
         // Faylın formatını və tipini (faylın məzmun növünü, yəni MIME type-ını) yoxlamaq üçün array (şəkil üçün icazə verilən ContentTypelar):
         private static readonly string[] AllowedContentTypes = { "image/jpeg", "image/png", "image/webp" };
@@ -64,7 +64,7 @@ namespace LibraryManagementSystem.Services
             {
                 return "Yüklənən fayl şəkil formatında deyil!";
             }
-            // Həm extension, həm də format (MIME) yoxlanması faylın həqiqətən şəkil olduğuna əmin olmaq üçün aparılır.
+            // Həm extension, həm də format (MIME) yoxlanması səhvən başqa tip fayl yüklənməsinin qarşısını alır (faylın içini yoxlamır).
 
             // Fayl bütün validationlardan keçibsə (yuxarıdakı if blokları false gəlibsə) metod null qaytarır, yəni xəta yoxdur:
             return null;

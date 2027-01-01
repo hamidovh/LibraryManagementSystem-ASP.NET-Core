@@ -1,5 +1,5 @@
 ﻿/* ~/wwwroot/AdminControllerJSs/MultiSelect.js: */
-/* Bu MultiSelect.js faylının istifadə olunduğu səhifələr: BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, BorrowCreate.cshtml, FineCreate.cshtml. */
+/* Bu MultiSelect.js faylının istifadə olunduğu səhifələr: BookIndex.cshtml, BookCreate.cshtml, BookEdit.cshtml, UserIndex.cshtml, BorrowCreate.cshtml, FineCreate.cshtml. */
 /* Bu MultiSelect.js faylındakı classlara Filter.css faylında CSS verilib. */
 /* Rejimlər: <select multiple> - çoxlu seçim; <select> (multiple YOXDUR) - tək seçim (seçiləndə dropdown bağlanır, value-su "" və ya "0" olan option placeholder sayılır və siyahıda göstərilmir). */
 
@@ -145,7 +145,7 @@ document.addEventListener(`DOMContentLoaded`, () => {
             }
         });
 
-        // Kənara klikləyəndə dropdown bağlanır (başqa dropdown-un düyməsinə klik də kənar kliksayılır, ona görə eyni anda yalnız biri açıq qalır):
+        // Kənara klikləyəndə dropdown bağlanır (başqa dropdown-un düyməsinə klik də kənar klik sayılır, ona görə eyni anda yalnız biri açıq qalır):
         document.addEventListener(`click`, (event) => {
             if (!msContainer.contains(event.target)) {
                 closeDropdown();

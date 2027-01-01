@@ -9,7 +9,7 @@ ilə çağırılır. *@
 
 @if (Model.TotalPages > 1) // Ümumi səhifə sayı 1-dən çoxdursa
 {
-    @* Bütün səhifə nömrələrini göstərmək əvəzinə yalnız cari səhifədən əvvəlki və sonrakı 2 səhifə nömrəsi göstərilir (maksimum 5 səhifə nömrəsi göstərilir): *@
+    @* Cari səhifə, ondan əvvəlki 2 və sonrakı 2 səhifə ardıcıl göstərilir (maksimum 5 nömrə). Birinci və son səhifə bu aralığa düşmürsə, onlar ayrıca əlavə olunur: *@
     int start = Math.Max(1, Model.CurrentPage - 2); // Başlanğıc səhifə nömrəsinin 1-dən kiçik olmasının qarşısını alır.
     int end = Math.Min(Model.TotalPages, Model.CurrentPage + 2); // Son səhifə nömrəsinin ümumi səhifə sayından böyük olmasının qarşısını alır.
 

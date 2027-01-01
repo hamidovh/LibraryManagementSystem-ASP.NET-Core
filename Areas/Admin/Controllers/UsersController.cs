@@ -338,7 +338,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             if (id == currentUserId && model.RoleId != user.RoleId)
             {
-                ModelState.AddModelError(string.Empty, "Öz rolunuzu dəyişə və ya özünüzü deaktiv edə bilməzsiniz!");
+                ModelState.AddModelError(string.Empty, "Öz rolunuzu dəyişə bilməzsiniz!");
                 return await Redisplay();
             }
 

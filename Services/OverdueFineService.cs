@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagementSystem.Services
 {
-    // Arxa planda işləyən servis: qaytarılma müddəti keçmiş və hələ qaytarılmamış icarələr üçün gecikmə cəriməsini avtomatik yaradır və hər gün yeniləyir.
+    // Arxa planda işləyən servis: hər saat gecikən icarələri yoxlayır, cərimə yoxdursa yaradır, varsa məbləğini yeniləyir (məbləğ hər yeni gecikmə günündə artır).
     // BackgroundService tətbiqlə birlikdə başlayır və tətbiq dayanana qədər işləyir.
     public class OverdueFineService : BackgroundService
     {

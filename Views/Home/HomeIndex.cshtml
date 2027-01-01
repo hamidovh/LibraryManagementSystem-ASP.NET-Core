@@ -11,7 +11,7 @@
     Layout = "_Layout";
     ViewData["Title"] = "Əsas Səhifə";
 
-    // Controller-dən ViewBag ilə gələn dəyərlər data type-sızdır (View onların type-ını bilmir). as solundakı ViewBag ilə gələn dəyəri sağındakı tipə çevirir, çevirmək mümkün olmasa nəticə null olur. ?? operatoru solundakı dəyər null-dırsa sağındakı dəyəri verir, yəni burada ViewBag.Categories null gələrsə boş siyahı götürülür. Nəticədə aşağıdakı categories.Any() və foreach null xətası verə bilmir.
+    // Controller-dən ViewBag ilə gələn dəyərlər data type-sızdır (View onların type-ını bilmir). as solundakı ViewBag ilə gələn dəyəri sağındakı tipə çevirir, çevirmək mümkün olmasa nəticə null olur. ?? operatoru solundakı dəyər null-dırsa sağındakı dəyəri verir, yəni burada ViewBag.Categories null gələrsə boş siyahı götürülür (ViewBag dynamic-dir, yəni dəyərin tipi yalnız proqram işləyəndə məlum olur. "as" dəyəri sağındakı tipə çevirir, çevirmək mümkün olmasa null qaytarır. ?? operatoru sol tərəf null olanda sağdakı boş siyahını götürür.). Nəticədə aşağıdakı categories.Any() və foreach null xətası verə bilmir.
     var categories = ViewBag.Categories as List<CategoryVM> ?? new List<CategoryVM>();
 
     // int? null ola bilən int-dir - kateqoriya seçilməyibsə selectedCategoryId null olur, seçilibsə seçilmiş kateqoriyanın ID-sini saxlayır:
@@ -58,7 +58,7 @@
                 {
                     foreach (var category in categories)
                     {
-                        @* asp-controller, asp-action və asp-route-xxx atributları Tag Helper-lərdir: ASP.NET Core bunlara baxıb linkin ünvanını (href) özü yaradır. Bu link /Home/HomeIndex?categoryId=&authorId=&search= kimi ola bilər. asp-route-xxx HomeIndex action-ının xxx parametrinə dəyər ötürür, dəyəri null olan parametr linkə yazılmır. Kateqoriya linkində seçilmiş müəllif (authorId) və axtarış (search) da saxlanılır ki, kateqoriya dəyişəndə digər filtrlər itməsin. page parametri verilmir, ona görə də filtr dəyişəndə 1-ci səhifə açılır. class atributundakı @(şərt ? "active" : "") ternary operatordur: şərt doğrudursa hazırda seçilmiş kateqoriyanın linkinə "active" class-ı əlavə olunur və o fərqli görünür, şərt yanlışdırsa heç nə baş vermir. *@
+                        @* asp-controller, asp-action və asp-route-xxx atributları Tag Helper-lərdir: ASP.NET Core bunlara baxıb linkin ünvanını (href) özü yaradır. Bu link /?categoryId=3&authorId=5&search=abc kimi ola bilər (Home və HomeIndex default dəyərlər olduğu üçün ünvanda yazılmır). asp-route-xxx HomeIndex action-ının xxx parametrinə dəyər ötürür, dəyəri null olan parametr linkə yazılmır. Kateqoriya linkində seçilmiş müəllif (authorId) və axtarış (search) da saxlanılır ki, kateqoriya dəyişəndə digər filtrlər itməsin. page parametri verilmir, ona görə də filtr dəyişəndə 1-ci səhifə açılır. class atributundakı @(şərt ? "active" : "") ternary operatordur: şərt doğrudursa hazırda seçilmiş kateqoriyanın linkinə "active" class-ı əlavə olunur və o fərqli görünür, şərt yanlışdırsa heç nə baş vermir. *@
                         <li class="sidebar-list-item">
                             <a asp-controller="Home" asp-action="HomeIndex" asp-route-categoryId="@category.CategoryId" asp-route-authorId="@selectedAuthorId" asp-route-search="@search" class="sidebar-list-item-link @(category.CategoryId == selectedCategoryId ? "active" : "")">
                                 @category.CategoryName
@@ -142,13 +142,13 @@
                     </h3>
 
                     <div class="book-info">
-                        <p class="author">@string.Join(", ", book.Authors.Select(a => $"{a.AuthorName} {a.AuthorSurname}"))</p>
+                        <p class="author">@string.Join(", ", book.Authors.Select(a => $"{a.AuthorName} {a.AuthorSurname}"))</p> @* Select() hər müəllifdən "Ad Soyad" mətni düzəldir, string.Join() isə bu mətnləri vergüllə birləşdirir. *@
 
                         <p class="isbn">ISBN: @book.BookIsbn</p>
 
                         <p class="price">
                             Cərimə məbləği:
-                            <span>@book.BookFineAmount.ToString("0.00") AZN</span>
+                            <span>@book.BookFineAmount.ToString("0.00") AZN</span> @* ToString("0.00") ədədi nöqtədən (və ya vergüldən) sonra 2 rəqəmlə göstərir. *@
                         </p>
                     </div>
 

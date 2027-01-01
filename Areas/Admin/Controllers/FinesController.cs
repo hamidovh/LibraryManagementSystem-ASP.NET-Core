@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagementSystem.Areas.Admin.Controllers
 {
+    // Bu controller admin panelində cərimələrin siyahısı (FineIndex), yeni cərimə (FineCreate), məbləğin dəyişdirilməsi (FineEdit) və ödənişin qeyd edilməsi (FinePay) üçündür.
     [Area("Admin")]
     [Authorize(Roles = "Admin")]
     public class FinesController : Controller
@@ -43,6 +44,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             search = search?.Trim();
             if (!string.IsNullOrEmpty(search))
             {
+                // f.Borrow.User.UserName yazılışı iki əlaqədən keçir: cərimədən icarəyə, icarədən istifadəçiyə.
                 fines = fines.Where(f => (f.Borrow.User.UserName + " " + f.Borrow.User.UserSurname).Contains(search) || f.Borrow.User.UserUsername.Contains(search) || f.Borrow.Book.BookName.Contains(search));
             }
 
@@ -50,7 +52,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             switch (status)
             {
                 case "paid":
-                    fines = fines.Where(f => f.FineIsPaid);
+                    fines = fines.Where(f => f.FineIsPaid); // FineIsPaid bool olduğu üçün == true yazmağa ehtiyac yoxdur.
                     break;
                 case "unpaid":
                     fines = fines.Where(f => !f.FineIsPaid);
@@ -76,8 +78,8 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
 
             // Filtrə uyğun cərimələrin sayı və məbləği, həmçinin bütün ödənilməmiş cərimələrin məbləği:
             int totalFines = await fines.CountAsync();
-            decimal totalAmount = await fines.SumAsync(f => f.FineAmount);
-            decimal totalUnpaidAmount = await _context.TblFines.Where(f => !f.FineIsPaid).SumAsync(f => f.FineAmount);
+            decimal totalAmount = await fines.SumAsync(f => f.FineAmount); // SumAsync() göstərilən sütunun dəyərlərini DB-də toplayır. Uyğun sətir yoxdursa 0 qaytarır.
+            decimal totalUnpaidAmount = await _context.TblFines.Where(f => !f.FineIsPaid).SumAsync(f => f.FineAmount); // Burada fines yox, _context.TblFines istifadə olunur ki, axtarış və filtrlər bu cəmə təsir etməsin.
 
             // Seçilmiş filtrə uyğun sıralama aparılır (default: yenidən köhnəyə):
             switch (sortOrder)
@@ -85,10 +87,10 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 case "date_asc":
                     fines = fines.OrderBy(f => f.FineDate).ThenBy(f => f.FineId);
                     break;
-                case "amount_desc":
+                case "amount_desc": // Məbləğ: çoxdan aza.
                     fines = fines.OrderByDescending(f => f.FineAmount).ThenByDescending(f => f.FineId);
                     break;
-                case "amount_asc":
+                case "amount_asc": // Məbləğ: azdan çoxa.
                     fines = fines.OrderBy(f => f.FineAmount).ThenBy(f => f.FineId);
                     break;
                 default:
@@ -139,11 +141,14 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             return View(fineList);
         }
 
-        // Create səhifəsində cəriməsi olmayan icarələrin siyahısı doldurulur (hər icarəyə maksimum 1 cərimə ola bilər - UQ_tblFines_BorrowID):
+        // Create səhifəsi üçün siyahı: cəriməsi olmayan icarələr və ödənilməmiş gecikmə cəriməsi olan qaytarılmamış icarələr (hər icarəyə maksimum 1 cərimə ola bilər - UQ_tblFines_BorrowID):
         private async Task LoadBorrows()
         {
             var now = DateTime.Now;
 
+            // Where() şərti iki hissədən ibarətdir və || ilə birləşir:
+            // 1) !_context.TblFines.Any(...) - bu icarəyə aid heç bir cərimə yoxdur;
+            // 2) icarə qaytarılmayıb və ona aid ödənilməmiş gecikmə cəriməsi var (kitab itiriləndə bu cərimə "İtirilib" cəriməsinə çevrilə bilsin deyə).
             var borrows = await _context.TblBorrows.AsNoTracking().Where(b => !_context.TblFines.Any(f => f.BorrowId == b.BorrowId) || (b.BorrowReturnDate == null && _context.TblFines.Any(f => f.BorrowId == b.BorrowId && f.FineReason == ReasonLate && !f.FineIsPaid))).OrderByDescending(b => b.BorrowDate).Select(b => new
             {
                 b.BorrowId,
@@ -155,21 +160,24 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 b.BorrowReturnDate
             }).ToListAsync();
 
+            // Burada Select() içində { } istifadə olunur, çünki SelectListItem yaratmazdan əvvəl statusu hesablamaq lazımdır. Belə yazılışda nəticə return ilə qaytarılır.
             ViewBag.Borrows = borrows.Select(b =>
             {
+                // İç-içə ternary: qaytarılma tarixi varsa "qaytarılıb", yoxdursa son tarix keçibsə "gecikir", keçməyibsə "aktiv".
                 string borrowStatus = b.BorrowReturnDate.HasValue ? "qaytarılıb" : (now > b.BorrowDueDate ? "gecikir" : "aktiv");
 
                 return new SelectListItem
                 {
                     Value = b.BorrowId.ToString(),
-                    Text = $"{b.BookName} — {b.UserName} {b.UserSurname} (icarə: {b.BorrowDate:dd.MM.yyyy}, {borrowStatus})"
+                    Text = $"{b.BookName} — {b.UserName} {b.UserSurname} (icarə: {b.BorrowDate:dd.MM.yyyy}, {borrowStatus})" // {b.BorrowDate:dd.MM.yyyy} tarixi gün.ay.il formatında yazır.
                 };
             }).ToList();
         }
 
         // Create səhifəsində səbəb siyahısı doldurulur:
-        private void LoadReasons()
+        private void LoadReasons() // void metod heç bir dəyər qaytarmır. DB-ə sorğu getmədiyi üçün async deyil.
         {
+            // new List<SelectListItem> { ... } siyahını yaradarkən elementlərini də dərhal əlavə edir.
             ViewBag.Reasons = new List<SelectListItem>
             {
                 new SelectListItem { Value = ReasonLate, Text = ReasonLate },
@@ -183,7 +191,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         {
             var model = new FineVM
             {
-                FineReason = ReasonLate
+                FineReason = ReasonLate // Formda səbəb dropdown-u default olaraq "Gecikir" seçili açılır.
             };
 
             await LoadBorrows();
@@ -192,10 +200,16 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         }
 
         // POST: Admin/Fines/FineCreate
+        // Alqoritm:
+        // 1) səbəb yoxlanılır;
+        // 2) icarə və ona aid mövcud cərimə tapılır, seçilmiş səbəbin bu icarəyə uyğun olub-olmadığı yoxlanılır;
+        // 3) yeni cərimə yaradılır və ya mövcud gecikmə cəriməsi "İtirilib" cəriməsinə çevrilir;
+        // 4) kitab itirilibsə icarə bağlanır və stok 1 azaldılır.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> FineCreate(FineVM model)
         {
+            // Bu local function DB-dən siyahı yüklədiyi üçün async-dir və await ilə çağırılır.
             async Task<IActionResult> Redisplay()
             {
                 await LoadBorrows();
@@ -217,8 +231,9 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             // İcarə mövcud olmalıdır (kitabın stok miqdarını dəyişmək üçün Include() ilə Book da gətirilir):
             var borrow = await _context.TblBorrows.Include(b => b.Book).FirstOrDefaultAsync(b => b.BorrowId == model.BorrowId);
 
-            TblFine? existingFine = null;
-            bool replaceLateFine = false;
+            // Bu iki variable if blokundan kənarda elan olunur, çünki aşağıda da lazımdır:
+            TblFine? existingFine = null; // İcarənin artıq mövcud olan cəriməsi (yoxdursa null).
+            bool replaceLateFine = false; // true olarsa yeni cərimə yaradılmır, mövcud gecikmə cəriməsi dəyişdirilir.
 
             if (borrow == null)
             {
@@ -229,6 +244,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 // Hər icarəyə aid maksimum 1 cərimə ola bilər. Yalnız qaytarılmamış icarənin ödənilməmiş gecikmə cəriməsi kitab itiriləndə "İtirilib" cəriməsi ilə əvəz oluna bilər:
                 existingFine = await _context.TblFines.FirstOrDefaultAsync(f => f.BorrowId == model.BorrowId);
 
+                // Aşağıdakı bütün şərtlər eyni anda ödənilməlidir: cərimə var, səbəbi "Gecikir"-dir, ödənilməyib, yeni səbəb "İtirilib"-dir və kitab qaytarılmayıb.
                 replaceLateFine = existingFine != null && existingFine.FineReason == ReasonLate && !existingFine.FineIsPaid && model.FineReason == ReasonLost && borrow.BorrowReturnDate == null;
 
                 if (existingFine != null && !replaceLateFine)
@@ -262,6 +278,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             if (replaceLateFine)
             {
                 // Avtomatik yaranmış gecikmə cəriməsi kitab itirildiyi üçün "İtirilib" cəriməsinə çevrilir:
+                // existingFine!-dəki ! işarəsi bu blokda existingFine-ın null olmadığını bildirir. existingFine izlənilən entity olduğu üçün dəyişiklik SaveChangesAsync() ilə UPDATE olunur.
                 existingFine!.FineReason = ReasonLost;
                 existingFine.FineAmount = model.FineAmount;
             }
@@ -283,8 +300,9 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             if (isLost)
             {
                 var now = DateTime.Now;
-                borrow!.BorrowReturnDate = now;
+                borrow!.BorrowReturnDate = now; // İtirilmiş kitabın icarəsi aktiv qalmasın deyə qaytarılma tarixi yazılır.
 
+                // Stok mənfi olmasın deyə yalnız 0-dan böyükdürsə azaldılır (-= 1 dəyərdən 1 çıxmaq deməkdir):
                 if (borrow.Book.BookStockQuantity > 0)
                 {
                     borrow.Book.BookStockQuantity -= 1;
@@ -308,6 +326,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         }
 
         // Cəriməyə aid göstərilən məlumatlar modelə doldurulur (Borrow, Borrow.User və Borrow.Book Include olunmalıdır):
+        // Metod heç nə qaytarmır (void): ona verilən model object-inin özünü dəyişir. FineAmount burada yazılmır ki, formda istifadəçinin daxil etdiyi məbləğ itməsin.
         private static void FillDisplay(FineVM model, TblFine fine)
         {
             model.BorrowId = fine.BorrowId;
@@ -333,7 +352,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 FineAmount = fine.FineAmount
             };
 
-            FillDisplay(model, fine);
+            FillDisplay(model, fine); // Qalan property-lər yuxarıdakı metodla doldurulur.
             return model;
         }
 
@@ -343,7 +362,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
             return _context.TblFines.Any(f => f.FineId == id);
         }
 
-        // GET: Admin/Fines/FineEdit/5 (yalnız ödənilməmiş cəriməninin məbləğini dəyişmək mümkündür)
+        // GET: Admin/Fines/FineEdit/5 (yalnız ödənilməmiş cərimənin məbləğini dəyişmək mümkündür)
         [HttpGet]
         public async Task<IActionResult> FineEdit(int? id)
         {
@@ -352,6 +371,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            // ThenInclude() Include() ilə gətirilən obyektin öz əlaqəli obyektini də gətirir: Include(f => f.Borrow) icarəni, ThenInclude(b => b.User) isə həmin icarənin istifadəçisini. Borrow iki dəfə yazılıb, çünki onun həm User-i, həm də Book-u lazımdır.
             var fine = await _context.TblFines.AsNoTracking().Include(f => f.Borrow).ThenInclude(b => b.User).Include(f => f.Borrow).ThenInclude(b => b.Book).FirstOrDefaultAsync(f => f.FineId == id);
 
             if (fine == null)
@@ -393,6 +413,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            // GET-dəki yoxlamalar burada təkrar edilir, çünki form açıq ikən cərimənin vəziyyəti dəyişə bilər.
             if (fine.FineIsPaid)
             {
                 TempData["Error"] = "Ödənilmiş cəriməni redaktə etmək mümkün deyil!";
@@ -429,7 +450,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 return Redisplay();
             }
 
-            fine.FineAmount = model.FineAmount;
+            fine.FineAmount = model.FineAmount; // Bu formda yalnız məbləğ dəyişir.
 
             try
             {
@@ -491,6 +512,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> FinePayConfirmed(int id)
         {
+            // Burada yalnız BorrowReturnDate yoxlanılacağı üçün User və Book gətirilmir:
             var fine = await _context.TblFines.Include(f => f.Borrow).FirstOrDefaultAsync(f => f.FineId == id);
 
             if (fine == null)
@@ -520,6 +542,7 @@ namespace LibraryManagementSystem.Areas.Admin.Controllers
                 paymentDate = fine.FineDate;
             }
 
+            // CK_tblFines_PaymentDate qaydasına görə bu iki sütun birlikdə yazılmalıdır:
             fine.FineIsPaid = true;
             fine.FinePaymentDate = paymentDate;
 
